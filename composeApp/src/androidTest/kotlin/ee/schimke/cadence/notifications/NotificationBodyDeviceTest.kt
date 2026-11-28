@@ -135,8 +135,7 @@ class NotificationBodyDeviceTest {
     manager.notify(id, notification)
 
     shell("cmd statusbar expand-notifications")
-    // SystemUI inflates off the main thread and cancels a failure within about half a second.
-    Thread.sleep(4_000)
+    awaitShade(id, body.title)
     screenshot(name)
     val log =
       shell("logcat -d -s NotifContentInflater:* NotifInflation:* RemoteViews:* AndroidRuntime:E")
@@ -159,9 +158,12 @@ class NotificationBodyDeviceTest {
     shell("cmd statusbar collapse")
     try {
       var attachedFrame: android.widget.FrameLayout? = null
+      // The player's first frames, counted from the frame its views are added in.
+      val frames = java.util.concurrent.CountDownLatch(FRAMES_DRAWN)
       androidx.test.core.app.ActivityScenario.launch(ee.schimke.cadence.MainActivity::class.java)
         .use { scenario ->
           scenario.onActivity { activity ->
+            activity.window.decorView.viewTreeObserver.addOnDrawListener { frames.countDown() }
             val density = activity.resources.displayMetrics.density
             val frame = android.widget.FrameLayout(activity)
             frame.setBackgroundColor(android.graphics.Color.WHITE)
@@ -176,7 +178,7 @@ class NotificationBodyDeviceTest {
               ),
             )
           }
-          Thread.sleep(3_000)
+          awaitDrawn(frames)
           screenshot("$name-inapp")
           // Detach the animated Remote Compose view before closing ActivityScenario, otherwise its
           // 60fps Choreographer loop keeps the main thread busy and hangs scenario.close().
@@ -188,6 +190,34 @@ class NotificationBodyDeviceTest {
     } catch (e: Throwable) {
       File(outputDir(), "$name-inapp-error.txt").writeText(e.stackTraceToString())
     }
+  }
+
+  /**
+   * Waits for SystemUI to have dealt with notification [id]: its row shows [title] in the open
+   * shade, or it was cancelled. SystemUI inflates off the main thread and cancels a body it can't
+   * inflate within about half a second, so a row seen early is watched for [SETTLE_MS] more. With
+   * no row to see (a shade outside the accessibility tree) this waits [SHADE_TIMEOUT_MS], the fixed
+   * sleep it replaced.
+   */
+  private fun awaitShade(id: Int, title: String) {
+    fun posted() = manager.activeNotifications.any { it.id == id }
+    fun shown(): Boolean {
+      val automation = instrumentation.uiAutomation
+      val roots =
+        runCatching { automation.windows.mapNotNull { it.root } }.getOrDefault(emptyList()) +
+          listOfNotNull(runCatching { automation.rootInActiveWindow }.getOrNull())
+      return roots.any { it.findAccessibilityNodeInfosByText(title).isNotEmpty() }
+    }
+    val deadline = System.currentTimeMillis() + SHADE_TIMEOUT_MS
+    while (System.currentTimeMillis() < deadline && posted() && !shown()) Thread.sleep(POLL_MS)
+    if (!posted() || !shown()) return
+    val settled = System.currentTimeMillis() + SETTLE_MS
+    while (System.currentTimeMillis() < settled && posted()) Thread.sleep(POLL_MS)
+  }
+
+  /** Waits for [frames] (the player's first frames), for at most [DRAW_TIMEOUT_MS]. */
+  private fun awaitDrawn(frames: java.util.concurrent.CountDownLatch) {
+    frames.await(DRAW_TIMEOUT_MS, java.util.concurrent.TimeUnit.MILLISECONDS)
   }
 
   private fun screenshot(name: String) {
@@ -211,5 +241,10 @@ class NotificationBodyDeviceTest {
 
   private companion object {
     const val CHANNEL = "device-test"
+    const val SHADE_TIMEOUT_MS = 4_000L
+    const val SETTLE_MS = 750L
+    const val POLL_MS = 50L
+    const val DRAW_TIMEOUT_MS = 3_000L
+    const val FRAMES_DRAWN = 3
   }
 }
