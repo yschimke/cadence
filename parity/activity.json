@@ -1,11 +1,19 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-11-27T17:17:17.277Z",
+  "generatedAt": "2026-11-28T20:46:05.952Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "3017138c585f744f358e6ba36ab9070cbf0d6f02",
+        "subject": "test: wait for frames and the shade instead of fixed sleeps in NotificationBodyDeviceTest (#738)",
+        "at": "2026-11-28T20:33:21Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "64860cbaac207ef5ebba6d96b9a615cb9c338b58",
         "subject": "chore(deps): update gradle to v9.9.3 (#734)",
@@ -474,14 +482,6 @@
         "sha": "2e26213f4fbc4da20156f79b304c4aa3d0634461",
         "subject": "chore(deps): update github-actions (#674)",
         "at": "2026-11-21T03:24:02Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "e237503123467f0761d710b46270fa9b21bd877d",
-        "subject": "chore(deps): update agp to v9.5.2 (#673)",
-        "at": "2026-11-21T03:10:29Z",
         "author": "renovate[bot]",
         "previewIds": [],
         "components": []
