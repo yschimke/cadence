@@ -50,19 +50,20 @@ class RestoreCredentialDeviceTest {
 
   /**
    * Restore Credentials backs a key up to the cloud only with end-to-end encryption, which needs a
-   * screen lock: without one the key is escrowed for device-to-device transfer alone, and with one
-   * (and Google backup on) for the cloud too. Run it both ways in the simulator with and without
-   * `--screen-lock`.
+   * screen lock: with one (and Google backup on) the escrow reaches the cloud. Without one the
+   * escrow must still succeed: Play services refuses the cloud (E2eeUnavailableException) and the
+   * key is escrowed for device-to-device transfer, though older Play services (the API 34 emulator)
+   * don't refuse. Run it in the simulator both with and without `--screen-lock`.
    */
   @Test
-  fun escrowsToTheCloudOnlyWithAScreenLock() = runBlocking {
+  fun escrowsToTheCloudWithAScreenLock() = runBlocking {
     val locked = context.getSystemService(KeyguardManager::class.java).isDeviceSecure
     val stored = escrow.store(ByteArray(CredentialVault.DATA_KEY_BYTES) { 7 })
-    assertEquals(
-      "screen lock: $locked",
-      if (locked) RestoreKeyEscrow.Stored.CLOUD else RestoreKeyEscrow.Stored.DEVICE_ONLY,
-      stored,
-    )
+    if (locked) {
+      assertEquals(RestoreKeyEscrow.Stored.CLOUD, stored)
+    } else {
+      assertNotEquals("Escrowed without a screen lock", RestoreKeyEscrow.Stored.FAILED, stored)
+    }
     assertTrue(escrow.recover() is RestoreKeyEscrow.Recovery.Found)
   }
 
