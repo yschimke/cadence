@@ -1,5 +1,6 @@
 package ee.schimke.cadence.auth
 
+import android.app.KeyguardManager
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import java.io.File
@@ -45,6 +46,24 @@ class RestoreCredentialDeviceTest {
 
     escrow.clear()
     assertEquals(RestoreKeyEscrow.Recovery.None, escrow.recover())
+  }
+
+  /**
+   * Restore Credentials backs a key up to the cloud only with end-to-end encryption, which needs a
+   * screen lock: without one the key is escrowed for device-to-device transfer alone, and with one
+   * (and Google backup on) for the cloud too. Run it both ways in the simulator with and without
+   * `--screen-lock`.
+   */
+  @Test
+  fun escrowsToTheCloudOnlyWithAScreenLock() = runBlocking {
+    val locked = context.getSystemService(KeyguardManager::class.java).isDeviceSecure
+    val stored = escrow.store(ByteArray(CredentialVault.DATA_KEY_BYTES) { 7 })
+    assertEquals(
+      "screen lock: $locked",
+      if (locked) RestoreKeyEscrow.Stored.CLOUD else RestoreKeyEscrow.Stored.DEVICE_ONLY,
+      stored,
+    )
+    assertTrue(escrow.recover() is RestoreKeyEscrow.Recovery.Found)
   }
 
   @Test
