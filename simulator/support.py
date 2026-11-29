@@ -10,6 +10,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(HERE, "peers"))
 
 from android_simulator import Simulator  # noqa: E402
+from android_simulator.testing import CaptureOnFailure  # noqa: E402
 
 APK = os.environ.get(
     "CADENCE_APK", os.path.join(ROOT, "composeApp/build/outputs/apk/debug/composeApp-debug.apk")
@@ -20,10 +21,12 @@ HEADSET = "A4:C1:38:00:5A:02"
 FEF0 = "0000fef0-0000-1000-8000-00805f9b34fb"
 
 
-class SimulatorTestCase(unittest.TestCase):
+class SimulatorTestCase(CaptureOnFailure, unittest.TestCase):
     """One simulator for the class, started from [state] fixtures with the home screen.
 
-    Each test's screenshots go to `build/simulator/<scenario>/`, with the simulator's log.
+    Each test's screenshots go to `build/simulator/<scenario>/`, with the simulator's log. A test
+    that fails or errors also saves the screen, the UI tree and the logs to `$SIM_ARTIFACTS` (else
+    `build/simulator/artifacts`), from the class's `sim`.
     """
 
     scenario = "cadence"

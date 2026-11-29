@@ -1,8 +1,14 @@
 name: Simulator
 
 # The debug app in android-simulator (Robolectric on the JVM, no emulator or KVM), with the
-# headphones at the pool: simulator/fixtures/pool.yaml and the scenarios in simulator/test_*.py.
-# See simulator/README.md.
+# headphones at the pool: simulator/fixtures/pool.yaml and the scenarios in simulator/test_*.py,
+# then android-simulator's common checks on the same APK. See simulator/README.md.
+#
+# Through android-simulator's reusable workflow: it sets up the JDKs, the SDK, Gradle and Python,
+# builds the APK, installs the release and its Python client (SIM_CLI, SIM_ARTIFACTS, ...), runs the
+# scenarios with JUnit XML, and uploads build/simulator/ and the failure evidence as the
+# simulator-report artifact with a job summary. The workflow's tag and `version` name the same
+# release.
 
 on:
   pull_request:
@@ -26,104 +32,22 @@ concurrency:
 permissions:
   contents: read
 
-env:
-  # The android-simulator release for the CLI and, from the same tag, the Python client.
-  ANDROID_SIMULATOR_VERSION: 0.6.0
-  # The scenarios need android-simulator 0.6.0 or later: Bluetooth audio, USB storage and RFCOMM,
-  # and the Python client, are all newer than 0.5.0. Set to anything but 'true' to skip them.
-  SIMULATOR_SCENARIOS: 'true'
-
 jobs:
   scenarios:
     name: Simulator scenarios
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@v7.0.1
-
-      - name: Set up JDK 21
-        uses: actions/setup-java@v6.3.0
-        with:
-          distribution: temurin
-          java-version: 21.0.13+100000002.0.LTS
-
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v4.0.4
-        with:
-          # android-36 is the simulator's android.jar.
-          packages: >-
-            platform-tools
-            platforms;android-37.1
-            platforms;android-36
-            build-tools;37.0.0
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6.4.1
-        with:
-          cache-read-only: true
-
-      - name: Assemble debug APK
-        run: ./gradlew :composeApp:assembleDebug --stacktrace
-
-      - id: simulator-cache
-        uses: actions/cache@v6.1.0
-        with:
-          path: ${{ runner.temp }}/android-simulator
-          key: android-simulator-${{ env.ANDROID_SIMULATOR_VERSION }}
-
-      - name: Install the android-simulator release
-        if: steps.simulator-cache.outputs.cache-hit != 'true'
-        run: |
-          set -euo pipefail
-          v="$ANDROID_SIMULATOR_VERSION"
-          curl -fsSL --retry 3 -o "$RUNNER_TEMP/android-simulator.tar.gz" \
-            "https://github.com/yschimke/android-simulator/releases/download/v$v/android-simulator-$v.tar.gz"
-          mkdir -p "$RUNNER_TEMP/android-simulator"
-          tar -xzf "$RUNNER_TEMP/android-simulator.tar.gz" -C "$RUNNER_TEMP/android-simulator" --strip-components 1
-
-      - name: Point the scenarios at the simulator
-        run: |
-          echo "SIM_CLI=$RUNNER_TEMP/android-simulator/bin/android-simulator" >> "$GITHUB_ENV"
-          echo "COMPOSE_PREVIEW_SIMULATOR_JAVA=$JAVA_HOME" >> "$GITHUB_ENV"
-
-      - uses: actions/setup-python@v7.1.0
-        if: env.SIMULATOR_SCENARIOS == 'true'
-        with:
-          python-version: '3.15.2'
-
-      - name: Install the Python client
-        if: env.SIMULATOR_SCENARIOS == 'true'
-        run: >-
-          python3 -m pip install --quiet
-          "git+https://github.com/yschimke/android-simulator@v${ANDROID_SIMULATOR_VERSION}#subdirectory=clients/python"
-
-      # Robolectric's runtime jars and native runtime, downloaded on the first launch.
-      - uses: actions/cache@v6.1.0
-        if: env.SIMULATOR_SCENARIOS == 'true'
-        with:
-          path: |
-            ~/.cache/composeai/robolectric-deps
-            ~/.cache/composeai/robolectric-native
-          key: android-simulator-runtime-${{ env.ANDROID_SIMULATOR_VERSION }}
-
-      - name: Run the scenarios
-        if: env.SIMULATOR_SCENARIOS == 'true'
-        run: python3 -m unittest discover -s simulator -p 'test_*.py' -v
-
-      - name: Scenarios pending
-        if: env.SIMULATOR_SCENARIOS != 'true'
-        run: >-
-          echo "::notice::Simulator scenarios are pending: they need android-simulator 0.6.0
-          (this job installs $ANDROID_SIMULATOR_VERSION). See SIMULATOR_SCENARIOS in simulator.yml."
-
-      # TODO(android-simulator T5): add the common checks once `android-simulator check` is
-      # released, writing JUnit XML and screenshots next to the scenarios' report:
-      #   "$SIM_CLI" check composeApp/build/outputs/apk/debug/composeApp-debug.apk --out build/simulator/check
-
-      - name: Upload the simulator report
-        if: always()
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: simulator-report
-          path: build/simulator/
-          if-no-files-found: ignore
+    uses: yschimke/android-simulator/.github/workflows/simulator-tests.yml@v0.7.0
+    with:
+      version: 0.7.0
+      build: ./gradlew :composeApp:assembleDebug --stacktrace
+      test: python3 -m unittest discover -s simulator -p 'test_*.py' -v
+      common-checks: true
+      apk: composeApp/build/outputs/apk/debug/composeApp-debug.apk
+      java-version: 21.0.13+100000002.0.LTS
+      # android-36 is the simulator's android.jar.
+      sdk-packages: >-
+        platform-tools
+        platforms;android-37.1
+        platforms;android-36
+        build-tools;37.0.0
+      python-version: '3.15.2'
+      timeout-minutes: 45
