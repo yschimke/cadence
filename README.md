@@ -41,7 +41,7 @@ docs** on `main` from the Actions tab.
 
 The next [GitHub release](https://github.com/yschimke/cadence/releases/latest)
 includes Android APK/AAB files and self-contained desktop installers:
-Linux x64 DEB, Windows x64 MSI, and macOS Intel/Apple Silicon DMGs. Installers
+Linux x64 DEB, Windows x64 MSI, and a macOS Apple silicon DMG (Intel Macs are not supported). Installers
 bundle Java, so users do not need a JDK. Names include the version, OS and
 architecture. Desktop packaging also runs on PRs, uploading `desktop-*`
 workflow artifacts; manually dispatching **Release** builds artifacts without
