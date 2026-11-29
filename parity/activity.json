@@ -1,11 +1,43 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-11-29T00:30:50.146Z",
+  "generatedAt": "2026-11-29T14:20:23.302Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "733fb32d7e8764be5b403e82dca3ddfc04cc066e",
+        "subject": "chore(deps): update dependency python to v3.15.2 (#744)",
+        "at": "2026-11-29T14:07:18Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "d0e32701de02e737c334b655613c2536699b2b7f",
+        "subject": "chore(deps): pin dependency python to 3.13.18 (#743)",
+        "at": "2026-11-29T12:17:10Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "dca5e5d031baf122a67442006f3a7773f0f1404c",
+        "subject": "test: simulator scenarios for the headphones at the pool, run on pull requests (#742)",
+        "at": "2026-11-29T12:11:04Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "6226dea01ec68f16dff998dceb97ea561e66fa89",
+        "subject": "test: run the restore credential tests by the device's Play services version (#741)",
+        "at": "2026-11-29T07:34:11Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "8cfd77c25d30db70e6728c096568c5030d16f85b",
         "subject": "test: zero-tap sign-in restoration device test for the credential vault's escrow (#740)",
@@ -451,38 +483,6 @@
         "subject": "fix: pin swim clock in notification previews (#681)",
         "at": "2026-11-21T11:36:55Z",
         "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "466aeada88c40b36a67d8c5fd011242604ada638",
-        "subject": "feat: put the status card's buttons beside the status, at 48dp (#680)",
-        "at": "2026-11-21T11:30:12Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "9235498e998fcdf012f175997b2fa4366870950a",
-        "subject": "fix(deps): update dependency ee.schimke.composeai:rc-players-bom to v3.10.0 (#679)",
-        "at": "2026-11-21T11:20:25Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "8210f30b8f768e27b7bd65ecfb7d0c3fca4ec147",
-        "subject": "feat: one status card on Home, and clearer folders-plus-one-service sources (#677)",
-        "at": "2026-11-21T10:58:04Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "f1c7be734a062ed9a2271b826de8404288a3f362",
-        "subject": "chore(main): release 0.1.34 (#676)",
-        "at": "2026-11-21T09:25:18Z",
-        "author": "github-actions[bot]",
         "previewIds": [],
         "components": []
       }
