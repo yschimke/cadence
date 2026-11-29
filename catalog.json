@@ -17895,7 +17895,7 @@
     "ee.schimke.cadence (CadenceTheme)"
   ],
   "renderer": "compose-preview 2.79.0",
-  "generatedAt": "2026-11-28T20:46:01.162Z",
+  "generatedAt": "2026-11-29T00:30:46.051Z",
   "failures": [
     {
       "id": "render-failed--googleoauthactivity--activity-googleoauthactivity",
@@ -17967,7 +17967,7 @@
   "componentsFile": "components.json",
   "source": {
     "repo": "yschimke/cadence",
-    "ref": "3017138c585f744f358e6ba36ab9070cbf0d6f02",
+    "ref": "8cfd77c25d30db70e6728c096568c5030d16f85b",
     "module": ""
   }
 }

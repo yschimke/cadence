@@ -1,11 +1,27 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-11-28T20:46:05.952Z",
+  "generatedAt": "2026-11-29T00:30:50.146Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "8cfd77c25d30db70e6728c096568c5030d16f85b",
+        "subject": "test: zero-tap sign-in restoration device test for the credential vault's escrow (#740)",
+        "at": "2026-11-29T00:19:11Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "10b3847dede92cfa20ca11b3dcd021e78dd7e6b8",
+        "subject": "chore(deps): update yschimke/livery action to v0.27.0 (#739)",
+        "at": "2026-11-28T20:39:31Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "3017138c585f744f358e6ba36ab9070cbf0d6f02",
         "subject": "test: wait for frames and the shade instead of fixed sleeps in NotificationBodyDeviceTest (#738)",
@@ -467,22 +483,6 @@
         "subject": "chore(main): release 0.1.34 (#676)",
         "at": "2026-11-21T09:25:18Z",
         "author": "github-actions[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "67c86b0f815e48f05ee3630f4b66aae9c704d774",
-        "subject": "feat: add Libro.fm as an audiobook source (#675)",
-        "at": "2026-11-21T09:15:43Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "2e26213f4fbc4da20156f79b304c4aa3d0634461",
-        "subject": "chore(deps): update github-actions (#674)",
-        "at": "2026-11-21T03:24:02Z",
-        "author": "renovate[bot]",
         "previewIds": [],
         "components": []
       }
