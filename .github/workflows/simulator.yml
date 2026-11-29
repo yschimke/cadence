@@ -12,17 +12,6 @@ name: Simulator
 
 on:
   pull_request:
-    paths:
-      - 'composeApp/**'
-      - 'shared/**'
-      - 'rcsp/**'
-      - 'swimUi/**'
-      - 'wearCompanionContract/**'
-      - 'gradle/**'
-      - '*.gradle.kts'
-      - 'gradle.properties'
-      - 'simulator/**'
-      - '.github/workflows/simulator.yml'
   workflow_dispatch:
 
 concurrency:
@@ -31,10 +20,38 @@ concurrency:
 
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
+  # The simulator tests run when the PR touches what they exercise (these were the workflow's paths).
+  # The workflow itself always runs, so `Simulator` below reports on every PR and can be required.
+  changes:
+    name: Simulator changes
+    runs-on: ubuntu-latest
+    outputs:
+      simulator: ${{ steps.files.outputs.simulator }}
+    steps:
+      - id: files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" != pull_request ]; then echo "simulator=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          run=false
+          while IFS= read -r file; do
+            case "$file" in
+              composeApp/*|shared/*|rcsp/*|swimUi/*|wearCompanionContract/*|gradle/*|*.gradle.kts|gradle.properties|simulator/*|.github/workflows/simulator.yml) run=true ;;
+            esac
+          done < <(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --paginate --jq '.[].filename')
+          echo "simulator=$run" >> "$GITHUB_OUTPUT"
+          echo "Simulator tests needed: $run"
+
   scenarios:
     name: Simulator scenarios
+    needs: changes
+    if: ${{ needs.changes.outputs.simulator == 'true' }}
     uses: yschimke/android-simulator/.github/workflows/simulator-tests.yml@v0.7.0
     with:
       version: 0.7.0
@@ -51,3 +68,22 @@ jobs:
         build-tools;37.0.0
       python-version: '3.15.2'
       timeout-minutes: 45
+
+  # The check to require: the tests' own checks only exist when they run (and are named after the
+  # reusable workflow's job), this one reports on every PR.
+  status:
+    name: Simulator
+    if: always()
+    needs: [changes, scenarios]
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          CHANGES: ${{ needs.changes.result }}
+          TESTS: ${{ needs.scenarios.result }}
+        run: |
+          echo "changes: $CHANGES, simulator tests: $TESTS"
+          [ "$CHANGES" = success ] || { echo "::error::the changes job $CHANGES"; exit 1; }
+          case "$TESTS" in
+            success|skipped) ;;
+            *) echo "::error::simulator tests: $TESTS"; exit 1 ;;
+          esac
