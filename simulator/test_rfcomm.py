@@ -3,8 +3,9 @@ working mode and an EQ preset round-trip, the headset played by peers/openswim.p
 import time
 import unittest
 
-from openswim import EQUALIZER, QUERY_STATE, REQUEST, WORKING_MODE, OpenSwimHeadset
+# support first: it puts peers/ on the path that openswim is imported from.
 from support import FEF0, HEADSET, SimulatorTestCase
+from openswim import EQUALIZER, QUERY_STATE, REQUEST, WORKING_MODE, OpenSwimHeadset
 
 CONNECT = "android.permission.BLUETOOTH_CONNECT"
 
