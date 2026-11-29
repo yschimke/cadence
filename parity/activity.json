@@ -1,11 +1,59 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-11-29T14:20:23.302Z",
+  "generatedAt": "2026-11-29T22:19:05.877Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "4cea1aaf98884c35e763d14223744b1190ad003c",
+        "subject": "chore(deps): update dependency com.ncorti.ktfmt.gradle to v0.29.0 (#751)",
+        "at": "2026-11-29T22:07:05Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "117dfe89555b98b202c35c9b28088b0690c1eec8",
+        "subject": "chore(deps): update yschimke/compose-ai-tools action to v2.105.0 (#750)",
+        "at": "2026-11-29T17:18:24Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "887a80a4da00893cd9ad02aab06061b8dc3421ae",
+        "subject": "ci: report a requirable Simulator status on every PR (#748)",
+        "at": "2026-11-29T15:34:11Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "e1b3e800d04472e041376609047ef95c767ca0a6",
+        "subject": "ci: run the simulator tests through android-simulator's reusable workflow (#747)",
+        "at": "2026-11-29T15:13:40Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "61967d5cbc17a53e50c2ac2c9f6c5b3c4008f916",
+        "subject": "ci: drop the Intel Mac desktop installer (#746)",
+        "at": "2026-11-29T14:16:24Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "48589770cbd5e4f9f5b22cafab08e89bfc5ba3df",
+        "subject": "ci: run the simulator scenarios on android-simulator 0.6.0 (#745)",
+        "at": "2026-11-29T14:10:22Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "733fb32d7e8764be5b403e82dca3ddfc04cc066e",
         "subject": "chore(deps): update dependency python to v3.15.2 (#744)",
@@ -435,54 +483,6 @@
         "subject": "chore(main): release 0.1.36 (#687)",
         "at": "2026-11-21T15:33:46Z",
         "author": "github-actions[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "33259066473bb917bb2ccd18f32d0f5d9c26543d",
-        "subject": "feat: keep Pocket Casts and Libro.fm together; shorter download notification and podcast UI fixes (#686)",
-        "at": "2026-11-21T15:29:15Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "51ae1d3da57f0f74c2b02cba235b4e4b3471b072",
-        "subject": "ci: switch compose-preview workflows to reusable workflows (#685)",
-        "at": "2026-11-21T14:48:37Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "cca156f378ca6b11b02d852cd6d9a4cb844f1d89",
-        "subject": "chore(main): release 0.1.35 (#678)",
-        "at": "2026-11-21T13:10:39Z",
-        "author": "github-actions[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "cf16752ebf974483293159e81c916ef69f7de9d3",
-        "subject": "ci: speed up compose-preview with module scoping and PR gate (#684)",
-        "at": "2026-11-21T12:51:00Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "acef3ae46e8a8739486ad179f4baaf3886191775",
-        "subject": "feat: add the Libro.fm MP3 fallback, and split as is, by time or by chapter (#683)",
-        "at": "2026-11-21T12:43:58Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "cdcf602cce374d7cde4e2eef2846674ea7aa0ca9",
-        "subject": "fix: pin swim clock in notification previews (#681)",
-        "at": "2026-11-21T11:36:55Z",
-        "author": "Yuri Schimke",
         "previewIds": [],
         "components": []
       }
