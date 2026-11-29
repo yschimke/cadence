@@ -1,0 +1,12 @@
+# The pool, with the headphones answering their RFCOMM control channel: peers/openswim.py plays
+# the OpenSwim Pro's side, so a manual run can switch modes and EQ presets.
+#   android-simulator composeApp-debug.apk --state simulator/fixtures/pool-headset.yaml --launcher
+# The peer imports android_simulator: pip install it, or put the simulator's clients/python on
+# PYTHONPATH.
+include: pool.yaml
+name: at the pool, headphones answering
+peer:
+  - name: openswim
+    dir: ../peers
+    command: [python3, openswim.py, "A4:C1:38:00:5A:02"]
+    addresses: ["A4:C1:38:00:5A:02"]

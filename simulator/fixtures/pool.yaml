@@ -1,0 +1,20 @@
+# At the pool: the OpenSwim Pro headphones are connected over Bluetooth audio (A2DP/HFP) and
+# offer their RFCOMM control service (0xFEF0), and their SWIM PRO drive is plugged in over USB.
+# The phone is offline, on 40% battery.
+#   android-simulator composeApp-debug.apk --state simulator/fixtures/pool.yaml --launcher
+name: at the pool
+battery: { level: 40, plugged: none }
+network: { mode: offline }
+bluetooth:
+  - op: connect
+    address: "A4:C1:38:00:5A:02"
+    name: "OpenSwim Pro"
+    battery: 70
+    uuids: ["0000fef0-0000-1000-8000-00805f9b34fb"]
+usb:
+  - op: attach
+    vendorId: "05E3"
+    productId: "0761"
+    manufacturer: "Genesys Logic"
+    product: "SWIM PRO"
+    storage: { label: "SWIM PRO", uuid: "1A2B-3C4D" }
