@@ -174,9 +174,9 @@ class PodcastPreparationWorker(
     val ok = coroutineScope {
       val updates =
         launch(start = CoroutineStart.UNDISPATCHED) {
-          // Percent updates arrive often; the notification only needs whole steps.
+          // Fractional progress arrives every 500ms; the notification only needs whole steps.
           combine(controller.status, controller.progress) { message, fraction ->
-              message to fraction
+              message to fraction?.let { (it.coerceIn(0f, 1f) * 100).toInt() / 100f }
             }
             .drop(1)
             .distinctUntilChanged()

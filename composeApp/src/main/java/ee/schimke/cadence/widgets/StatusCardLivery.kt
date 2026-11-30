@@ -73,7 +73,9 @@ class StatusCardLivery(private val livery: WidgetLivery) : StatusCardRenderer {
             val out =
               instantiator.instantiate(
                 loaded.bytes,
-                bound.bindings,
+                // Keep headline and pool state as live named variables so progress ticks animate
+                // in-place on the playing document instead of recreating the player View.
+                bound.bindings.copy(values = bound.bindings.values - LIVE_INPUTS),
                 widthDp,
                 heightDp,
                 maxBytes = MAX_BYTES,
@@ -108,6 +110,17 @@ class StatusCardLivery(private val livery: WidgetLivery) : StatusCardRenderer {
 
     /** A design's whole card, with every row's branch: well over any one state's size. */
     const val MAX_BYTES = 200_000L
+
+    /**
+     * Named inputs written straight into the playing View so progress animates without re-binding.
+     */
+    val LIVE_INPUTS =
+      setOf(
+        StatusCardTemplate.HEADLINE,
+        StatusCardTemplate.SWIMMING,
+        StatusCardTemplate.STANDING,
+        StatusCardTemplate.PROGRESS,
+      )
 
     /** Home's own player: the launcher widgets' document profile, inside the app. */
     val CAPABILITIES =

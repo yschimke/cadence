@@ -357,8 +357,11 @@ private fun SyncMetricLine(
 /** The shortest launcher slot that has room for the widget's button. */
 private const val WIDGET_BUTTON_MIN_DP = 196
 
-/** Width of Home's right-hand column of icons and buttons: room for a "Sync folders" pill. */
-const val SIDE_COLUMN_DP = 148f
+/** Width of Home's right-hand column of icons and buttons: two 48dp icon buttons wide. */
+const val SIDE_COLUMN_DP = 96f
+
+/** Width of an icon-only action pill (Download, Process, Sync, etc.) in the status card. */
+const val STATUS_ICON_BUTTON_WIDTH_DP = 64f
 
 /** At most this many buttons share a row in the status card. */
 const val STATUS_BUTTONS_PER_ROW = 2
@@ -438,10 +441,17 @@ private fun SyncChangesRow(
 @Composable
 @RemoteComposable
 private fun StatusButton(button: StatusCardButton, colors: WidgetColors, fill: Boolean = false) {
+  val icon = statusButtonIcon(button.id)
   RemoteBox(
     modifier =
       RemoteModifier.height(48.rdp)
-        .let { if (fill) it.fillMaxWidth() else it }
+        .let {
+          when {
+            icon != null -> it.width(STATUS_ICON_BUTTON_WIDTH_DP.rdp)
+            fill -> it.fillMaxWidth()
+            else -> it
+          }
+        }
         .clip(RemoteRoundedCornerShape(24.rdp))
         .let { if (button.primary) it.background(colors.primary.rc) else it }
         .semantics {
@@ -449,11 +459,10 @@ private fun StatusButton(button: StatusCardButton, colors: WidgetColors, fill: B
           role = RemoteRole.Button
         }
         .clickable(rcWidgetHostAction(name = button.id, payload = button.id))
-        .padding(horizontal = 16.rdp),
+        .let { if (icon == null) it.padding(horizontal = 16.rdp) else it },
     contentAlignment = RemoteAlignment.Center,
   ) {
     val content = if (button.primary) colors.onPrimary else colors.primary
-    val icon = statusButtonIcon(button.id)
     // A known action reads as its icon; the label stays as what a screen reader says.
     if (icon != null) SyncStatusIcon(icon, content, 24)
     else

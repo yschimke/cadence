@@ -3,6 +3,9 @@
 package ee.schimke.cadence.home
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
@@ -696,7 +699,15 @@ private fun WorkProgress(work: PodcastWorkUi) {
     )
     val fraction = work.fraction
     if (fraction == null) LinearWavyProgressIndicator(Modifier.fillMaxWidth())
-    else LinearProgressIndicator(progress = { fraction }, modifier = Modifier.fillMaxWidth())
+    else {
+      val animatedFraction by
+        animateFloatAsState(
+          targetValue = fraction.coerceIn(0f, 1f),
+          animationSpec = tween(durationMillis = 500, easing = LinearEasing),
+          label = "workProgress",
+        )
+      LinearProgressIndicator(progress = { animatedFraction }, modifier = Modifier.fillMaxWidth())
+    }
   }
 }
 

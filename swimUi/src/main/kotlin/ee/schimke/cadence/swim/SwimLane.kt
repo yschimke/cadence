@@ -213,8 +213,13 @@ fun SwimmingPool(
         val inWater = stood.select(0f.rf, 1f.rf)
         val motion = LapMotion(clock, lapSeconds)
         val direction = lapping.select(motion.direction, 1f.rf)
-        val position =
-          tracking.select(clamp(progress, 0f, 1f), lapping.select(motion.position, 0f.rf))
+        val clampedProgress = clamp(progress, 0f, 1f)
+        // Progress updates arrive every 0.5s; a matching 0.5s linear tween keeps a steady download
+        // swimming continuously instead of pausing between ticks.
+        val animatedProgress =
+          if (progress.constantValueOrNull != null) clampedProgress
+          else animateLinear(clampedProgress, ProgressTweenSeconds)
+        val position = tracking.select(animatedProgress, lapping.select(motion.position, 0f.rf))
         // Off the laps the turn has long finished, which leaves the steady swimming pose.
         val turnClock = lapping.select(motion.lapClock, SettledTurnSeconds.rf)
         // Treading water: bobbing by the wall, unhurried strokes.
@@ -244,6 +249,9 @@ fun SwimmingPool(
 
 /** [SwimmingPool]'s progress when there is none. */
 const val NoProgress = -1f
+
+/** Duration of the linear tween between swimmer progress updates, matching the 0.5s tick. */
+private const val ProgressTweenSeconds = 0.5f
 
 /** Long past a flip turn and its glide, where [drawSwimmer] settles on the steady pose. */
 private const val SettledTurnSeconds = 100f

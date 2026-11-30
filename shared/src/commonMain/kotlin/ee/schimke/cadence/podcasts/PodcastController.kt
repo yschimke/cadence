@@ -4,7 +4,7 @@ package ee.schimke.cadence.podcasts
 
 import androidx.compose.runtime.Composable
 import kotlin.time.Clock
-import kotlin.time.Duration.Companion.seconds
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeMark
 import kotlin.time.TimeSource
 import kotlinx.coroutines.CancellationException
@@ -349,19 +349,21 @@ class PodcastController(val platform: PodcastPlatform) {
       status.value = label
       progress.value = index.toFloat() / missing.size
       publish()
-      var shownPercent = -1
+      var shownBytes = -1L
       var shownAt: TimeMark? = null
       try {
         platform.downloadOriginal(downloadable(episode)) { bytes, total ->
           if (total <= 0) return@downloadOriginal
-          // Reported per buffer; the UI and notification get whole-percent steps, at most once a
-          // second (plus the first and the last).
-          val percent = (bytes * 100 / total).toInt().coerceIn(0, 100)
-          val due = shownAt.let { it == null || it.elapsedNow() >= 1.seconds } || percent == 100
-          if (percent != shownPercent && due) {
-            shownPercent = percent
+          // Reported per buffer; publish fractional progress every 500ms (plus first and final
+          // chunks) so the 0.5s linear animation moves smoothly across a steady download.
+          val done = bytes >= total
+          val due = shownAt.let { it == null || it.elapsedNow() >= 500.milliseconds } || done
+          if (bytes != shownBytes && due) {
+            shownBytes = bytes
             shownAt = TimeSource.Monotonic.markNow()
-            progress.value = (index + percent / 100f) / missing.size
+            val fraction = (bytes.toDouble() / total).toFloat().coerceIn(0f, 1f)
+            val percent = (bytes * 100 / total).toInt().coerceIn(0, 100)
+            progress.value = (index + fraction) / missing.size
             status.value = "$label · $percent%"
           }
         }
