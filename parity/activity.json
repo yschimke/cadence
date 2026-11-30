@@ -1,11 +1,19 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-11-29T22:19:05.877Z",
+  "generatedAt": "2026-11-30T06:46:04.679Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "9bc3d5b0b8fde2c53802075751ed73302d8ebe9e",
+        "subject": "chore(deps): update yschimke/android-simulator action to v0.8.0 (#749)",
+        "at": "2026-11-29T22:32:53Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "4cea1aaf98884c35e763d14223744b1190ad003c",
         "subject": "chore(deps): update dependency com.ncorti.ktfmt.gradle to v0.29.0 (#751)",
@@ -475,14 +483,6 @@
         "subject": "chore(deps): update yschimke/livery action to v0.21.0 (#688)",
         "at": "2026-11-21T16:14:26Z",
         "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "ed2e8ccf8d1d8d9e16100b3bd8564ae2e3295d60",
-        "subject": "chore(main): release 0.1.36 (#687)",
-        "at": "2026-11-21T15:33:46Z",
-        "author": "github-actions[bot]",
         "previewIds": [],
         "components": []
       }
