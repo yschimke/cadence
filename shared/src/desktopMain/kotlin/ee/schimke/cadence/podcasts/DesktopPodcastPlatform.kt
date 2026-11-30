@@ -92,6 +92,14 @@ open class DesktopPodcastPlatform(root: File) : FilePodcastPlatform(root) {
     }
 
   override suspend fun export(sections: List<Section>, target: String, manifest: String) =
+    export(sections, target, manifest) { _, _ -> }
+
+  override suspend fun export(
+    sections: List<Section>,
+    target: String,
+    manifest: String,
+    onProgress: (copied: Long, total: Long) -> Unit,
+  ) =
     withContext(Dispatchers.IO) {
       val volume = File(target).toPath().toRealPath()
       require(Files.isDirectory(volume))
@@ -130,7 +138,11 @@ open class DesktopPodcastPlatform(root: File) : FilePodcastPlatform(root) {
       val folders = podcastExportFolders(sections, manifest)
       // Stale episodes go first, which also frees room on a nearly full volume for the new ones.
       pruneStaleAudio(path, podcastExportPaths(sections, folders), folders.values.toSet())
+      val totalBytes = sections.sumOf { audio(it).length().coerceAtLeast(0L) }
+      var copiedBytes = 0L
+      if (totalBytes > 0) onProgress(0L, totalBytes)
       val destinations = mutableMapOf<String, java.nio.file.Path>()
+      val buffer = ByteArray(64 * 1024)
       sections.forEach { section ->
         val show = folders[section.fileName]
         val destination =
@@ -158,12 +170,23 @@ open class DesktopPodcastPlatform(root: File) : FilePodcastPlatform(root) {
               )
               dir
             }
-        commit(destination, section.fileName) {
-          Files.copy(audio(section).toPath(), it, REPLACE_EXISTING)
+        commit(destination, section.fileName) { temp ->
+          audio(section).inputStream().use { input ->
+            Files.newOutputStream(temp).use { output ->
+              while (true) {
+                val read = input.read(buffer)
+                if (read < 0) break
+                output.write(buffer, 0, read)
+                copiedBytes += read
+                if (totalBytes > 0) onProgress(copiedBytes, totalBytes)
+              }
+            }
+          }
         }
       }
       // Commit manifest last; a failed transfer never advertises a completed new manifest.
       commit(path, "cadence-manifest.json") { Files.writeString(it, manifest) }
+      if (totalBytes > 0) onProgress(totalBytes, totalBytes)
     }
 
   /**

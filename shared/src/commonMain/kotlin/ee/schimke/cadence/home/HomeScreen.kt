@@ -188,9 +188,12 @@ fun HomeScreen(
   val podcastState by podcasts.state.collectAsStateWithLifecycle()
   val podcastBusy by podcasts.busy.collectAsStateWithLifecycle()
   val podcastStatus by podcasts.status.collectAsStateWithLifecycle()
+  val podcastProgress by podcasts.progress.collectAsStateWithLifecycle()
   val podcastWork =
     rememberPodcastWork(podcasts).let {
-      if (podcastBusy && it.status == null) it.copy(status = podcastStatus) else it
+      if (podcastBusy && !it.active)
+        it.copy(status = it.status ?: podcastStatus, fraction = it.fraction ?: podcastProgress)
+      else it
     }
   val rawPodcastPlayer = rememberPodcastPlayer(podcasts, state.bluetooth.mediaAccessGranted)
   KeepPodcastScreenAwake(podcastBusy && !podcastWork.active)
@@ -634,7 +637,7 @@ private fun StatusSection(
           attention = step.needsAttention && !working,
           extras = extras,
           working = working,
-          progress = podcastWork.fraction.takeIf { podcastWork.active && !copying },
+          progress = podcastWork.fraction.takeIf { working },
         ) { id ->
           if (id == StatusCardExtras.CHANGES) changesExpanded = !changesExpanded else act(id)
         }
@@ -660,7 +663,7 @@ private fun StatusSection(
     }
     when {
       working && onCard -> Unit
-      copying -> WorkProgress(PodcastWorkUi(status = workStatus))
+      copying -> WorkProgress(PodcastWorkUi(status = workStatus, fraction = podcastWork.fraction))
       podcastWork.active -> WorkProgress(podcastWork)
       else -> podcastWork.error?.let { WorkError(it, podcastWork) }
     }

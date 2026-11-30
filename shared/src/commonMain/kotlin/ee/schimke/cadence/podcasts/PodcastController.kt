@@ -78,6 +78,17 @@ interface PodcastPlatform {
 
   suspend fun export(sections: List<Section>, target: String, manifest: String)
 
+  /**
+   * Copies [sections] to [target] and writes [manifest]. [onProgress] reports cumulative bytes
+   * copied and total bytes across all sections, possibly from another thread.
+   */
+  suspend fun export(
+    sections: List<Section>,
+    target: String,
+    manifest: String,
+    onProgress: (copied: Long, total: Long) -> Unit,
+  ) = export(sections, target, manifest)
+
   fun publishStatus(status: String, state: LocalPodcastState) {}
 
   /**
@@ -1882,11 +1893,29 @@ class PodcastController(val platform: PodcastPlatform) {
     if (!state.value.readyForDevice())
       throw PodcastProblem("Prepare all audio on this device before copying to headphones.")
     require(state.value.target.isNotBlank())
+    val label = "Copying ${count(sections.size, "file")} to headphones"
+    status.value = label
+    progress.value = 0f
+    var shownBytes = -1L
+    var shownAt: TimeMark? = null
     platform.export(
       sections,
       state.value.target,
       podcastJson.encodeToString(deviceManifest(state.value.library)),
-    )
+    ) { bytes, total ->
+      if (total <= 0) return@export
+      val done = bytes >= total
+      val due = shownAt.let { it == null || it.elapsedNow() >= 500.milliseconds } || done
+      if (bytes != shownBytes && due) {
+        shownBytes = bytes
+        shownAt = TimeSource.Monotonic.markNow()
+        val fraction = (bytes.toDouble() / total).toFloat().coerceIn(0f, 1f)
+        val percent = (bytes * 100 / total).toInt().coerceIn(0, 100)
+        progress.value = fraction
+        status.value = "$label · $percent%"
+      }
+    }
+    progress.value = 1f
     save(
       state.value.copy(
         copiedSectionIds = sections.map { it.id }.toSet(),

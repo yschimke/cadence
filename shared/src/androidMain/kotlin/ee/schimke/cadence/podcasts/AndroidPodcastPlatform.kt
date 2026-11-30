@@ -195,9 +195,17 @@ constructor(
     }
 
   override suspend fun export(sections: List<Section>, target: String, manifest: String) =
+    export(sections, target, manifest) { _, _ -> }
+
+  override suspend fun export(
+    sections: List<Section>,
+    target: String,
+    manifest: String,
+    onProgress: (copied: Long, total: Long) -> Unit,
+  ) =
     withContext(Dispatchers.IO) {
       try {
-        exportTo(sections, target, manifest)
+        exportTo(sections, target, manifest, onProgress)
       } catch (e: PodcastProblem) {
         throw e
       } catch (e: kotlinx.coroutines.CancellationException) {
@@ -231,7 +239,12 @@ constructor(
     }
   }
 
-  private fun exportTo(sections: List<Section>, target: String, manifest: String) {
+  private fun exportTo(
+    sections: List<Section>,
+    target: String,
+    manifest: String,
+    onProgress: (copied: Long, total: Long) -> Unit,
+  ) {
     val volume =
       requireNotNull(DocumentFile.fromTreeUri(context, target.toPath().toUri())) {
         "The headphone storage isn't available"
@@ -285,7 +298,11 @@ constructor(
     val folders = podcastExportFolders(sections, manifest)
     // Stale episodes go first, which also frees room on nearly full headphones for the new ones.
     pruneStaleAudio(folder, podcastExportPaths(sections, folders), folders.values.toSet())
+    val totalBytes = sections.sumOf { audio(it).length().coerceAtLeast(0L) }
+    var copiedBytes = 0L
+    if (totalBytes > 0) onProgress(0L, totalBytes)
     val destinations = mutableMapOf<String, DocumentFile>()
+    val buffer = ByteArray(64 * 1024)
     sections.forEach { section ->
       val show = folders[section.fileName]
       val destination =
@@ -319,10 +336,19 @@ constructor(
         section.fileName,
         if (section.fileName.endsWith(".mp3")) "audio/mpeg" else "application/octet-stream",
       ) { output ->
-        audio(section).inputStream().use { it.copyTo(output) }
+        audio(section).inputStream().use { input ->
+          while (true) {
+            val read = input.read(buffer)
+            if (read < 0) break
+            output.write(buffer, 0, read)
+            copiedBytes += read
+            if (totalBytes > 0) onProgress(copiedBytes, totalBytes)
+          }
+        }
       }
     }
     write(folder, "cadence-manifest.json", "application/json") { it.write(manifest.toByteArray()) }
+    if (totalBytes > 0) onProgress(totalBytes, totalBytes)
   }
 
   /**
