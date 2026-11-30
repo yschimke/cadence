@@ -244,6 +244,42 @@ class DesktopPodcastTest {
     }
   }
 
+  @Test
+  fun exportReportsCumulativeByteProgress() = runBlocking {
+    val root = Files.createTempDirectory("cadence-desktop-progress-test").toFile()
+    try {
+      val appDir = File(root, "app")
+      val target = File(root, "usb").apply { mkdirs() }
+      val platform = DesktopPodcastPlatform(appDir)
+      val id1 = "a".repeat(64)
+      val id2 = "b".repeat(64)
+      val section1 = Section(id1, "ep1", "v1", 0, 1_000, "show-000000000001-$id1.mp3")
+      val section2 = Section(id2, "ep1", "v1", 1_000, 2_000, "show-000000000002-$id2.mp3")
+      // 100 KB each (> 64 KB buffer) so both sections emit multiple progress callbacks.
+      val chunkSize = 100 * 1024
+      File(appDir, "audio")
+        .apply { mkdirs() }
+        .also { dir ->
+          File(dir, section1.fileName).writeBytes(ByteArray(chunkSize) { 1 })
+          File(dir, section2.fileName).writeBytes(ByteArray(chunkSize) { 2 })
+        }
+      val updates = mutableListOf<Pair<Long, Long>>()
+      platform.export(listOf(section1, section2), target.path, "{}") { copied, total ->
+        updates += copied to total
+      }
+      val expectedTotal = (chunkSize * 2).toLong()
+      assertEquals(0L to expectedTotal, updates.first())
+      assertEquals(expectedTotal to expectedTotal, updates.last())
+      assertTrue(updates.size >= 4, "Expected chunked progress updates, got $updates")
+      assertTrue(
+        updates.zipWithNext().all { (a, b) -> a.first <= b.first && a.second == b.second },
+        "Progress must be monotonic with constant total: $updates",
+      )
+    } finally {
+      root.deleteRecursively()
+    }
+  }
+
   private fun command(vararg args: String): String {
     val process = ProcessBuilder(*args).redirectErrorStream(true).start()
     val text = process.inputStream.bufferedReader().readText()
