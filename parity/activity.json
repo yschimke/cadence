@@ -1,11 +1,19 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-11-30T08:50:05.059Z",
+  "generatedAt": "2026-11-30T09:03:42.171Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "a5c03b7c7f7ff0d7b3a03b7d9614f58ac5da76fa",
+        "subject": "fix(deps): update livery to v0.27.0 (#754)",
+        "at": "2026-11-30T08:46:08Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "3481a98733d0e71d3f445ed0cf4fa53dcfa60967",
         "subject": "feat: report headphone copy progress to the swimmer (#753)",
@@ -474,14 +482,6 @@
         "sha": "367060b7da7f221e36d65ef5c2902213e5666b01",
         "subject": "fix: retry a device-only restore-key escrow until it reaches the cloud (#693)",
         "at": "2026-11-21T18:14:35Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "d58385d611af10633247cc3660a78cd8c06a280d",
-        "subject": "fix(deps): update compose-preview-daemon-bom to v3.28.2 with Robolectric 4.18 (#689)",
-        "at": "2026-11-21T17:21:23Z",
         "author": "Yuri Schimke",
         "previewIds": [],
         "components": []
