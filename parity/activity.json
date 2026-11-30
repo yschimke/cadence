@@ -1,11 +1,27 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-11-30T06:46:04.679Z",
+  "generatedAt": "2026-11-30T08:50:05.059Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "3481a98733d0e71d3f445ed0cf4fa53dcfa60967",
+        "subject": "feat: report headphone copy progress to the swimmer (#753)",
+        "at": "2026-11-30T08:36:25Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "ca5e3573ef543c16abc3bc85f17e4bb831dcb0dc",
+        "subject": "fix: desktop menu crash, smooth 0.5s swimmer progress, and narrower action buttons (#752)",
+        "at": "2026-11-30T08:12:54Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "9bc3d5b0b8fde2c53802075751ed73302d8ebe9e",
         "subject": "chore(deps): update yschimke/android-simulator action to v0.8.0 (#749)",
@@ -467,22 +483,6 @@
         "subject": "fix(deps): update compose-preview-daemon-bom to v3.28.2 with Robolectric 4.18 (#689)",
         "at": "2026-11-21T17:21:23Z",
         "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "8693842bb593067b9093a4eab48dbe4a94e37515",
-        "subject": "feat: restore sign-in on a new phone via Restore Credentials (#690)",
-        "at": "2026-11-21T17:20:28Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "3bd537e0259153a5ba26fdc8018a392eaee951db",
-        "subject": "chore(deps): update yschimke/livery action to v0.21.0 (#688)",
-        "at": "2026-11-21T16:14:26Z",
-        "author": "renovate[bot]",
         "previewIds": [],
         "components": []
       }
