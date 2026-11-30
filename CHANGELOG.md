@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.1.42](https://github.com/yschimke/cadence/compare/v0.1.41...v0.1.42) (2026-11-30)
+
+
+### Features
+
+* report headphone copy progress to the swimmer ([#753](https://github.com/yschimke/cadence/issues/753)) ([3481a98](https://github.com/yschimke/cadence/commit/3481a98733d0e71d3f445ed0cf4fa53dcfa60967))
+
+
+### Bug Fixes
+
+* **deps:** update livery to v0.27.0 ([#754](https://github.com/yschimke/cadence/issues/754)) ([a5c03b7](https://github.com/yschimke/cadence/commit/a5c03b7c7f7ff0d7b3a03b7d9614f58ac5da76fa))
+* desktop menu crash, smooth 0.5s swimmer progress, and narrower action buttons ([#752](https://github.com/yschimke/cadence/issues/752)) ([ca5e357](https://github.com/yschimke/cadence/commit/ca5e3573ef543c16abc3bc85f17e4bb831dcb0dc))
+* keep Home status card height stable across sync status changes ([#732](https://github.com/yschimke/cadence/issues/732)) ([4b1b1b1](https://github.com/yschimke/cadence/commit/4b1b1b173f75406fcd275e80cb543b2fa1eb1749))
+
 ## [0.1.41](https://github.com/yschimke/cadence/compare/v0.1.40...v0.1.41) (2026-11-26)
 
 
