@@ -1,6 +1,6 @@
 {
     "formatVersion": "compose-preview-history/v1",
-    "generatedFrom": "bba2969259522f89adf779cdfba71145ae186d04",
+    "generatedFrom": "9c872ee6027530dcb45869b0e83f30939fcc472d",
     "previews": {
         "composeApp/activity__MainActivity": {
             "path": "renders/composeApp/activity__MainActivity.png",
@@ -2814,6 +2814,13 @@
             "path": "renders/composeApp/PodcastWidgetMp3LargePreview_Podcast_widget_MP3_large-06e82c93.png",
             "versions": [
                 {
+                    "blob": "3eb3b92c12b25a0bc2e96f391a3e3e10a43d4cbc",
+                    "commit": "9c872ee6027530dcb45869b0e83f30939fcc472d",
+                    "date": "2026-11-30T08:18:39Z",
+                    "sourceSha": "ca5e3573",
+                    "commits": 1
+                },
+                {
                     "blob": "bc5ba7207bda6f60a983ab271c3eedac768e40ac",
                     "commit": "e853354de0bcc7dd0a0cb027ba31edaf4b9e1055",
                     "date": "2026-11-25T08:36:38Z",
@@ -3346,7 +3353,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 76,
+            "observations": 77,
             "unstable": false,
             "flapCount": 0
         },
@@ -4465,6 +4472,13 @@
             "path": "renders/composeApp/PodcastWidgetTallPreview_Podcast_widget_MP3_tall-26f28a8b.png",
             "versions": [
                 {
+                    "blob": "f74c68eb68c7473edf0e49948f3e41805a62c009",
+                    "commit": "9c872ee6027530dcb45869b0e83f30939fcc472d",
+                    "date": "2026-11-30T08:18:39Z",
+                    "sourceSha": "ca5e3573",
+                    "commits": 1
+                },
+                {
                     "blob": "0e1fb63795ee7676abef5b7bb75699554bfc8afd",
                     "commit": "e853354de0bcc7dd0a0cb027ba31edaf4b9e1055",
                     "date": "2026-11-25T08:36:38Z",
@@ -4486,7 +4500,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
@@ -4530,6 +4544,13 @@
             "path": "renders/composeApp/StatusCardPreparingAnimatedPreview_Status_card_preparing_animated-07d67969.gif",
             "versions": [
                 {
+                    "blob": "86671989b6dbec78ec11a11d8083234d482013c2",
+                    "commit": "9c872ee6027530dcb45869b0e83f30939fcc472d",
+                    "date": "2026-11-30T08:18:39Z",
+                    "sourceSha": "ca5e3573",
+                    "commits": 1
+                },
+                {
                     "blob": "ab324d519e719c977acfa0dcbd08efb0b8cc1194",
                     "commit": "e853354de0bcc7dd0a0cb027ba31edaf4b9e1055",
                     "date": "2026-11-25T08:36:38Z",
@@ -4544,13 +4565,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 2,
+            "observations": 3,
             "unstable": false,
             "flapCount": 0
         },
         "composeApp/ee.schimke.cadence.preview.PodcastWidgetPreviewsKt.StatusCardPreparingPreview_Status card · preparing": {
             "path": "renders/composeApp/StatusCardPreparingPreview_Status_card_preparing-f64cb6f5.png",
             "versions": [
+                {
+                    "blob": "18291d49d216c0f913543dc0c85e9f7ef1cded67",
+                    "commit": "9c872ee6027530dcb45869b0e83f30939fcc472d",
+                    "date": "2026-11-30T08:18:39Z",
+                    "sourceSha": "ca5e3573",
+                    "commits": 1
+                },
                 {
                     "blob": "91c425baabfce4170da462c5f93a04f0b6103fef",
                     "commit": "e853354de0bcc7dd0a0cb027ba31edaf4b9e1055",
@@ -4566,13 +4594,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 2,
+            "observations": 3,
             "unstable": false,
             "flapCount": 0
         },
         "composeApp/ee.schimke.cadence.preview.PodcastWidgetPreviewsKt.StatusCardSyncingAnimatedPreview_Status card · syncing · animated": {
             "path": "renders/composeApp/StatusCardSyncingAnimatedPreview_Status_card_syncing_animated-8efdeb82.gif",
             "versions": [
+                {
+                    "blob": "bc69d370537bbe8a5268b4a8dd0be94dbe8be6eb",
+                    "commit": "9c872ee6027530dcb45869b0e83f30939fcc472d",
+                    "date": "2026-11-30T08:18:39Z",
+                    "sourceSha": "ca5e3573",
+                    "commits": 1
+                },
                 {
                     "blob": "6f1e1919ae37906177c95c1c38a89887c7b37ed4",
                     "commit": "e853354de0bcc7dd0a0cb027ba31edaf4b9e1055",
@@ -4588,7 +4623,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 2,
+            "observations": 3,
             "unstable": false,
             "flapCount": 0
         },
@@ -5047,6 +5082,13 @@
             "path": "renders/composeApp/HomeChooseDriveProcessPreview_Home_choose_drive_to_process-03be1471.png",
             "versions": [
                 {
+                    "blob": "2273fa65eb33a610da4a115d4988f6aa0e606d47",
+                    "commit": "9c872ee6027530dcb45869b0e83f30939fcc472d",
+                    "date": "2026-11-30T08:18:39Z",
+                    "sourceSha": "ca5e3573",
+                    "commits": 1
+                },
+                {
                     "blob": "b0057697ea955db0e947a9f815b9dbe97d2db5a8",
                     "commit": "e853354de0bcc7dd0a0cb027ba31edaf4b9e1055",
                     "date": "2026-11-25T08:36:38Z",
@@ -5068,13 +5110,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
         "composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeConnectedControlsPreview_Home — headphones and controls": {
             "path": "renders/composeApp/HomeConnectedControlsPreview_Home_headphones_and_controls-d527acc7.png",
             "versions": [
+                {
+                    "blob": "e964d5a1983e0e4e429b846b562ade11dec3bfc3",
+                    "commit": "9c872ee6027530dcb45869b0e83f30939fcc472d",
+                    "date": "2026-11-30T08:18:39Z",
+                    "sourceSha": "ca5e3573",
+                    "commits": 1
+                },
                 {
                     "blob": "13218f7f60226d4f10d3496e7d24537beb3761dd",
                     "commit": "e853354de0bcc7dd0a0cb027ba31edaf4b9e1055",
@@ -5146,13 +5195,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 10,
+            "observations": 11,
             "unstable": false,
             "flapCount": 0
         },
         "composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeDownloadFailedPreview_Home — download failed": {
             "path": "renders/composeApp/HomeDownloadFailedPreview_Home_download_failed-c8141de9.png",
             "versions": [
+                {
+                    "blob": "78563ccd2e0e2dfa8e001c77f1df774cfefa63a2",
+                    "commit": "9c872ee6027530dcb45869b0e83f30939fcc472d",
+                    "date": "2026-11-30T08:18:39Z",
+                    "sourceSha": "ca5e3573",
+                    "commits": 1
+                },
                 {
                     "blob": "07a4d032fbc79697b3887a4d69fa12851fa87abd",
                     "commit": "03cc05449e4084a04ff21db856958f1242d8f693",
@@ -5224,13 +5280,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 10,
+            "observations": 11,
             "unstable": false,
             "flapCount": 0
         },
         "composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeDownloadingPreview_Home — downloading": {
             "path": "renders/composeApp/HomeDownloadingPreview_Home_downloading-1b5958c7.png",
             "versions": [
+                {
+                    "blob": "9b3ac466e0c45cd72c6aead237c18041d1e40c7b",
+                    "commit": "9c872ee6027530dcb45869b0e83f30939fcc472d",
+                    "date": "2026-11-30T08:18:39Z",
+                    "sourceSha": "ca5e3573",
+                    "commits": 1
+                },
                 {
                     "blob": "f59ad487fa31646bcf12454842f7350096c75503",
                     "commit": "bba2969259522f89adf779cdfba71145ae186d04",
@@ -5442,7 +5505,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 30,
+            "observations": 31,
             "unstable": false,
             "flapCount": 0
         },
@@ -5648,6 +5711,13 @@
             "path": "renders/composeApp/HomeHeadphoneControlsPreview_Home_headphone_controls-dc41f7aa.png",
             "versions": [
                 {
+                    "blob": "c2a3a7f69bcec5056ea92bc8d518cd9cb979d8ff",
+                    "commit": "9c872ee6027530dcb45869b0e83f30939fcc472d",
+                    "date": "2026-11-30T08:18:39Z",
+                    "sourceSha": "ca5e3573",
+                    "commits": 1
+                },
+                {
                     "blob": "37a4f3eb4d845d39d00be97383b678694a16b6e2",
                     "commit": "03cc05449e4084a04ff21db856958f1242d8f693",
                     "date": "2026-11-27T08:29:50Z",
@@ -5669,13 +5739,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
         "composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeHeadphonesPreview_Home — headphones connected": {
             "path": "renders/composeApp/HomeHeadphonesPreview_Home_headphones_connected-71a28d46.png",
             "versions": [
+                {
+                    "blob": "a9484374099d1ba1bd431863c8829edcaa5df421",
+                    "commit": "9c872ee6027530dcb45869b0e83f30939fcc472d",
+                    "date": "2026-11-30T08:18:39Z",
+                    "sourceSha": "ca5e3573",
+                    "commits": 1
+                },
                 {
                     "blob": "b5e0e9aca0687649805f77f936dc8ff2396239f3",
                     "commit": "e853354de0bcc7dd0a0cb027ba31edaf4b9e1055",
@@ -5810,13 +5887,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 19,
+            "observations": 20,
             "unstable": false,
             "flapCount": 0
         },
         "composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeLibraryPreview_Home — library": {
             "path": "renders/composeApp/HomeLibraryPreview_Home_library-7701225c.png",
             "versions": [
+                {
+                    "blob": "1201f0a35202aff7173a8d6de0ff34d675d495f4",
+                    "commit": "9c872ee6027530dcb45869b0e83f30939fcc472d",
+                    "date": "2026-11-30T08:18:39Z",
+                    "sourceSha": "ca5e3573",
+                    "commits": 1
+                },
                 {
                     "blob": "259927013445a996886e8da00f8be5b46fa38d2c",
                     "commit": "03cc05449e4084a04ff21db856958f1242d8f693",
@@ -5958,13 +6042,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 20,
+            "observations": 21,
             "unstable": false,
             "flapCount": 0
         },
         "composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeReadyToCopyPreview_Home — ready to copy": {
             "path": "renders/composeApp/HomeReadyToCopyPreview_Home_ready_to_copy-3a801e9d.png",
             "versions": [
+                {
+                    "blob": "538d41e1ff0b09e6790dfe299866480113d2049a",
+                    "commit": "9c872ee6027530dcb45869b0e83f30939fcc472d",
+                    "date": "2026-11-30T08:18:39Z",
+                    "sourceSha": "ca5e3573",
+                    "commits": 1
+                },
                 {
                     "blob": "09ce2c7e116bb8aacd88a9185414d882a8a33c3d",
                     "commit": "e853354de0bcc7dd0a0cb027ba31edaf4b9e1055",
@@ -6043,13 +6134,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 11,
+            "observations": 12,
             "unstable": false,
             "flapCount": 0
         },
         "composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeSetupDownloadPreview_Home — set up, to download": {
             "path": "renders/composeApp/HomeSetupDownloadPreview_Home_set_up_to_download-6ff1ff1a.png",
             "versions": [
+                {
+                    "blob": "458f88bbb730cb354d1fca346b7bbe7cc6cd7ae9",
+                    "commit": "9c872ee6027530dcb45869b0e83f30939fcc472d",
+                    "date": "2026-11-30T08:18:39Z",
+                    "sourceSha": "ca5e3573",
+                    "commits": 1
+                },
                 {
                     "blob": "2041f82c896fe3c67b71e26c6466d2ad5883e45c",
                     "commit": "03cc05449e4084a04ff21db856958f1242d8f693",
@@ -6079,13 +6177,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 4,
+            "observations": 5,
             "unstable": false,
             "flapCount": 0
         },
         "composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeSetupProcessPreview_Home — set up, to process": {
             "path": "renders/composeApp/HomeSetupProcessPreview_Home_set_up_to_process-06153b3f.png",
             "versions": [
+                {
+                    "blob": "6c55f7592dd87d5405c784cc20b296be3f08b294",
+                    "commit": "9c872ee6027530dcb45869b0e83f30939fcc472d",
+                    "date": "2026-11-30T08:18:39Z",
+                    "sourceSha": "ca5e3573",
+                    "commits": 1
+                },
                 {
                     "blob": "257290f4893a38b0ddfde88e36690fb81051f490",
                     "commit": "03cc05449e4084a04ff21db856958f1242d8f693",
@@ -6115,7 +6220,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 4,
+            "observations": 5,
             "unstable": false,
             "flapCount": 0
         },
@@ -6445,6 +6550,13 @@
             "path": "renders/composeApp/PlayStorePhoneHomeDark_Play_Store_phone_Home_dark-aef8b2b7.png",
             "versions": [
                 {
+                    "blob": "ba58445034f8a519417b29a95dec4de685d4d7e8",
+                    "commit": "9c872ee6027530dcb45869b0e83f30939fcc472d",
+                    "date": "2026-11-30T08:18:39Z",
+                    "sourceSha": "ca5e3573",
+                    "commits": 1
+                },
+                {
                     "blob": "724e8e49702d0a844211346da9114437299caed7",
                     "commit": "03cc05449e4084a04ff21db856958f1242d8f693",
                     "date": "2026-11-27T08:29:50Z",
@@ -6606,13 +6718,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 23,
+            "observations": 24,
             "unstable": false,
             "flapCount": 0
         },
         "composeApp/ee.schimke.cadence.preview.playstore.PlayStorePreviewsKt.PlayStorePhoneHomeLight_Play Store · phone · Home (light)": {
             "path": "renders/composeApp/PlayStorePhoneHomeLight_Play_Store_phone_Home_light-a1bae343.png",
             "versions": [
+                {
+                    "blob": "9aea7d762f7f473997adbe61e6296db4db0015e9",
+                    "commit": "9c872ee6027530dcb45869b0e83f30939fcc472d",
+                    "date": "2026-11-30T08:18:39Z",
+                    "sourceSha": "ca5e3573",
+                    "commits": 1
+                },
                 {
                     "blob": "1c9c8f2ea6b72ff9da9e2732d4e396bf41e32cd2",
                     "commit": "03cc05449e4084a04ff21db856958f1242d8f693",
@@ -6775,7 +6894,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 23,
+            "observations": 24,
             "unstable": false,
             "flapCount": 0
         },
@@ -6889,6 +7008,13 @@
         "composeApp/ee.schimke.cadence.preview.playstore.PlayStorePreviewsKt.PlayStoreSevenInchHomeDark_Play Store · 7_ tablet · Home (dark)": {
             "path": "renders/composeApp/PlayStoreSevenInchHomeDark_Play_Store_7_tablet_Home_dark-79090521.png",
             "versions": [
+                {
+                    "blob": "8453d60606572a37fee8c09bbe69ea387e30924d",
+                    "commit": "9c872ee6027530dcb45869b0e83f30939fcc472d",
+                    "date": "2026-11-30T08:18:39Z",
+                    "sourceSha": "ca5e3573",
+                    "commits": 1
+                },
                 {
                     "blob": "b683a411c607e9d64781d2da0540caba8537759e",
                     "commit": "03cc05449e4084a04ff21db856958f1242d8f693",
@@ -7044,13 +7170,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 22,
+            "observations": 23,
             "unstable": false,
             "flapCount": 0
         },
         "composeApp/ee.schimke.cadence.preview.playstore.PlayStorePreviewsKt.PlayStoreSevenInchHomeLight_Play Store · 7_ tablet · Home (light)": {
             "path": "renders/composeApp/PlayStoreSevenInchHomeLight_Play_Store_7_tablet_Home_light-59744afc.png",
             "versions": [
+                {
+                    "blob": "47ca3f760dfcd339aa3082b569c873cc44117af9",
+                    "commit": "9c872ee6027530dcb45869b0e83f30939fcc472d",
+                    "date": "2026-11-30T08:18:39Z",
+                    "sourceSha": "ca5e3573",
+                    "commits": 1
+                },
                 {
                     "blob": "a33e392939c2947325a6a8fa4f74967f83125d16",
                     "commit": "03cc05449e4084a04ff21db856958f1242d8f693",
@@ -7206,13 +7339,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 22,
+            "observations": 23,
             "unstable": false,
             "flapCount": 0
         },
         "composeApp/ee.schimke.cadence.preview.playstore.PlayStorePreviewsKt.PlayStoreTenInchHomeDark_Play Store · 10_ tablet · Home (dark)": {
             "path": "renders/composeApp/PlayStoreTenInchHomeDark_Play_Store_10_tablet_Home_dark-91cf4524.png",
             "versions": [
+                {
+                    "blob": "d7c445e4e901aa816c57db6a0aa1eb6d26b1c12e",
+                    "commit": "9c872ee6027530dcb45869b0e83f30939fcc472d",
+                    "date": "2026-11-30T08:18:39Z",
+                    "sourceSha": "ca5e3573",
+                    "commits": 1
+                },
                 {
                     "blob": "c064f93c765c6b25e3de5c8af6469bd9eb3d51a6",
                     "commit": "03cc05449e4084a04ff21db856958f1242d8f693",
@@ -7368,13 +7508,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 22,
+            "observations": 23,
             "unstable": false,
             "flapCount": 0
         },
         "composeApp/ee.schimke.cadence.preview.playstore.PlayStorePreviewsKt.PlayStoreTenInchHomeLight_Play Store · 10_ tablet · Home (light)": {
             "path": "renders/composeApp/PlayStoreTenInchHomeLight_Play_Store_10_tablet_Home_light-536fa195.png",
             "versions": [
+                {
+                    "blob": "fcae643af07409f45f8a36e1fba56d013d7a19e5",
+                    "commit": "9c872ee6027530dcb45869b0e83f30939fcc472d",
+                    "date": "2026-11-30T08:18:39Z",
+                    "sourceSha": "ca5e3573",
+                    "commits": 1
+                },
                 {
                     "blob": "4dc857b9541a62de7c36e84f53000e23857e2a46",
                     "commit": "03cc05449e4084a04ff21db856958f1242d8f693",
@@ -7530,7 +7677,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 22,
+            "observations": 23,
             "unstable": false,
             "flapCount": 0
         },
