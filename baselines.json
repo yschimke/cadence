@@ -348,7 +348,7 @@
     "functionName": "PodcastWidgetMp3LargePreview",
     "module": "composeApp",
     "renderBasename": "PodcastWidgetMp3LargePreview_Podcast_widget_MP3_large-06e82c93.png",
-    "sha256": "61381694300b6daa08fd38aa64727871c760fd28a75155386944f1bd30af6214",
+    "sha256": "bbba535ffaf0648194a728eab39150a89e9898717591da76e96706ea26858f09",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/PodcastWidgetPreviews.kt"
   },
   "composeApp/ee.schimke.cadence.preview.PodcastWidgetPreviewsKt.PodcastWidgetMp3LightPreview_Podcast widget \u00b7 MP3 \u00b7 light": {
@@ -396,7 +396,7 @@
     "functionName": "PodcastWidgetTallPreview",
     "module": "composeApp",
     "renderBasename": "PodcastWidgetTallPreview_Podcast_widget_MP3_tall-26f28a8b.png",
-    "sha256": "ff8d83cd66f383219cadc1200146cd63ebb70e87a2637e318f7fc9d82f4be921",
+    "sha256": "c0e9711d75e90fea65e5167d13cb68645dc7038ef1bc3c81a94c8974321a7c9c",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/PodcastWidgetPreviews.kt"
   },
   "composeApp/ee.schimke.cadence.preview.PodcastWidgetPreviewsKt.PodcastWidgetWinterPreview_Podcast widget \u00b7 winter": {
@@ -412,7 +412,7 @@
     "functionName": "StatusCardPreparingAnimatedPreview",
     "module": "composeApp",
     "renderBasename": "StatusCardPreparingAnimatedPreview_Status_card_preparing_animated-07d67969.gif",
-    "sha256": "a75e2fdcf4f4c67dc7371df01b1ebcd4ad5ec780d4f4521422430abb805abcd3",
+    "sha256": "633d1826717a0cb2a49d43a157f7bc3ae2b72159a1de8d43cd71e88d78211d76",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/PodcastWidgetPreviews.kt"
   },
   "composeApp/ee.schimke.cadence.preview.PodcastWidgetPreviewsKt.StatusCardPreparingPreview_Status card \u00b7 preparing": {
@@ -420,7 +420,7 @@
     "functionName": "StatusCardPreparingPreview",
     "module": "composeApp",
     "renderBasename": "StatusCardPreparingPreview_Status_card_preparing-f64cb6f5.png",
-    "sha256": "ace03df8385e270573da37f5e08a85c0bc76ecd7dccf2f36714fb0ca64a9ab73",
+    "sha256": "34d4c5b5794b391697991fc371872d68cf6950e33f3755fc31c617d43a534600",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/PodcastWidgetPreviews.kt"
   },
   "composeApp/ee.schimke.cadence.preview.PodcastWidgetPreviewsKt.StatusCardSyncingAnimatedPreview_Status card \u00b7 syncing \u00b7 animated": {
@@ -428,7 +428,7 @@
     "functionName": "StatusCardSyncingAnimatedPreview",
     "module": "composeApp",
     "renderBasename": "StatusCardSyncingAnimatedPreview_Status_card_syncing_animated-8efdeb82.gif",
-    "sha256": "76b0ec8c05431320dbad6c532c1f400b0650cb7edf867316820d9bc2eba0bff0",
+    "sha256": "3cdeeb1d9c0136ad594abc59328c060cd998f0d36540c1143416e8b639a5a9b8",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/PodcastWidgetPreviews.kt"
   },
   "composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.BluetoothConnectedPlayingPreview_BT controls - connected + playing": {
@@ -516,7 +516,7 @@
     "functionName": "HomeChooseDriveProcessPreview",
     "module": "composeApp",
     "renderBasename": "HomeChooseDriveProcessPreview_Home_choose_drive_to_process-03be1471.png",
-    "sha256": "6f8aacdb1953df3b19afae344911f25ec2869df8938d5b113f4acc76bf1e5510",
+    "sha256": "153737ceff570f70f3471c3e217ec6bc2c523f9fb940c838baca153dc289398c",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt"
   },
   "composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeConnectedControlsPreview_Home \u2014 headphones and controls": {
@@ -524,7 +524,7 @@
     "functionName": "HomeConnectedControlsPreview",
     "module": "composeApp",
     "renderBasename": "HomeConnectedControlsPreview_Home_headphones_and_controls-d527acc7.png",
-    "sha256": "01b8d834ca5850249eb00803ac0c2d11daa80fa21b8da552084018efd6d1734f",
+    "sha256": "0f39695c1d022d566da9e0d79b229834d44d7c332b1557fa59e0e8c1bf84dfef",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt"
   },
   "composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeDownloadFailedPreview_Home \u2014 download failed": {
@@ -532,7 +532,7 @@
     "functionName": "HomeDownloadFailedPreview",
     "module": "composeApp",
     "renderBasename": "HomeDownloadFailedPreview_Home_download_failed-c8141de9.png",
-    "sha256": "915c5bc8c07bca44af3d3059c7a276e97e8f8964ac4339110fdb70a9c6897371",
+    "sha256": "f277b8f3abf9d37a5f749b45f18cce626b46944e141fef2b810eabbc4edc162f",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt"
   },
   "composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeDownloadingPreview_Home \u2014 downloading": {
@@ -540,7 +540,7 @@
     "functionName": "HomeDownloadingPreview",
     "module": "composeApp",
     "renderBasename": "HomeDownloadingPreview_Home_downloading-1b5958c7.png",
-    "sha256": "956445784737914d514acb7315a351cca8fc303314afa4c0b3044cee3645e1c5",
+    "sha256": "ef0c7255e1bbbc06bd8dfbb47ade6c8c12daeecdbe6ffeaf0e01b717fb7c4005",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt"
   },
   "composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeEmptyPreview_Home \u2014 empty": {
@@ -564,7 +564,7 @@
     "functionName": "HomeHeadphoneControlsPreview",
     "module": "composeApp",
     "renderBasename": "HomeHeadphoneControlsPreview_Home_headphone_controls-dc41f7aa.png",
-    "sha256": "6d2cf56bc6d61d63d8373cf3dfc39d103462ab2ba261ab60e9eb56215868af6f",
+    "sha256": "b5531acb1c4ee9dee75b255d24a1381749363f0a6080c29115edf807f6633cc1",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt"
   },
   "composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeHeadphonesPreview_Home \u2014 headphones connected": {
@@ -572,7 +572,7 @@
     "functionName": "HomeHeadphonesPreview",
     "module": "composeApp",
     "renderBasename": "HomeHeadphonesPreview_Home_headphones_connected-71a28d46.png",
-    "sha256": "d9266d3ca5ae499b8168211ec0edc0e88cc26b0278e51bdd1a318740c77114de",
+    "sha256": "02062b6bbd156a0bad937d6b628e1a81848a46f2a02080da72da5147e44a9524",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt"
   },
   "composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeLibraryPreview_Home \u2014 library": {
@@ -580,7 +580,7 @@
     "functionName": "HomeLibraryPreview",
     "module": "composeApp",
     "renderBasename": "HomeLibraryPreview_Home_library-7701225c.png",
-    "sha256": "829d001481bb1ff43f05554fbbc7c05dede6621924dffd3338d29a95cb657948",
+    "sha256": "8e91f23b9c51072a5daa240d5f85240f2eb6eeb0f159bc29910dbefe492b36d0",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt"
   },
   "composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeReadyToCopyPreview_Home \u2014 ready to copy": {
@@ -588,7 +588,7 @@
     "functionName": "HomeReadyToCopyPreview",
     "module": "composeApp",
     "renderBasename": "HomeReadyToCopyPreview_Home_ready_to_copy-3a801e9d.png",
-    "sha256": "bfe90aa137a363f53f36d2db08542ee6017da2c4828bb923afe07f107053fed2",
+    "sha256": "c0312d4b0ccce9e7da0df54d4ad8b4c60059a8f6d24581d71a6d9e7e299ce037",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt"
   },
   "composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeSetupDownloadPreview_Home \u2014 set up, to download": {
@@ -596,7 +596,7 @@
     "functionName": "HomeSetupDownloadPreview",
     "module": "composeApp",
     "renderBasename": "HomeSetupDownloadPreview_Home_set_up_to_download-6ff1ff1a.png",
-    "sha256": "03fcf1e97945da819cef9bff1277e66a5da86b20d0e7d3c018d613f5d5239a4d",
+    "sha256": "f155e8858835fcc277668ffa90f4e2b0b8d75e690d0aee38cf530577c0294429",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt"
   },
   "composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeSetupProcessPreview_Home \u2014 set up, to process": {
@@ -604,7 +604,7 @@
     "functionName": "HomeSetupProcessPreview",
     "module": "composeApp",
     "renderBasename": "HomeSetupProcessPreview_Home_set_up_to_process-06153b3f.png",
-    "sha256": "693ccfcffc827f0e63aac73cfaecb15a7197399ad889afb018755d7fc940f5a5",
+    "sha256": "956154ad8a37a01236aaf6d9e1f01445a4d7a95f84c8729f45192633d8c6dada",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt"
   },
   "composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeUpToDatePreview_Home \u2014 up to date": {
@@ -668,7 +668,7 @@
     "functionName": "PlayStorePhoneHomeDark",
     "module": "composeApp",
     "renderBasename": "PlayStorePhoneHomeDark_Play_Store_phone_Home_dark-aef8b2b7.png",
-    "sha256": "962829c867f2dc962917f63b0cbe2853de919af8074d36f6c48708d94806c722",
+    "sha256": "ac0ee7754f5590366505e92d209464daf0838cf4551b8fa1ff2dda80238c2ec0",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/playstore/PlayStorePreviews.kt"
   },
   "composeApp/ee.schimke.cadence.preview.playstore.PlayStorePreviewsKt.PlayStorePhoneHomeLight_Play Store \u00b7 phone \u00b7 Home (light)": {
@@ -676,7 +676,7 @@
     "functionName": "PlayStorePhoneHomeLight",
     "module": "composeApp",
     "renderBasename": "PlayStorePhoneHomeLight_Play_Store_phone_Home_light-a1bae343.png",
-    "sha256": "ec866680e75e70d0cdcab735b7cddb08f28c39d38e0cb37ddda4cebe5b1944ac",
+    "sha256": "5811fa12aacad27543063de9abff51684f1ea461f3dbcb49ae1e837b9b889d33",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/playstore/PlayStorePreviews.kt"
   },
   "composeApp/ee.schimke.cadence.preview.playstore.PlayStorePreviewsKt.PlayStorePhoneManage_Play Store \u00b7 phone \u00b7 Manage": {
@@ -700,7 +700,7 @@
     "functionName": "PlayStoreSevenInchHomeDark",
     "module": "composeApp",
     "renderBasename": "PlayStoreSevenInchHomeDark_Play_Store_7_tablet_Home_dark-79090521.png",
-    "sha256": "ddc553223e2c0e1850d38382c5c7723a164fc671fcd148f8b210e85017bee7d1",
+    "sha256": "c17e6d4a145f14483b74876244f18278022a62b702a07e128abf873188c6b24d",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/playstore/PlayStorePreviews.kt"
   },
   "composeApp/ee.schimke.cadence.preview.playstore.PlayStorePreviewsKt.PlayStoreSevenInchHomeLight_Play Store \u00b7 7_ tablet \u00b7 Home (light)": {
@@ -708,7 +708,7 @@
     "functionName": "PlayStoreSevenInchHomeLight",
     "module": "composeApp",
     "renderBasename": "PlayStoreSevenInchHomeLight_Play_Store_7_tablet_Home_light-59744afc.png",
-    "sha256": "fdc4175a382ad52bc8729e642a61c5129b7b95e5f8984636d87a1ca0f0aab29d",
+    "sha256": "289a7e538f7ca4ca7486b7f1904bc54dcf7c741a46fc5fb5444f23e38c509878",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/playstore/PlayStorePreviews.kt"
   },
   "composeApp/ee.schimke.cadence.preview.playstore.PlayStorePreviewsKt.PlayStoreTenInchHomeDark_Play Store \u00b7 10_ tablet \u00b7 Home (dark)": {
@@ -716,7 +716,7 @@
     "functionName": "PlayStoreTenInchHomeDark",
     "module": "composeApp",
     "renderBasename": "PlayStoreTenInchHomeDark_Play_Store_10_tablet_Home_dark-91cf4524.png",
-    "sha256": "130b29256914cd5bdee62e4151ff2a503d28563261b2aad1a94672b356c5c467",
+    "sha256": "063d695713c719602ca18d6871d198811a7dfcfbb2ddc7cc6141e71aa8b73b41",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/playstore/PlayStorePreviews.kt"
   },
   "composeApp/ee.schimke.cadence.preview.playstore.PlayStorePreviewsKt.PlayStoreTenInchHomeLight_Play Store \u00b7 10_ tablet \u00b7 Home (light)": {
@@ -724,7 +724,7 @@
     "functionName": "PlayStoreTenInchHomeLight",
     "module": "composeApp",
     "renderBasename": "PlayStoreTenInchHomeLight_Play_Store_10_tablet_Home_light-536fa195.png",
-    "sha256": "6f68add1a7d9c7918f1f57db87f5b486bf886e5675c7eea1483de5ba0903145b",
+    "sha256": "62b36c1db2712d3eb026465e9526da06cc2f50dee96b0b160d9a0d33fadcb400",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/playstore/PlayStorePreviews.kt"
   },
   "composeApp/ee.schimke.cadence.preview.redesign.RedesignPreviewsKt.SyncModeDonePreview_Sync complete": {
