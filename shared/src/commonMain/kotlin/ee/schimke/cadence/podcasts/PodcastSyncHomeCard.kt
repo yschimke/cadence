@@ -1,10 +1,14 @@
 package ee.schimke.cadence.podcasts
 
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -18,6 +22,7 @@ import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.SdStorage
 import androidx.compose.material.icons.filled.SyncAlt
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -25,6 +30,7 @@ import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -153,9 +159,18 @@ fun PodcastSyncHomeFallback(
         )
       }
       Box(Modifier.fillMaxWidth().height(20.dp), contentAlignment = Alignment.Center) {
-        if (progress != null)
-          LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth())
-        else if (working) LinearProgressIndicator(Modifier.fillMaxWidth())
+        if (progress != null) {
+          val animatedProgress by
+            animateFloatAsState(
+              targetValue = progress.coerceIn(0f, 1f),
+              animationSpec = tween(durationMillis = 500, easing = LinearEasing),
+              label = "statusCardProgress",
+            )
+          LinearProgressIndicator(
+            progress = { animatedProgress },
+            modifier = Modifier.fillMaxWidth(),
+          )
+        } else if (working) LinearProgressIndicator(Modifier.fillMaxWidth())
       }
       Box(Modifier.fillMaxWidth().height(48.dp), contentAlignment = Alignment.CenterStart) {
         extras.changes?.let { changes ->
@@ -186,12 +201,17 @@ fun PodcastSyncHomeFallback(
         itemVerticalAlignment = Alignment.CenterVertically,
       ) {
         extras.buttons.forEach { button ->
+          val icon = statusButtonIcon(button.id)
           val label: @Composable () -> Unit = {
-            val icon = statusButtonIcon(button.id)
             if (icon != null) Icon(icon, contentDescription = button.label) else Text(button.label)
           }
-          if (button.primary) Button(onClick = { onAction(button.id) }) { label() }
-          else TextButton(onClick = { onAction(button.id) }) { label() }
+          val padding =
+            if (icon != null) PaddingValues(horizontal = 16.dp, vertical = 8.dp)
+            else if (button.primary) ButtonDefaults.ContentPadding
+            else ButtonDefaults.TextButtonContentPadding
+          if (button.primary)
+            Button(onClick = { onAction(button.id) }, contentPadding = padding) { label() }
+          else TextButton(onClick = { onAction(button.id) }, contentPadding = padding) { label() }
         }
         if (extras.refresh)
           TextButton(onClick = { onAction(StatusCardExtras.REFRESH) }) { Text("Refresh") }

@@ -83,9 +83,16 @@ actual fun PodcastSyncHomeCard(
   var failed by remember(design) { mutableStateOf(false) }
   BoxWithConstraints(Modifier.fillMaxWidth().height(height.dp)) {
     val width = maxWidth.value.toInt().coerceAtLeast(1)
+    val pool = StatusCardPool.values(showSwimming, ready, working, progress)
+    val live = LiveStatusCard(headline = headline.orEmpty(), pool = pool)
+    val currentLive by rememberUpdatedState(live)
+    val liveryPlayer = remember { PlayerRef() }
+    SideEffect { liveryPlayer.current?.writeLivery(live) }
+    // Headline text and pool progress stay live on the playing View (StatusCardLivery.LIVE_INPUTS),
+    // so only structural changes re-bind the design and progress tweens smoothly in place.
     val values =
       StatusCardValues(
-        headline = headline,
+        headline = if (headline != null) "" else null,
         attention = attention,
         copied = copied,
         available = available,
@@ -93,14 +100,7 @@ actual fun PodcastSyncHomeCard(
         battery = battery,
         source = source,
         extras = extras,
-        // Each change binds the design again: the swimmer moves in whole percents.
-        pool =
-          StatusCardPool.values(
-            showSwimming,
-            ready,
-            working,
-            progress?.let { (it.coerceIn(0f, 1f) * 100).toInt() / 100f },
-          ),
+        pool = StatusCardPool(swimming = false, standing = false, progress = -1f),
         colors = colors,
       )
     val density = LocalDensity.current
@@ -131,6 +131,10 @@ actual fun PodcastSyncHomeCard(
       RcAdaptiveRemoteDocumentPlayer(
         rendered.bytes,
         Modifier.fillMaxWidth().height(height.dp),
+        seed = { playing ->
+          liveryPlayer.current = playing
+          playing.writeLivery(currentLive)
+        },
         // The player is an Android View; screen readers need a name for it as well.
         contentDescription = headline ?: "Sync status",
         onError = { failed = true },
@@ -141,6 +145,7 @@ actual fun PodcastSyncHomeCard(
         },
       )
     } else {
+      liveryPlayer.current = null
       CapturedStatusCard(
         copied,
         available,
@@ -276,6 +281,18 @@ private class RenderedCard(val bytes: ByteArray, val values: StatusCardValues)
 /** The card's playing document, once there is one. */
 private class PlayerRef {
   var current: RemoteComposePlayer? = null
+}
+
+/** The live values written straight into a playing Livery card without re-binding. */
+private data class LiveStatusCard(val headline: String, val pool: StatusCardPool)
+
+/** Writes [live] into a playing Livery card's named values. */
+private fun RemoteComposePlayer.writeLivery(live: LiveStatusCard) {
+  setUserLocalString(StatusCardTemplate.HEADLINE, live.headline)
+  setUserLocalInt(StatusCardTemplate.SWIMMING, if (live.pool.swimming) 1 else 0)
+  setUserLocalInt(StatusCardTemplate.STANDING, if (live.pool.standing) 1 else 0)
+  setUserLocalFloat(StatusCardTemplate.PROGRESS, live.pool.progress)
+  invalidate()
 }
 
 /** Writes [pool] into the playing card's named values; booleans are named ints, 0 or 1. */

@@ -550,29 +550,38 @@ private fun SlotButton(
   RemoteBox(
     modifier =
       RemoteModifier.height(48.rdp)
-        .fillMaxWidth()
         .clip(RemoteRoundedCornerShape(24.rdp))
         .background(primary.select(palette.primary, palette.background))
         .semantics {
           contentDescription = label
           role = RemoteRole.Button
         }
-        .let { if (onTap != null) it.clickable(onTap) else it }
-        .padding(horizontal = 16.rdp),
+        .let { if (onTap != null) it.clickable(onTap) else it },
     contentAlignment = RemoteAlignment.Center,
   ) {
     val content = primary.select(palette.onPrimary, palette.primary)
-    // A known action reads as its icon; the label stays as what a screen reader says.
+    // A known action reads as its icon in a narrow pill; the label stays for screen readers.
     RemoteStateLayout(icon, *IntArray(StatusButtonIcons.size + 1) { it }) { which ->
-      if (which > 0) WidgetIcon(StatusButtonIcons[which - 1].second, content)
+      if (which > 0)
+        RemoteBox(
+          RemoteModifier.width(STATUS_ICON_BUTTON_WIDTH_DP.rdp),
+          contentAlignment = RemoteAlignment.Center,
+        ) {
+          WidgetIcon(StatusButtonIcons[which - 1].second, content)
+        }
       else
-        RemoteText(
-          label,
-          color = content,
-          fontSize = 14.rsp,
-          fontWeight = RemoteFontWeight.Medium,
-          maxLines = 1,
-        )
+        RemoteBox(
+          RemoteModifier.padding(horizontal = 16.rdp),
+          contentAlignment = RemoteAlignment.Center,
+        ) {
+          RemoteText(
+            label,
+            color = content,
+            fontSize = 14.rsp,
+            fontWeight = RemoteFontWeight.Medium,
+            maxLines = 1,
+          )
+        }
     }
   }
 }

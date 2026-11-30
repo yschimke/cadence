@@ -83,11 +83,10 @@ fun main() {
       }
       MenuBar {
         Menu("Go", mnemonic = 'G') {
-          val keys = listOf(Key.One, Key.Two, Key.Three, Key.Four, Key.Five, Key.Six)
-          DesktopSection.entries.forEachIndexed { index, section ->
+          DesktopSection.entries.forEach { section ->
             Item(
               section.label,
-              shortcut = KeyShortcut(keys[index], ctrl = !isMac, meta = isMac),
+              shortcut = section.menuShortcut(isMac),
               onClick = { navigation.select(section) },
             )
           }
@@ -114,6 +113,20 @@ fun main() {
       PortableApp(services.metroViewModelFactory, navigation)
     }
   }
+}
+
+internal fun DesktopSection.menuShortcut(isMac: Boolean): KeyShortcut {
+  val key =
+    when (this) {
+      DesktopSection.Library -> Key.One
+      DesktopSection.Episodes -> Key.Two
+      DesktopSection.Devices -> Key.Three
+      DesktopSection.Sources -> Key.Four
+      DesktopSection.Transfers -> Key.Five
+      DesktopSection.CloudBackup -> Key.Six
+      DesktopSection.Settings -> Key.Seven
+    }
+  return KeyShortcut(key, ctrl = !isMac, meta = isMac)
 }
 
 /**
