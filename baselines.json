@@ -540,7 +540,7 @@
     "functionName": "HomeDownloadingPreview",
     "module": "composeApp",
     "renderBasename": "HomeDownloadingPreview_Home_downloading-1b5958c7.png",
-    "sha256": "1685af2f3c355f6d81665cccf769472896a3a111c5885fb02883e29cc5909413",
+    "sha256": "92861845ca2f772f1a63eb30aa482502dde84f784e7572a338ff2f3d28a6022b",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt"
   },
   "composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeEmptyPreview_Home \u2014 empty": {
