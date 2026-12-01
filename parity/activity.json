@@ -1,11 +1,83 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-11-30T09:19:44.482Z",
+  "generatedAt": "2026-12-01T18:24:55.208Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "eb38e22380322cb7e624eff36a4fdde7ebbe22b9",
+        "subject": "fix(deps): update compose-multiplatform to v1.13.0 (#764)",
+        "at": "2026-12-01T18:13:04Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "f0e7ea82d995b315833fbba4e30652cadea193f9",
+        "subject": "ci: add sim-publish workflow for PR simulator builds (#762)",
+        "at": "2026-12-01T11:10:04Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "e6f1728fc595b320a077fc180d52d8c2b3d23e48",
+        "subject": "chore(deps): update yschimke/android-simulator action to v0.12.1 (#760)",
+        "at": "2026-12-01T11:02:56Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "a1e4c0e57f85b72b2ef7826b2e39d25cdc41da4c",
+        "subject": "chore(deps): update yschimke/compose-ai-tools action to v2.107.1 (#761)",
+        "at": "2026-12-01T10:58:19Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "4d86360a7b83e2fbac69837d42f4ac16b4d3352a",
+        "subject": "ci(release): publish the Wear release APK beside its bundle (#759)",
+        "at": "2026-12-01T07:16:37Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "ddf6d3c038418eba177725797e7c0bf2890f51c1",
+        "subject": "chore(deps): update github-actions (#757)",
+        "at": "2026-12-01T03:36:47Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "43a9927adc5f3dfc975836b8bc9fbe187381170c",
+        "subject": "chore(deps): update yschimke/compose-ai-tools action to v2.107.0 (#758)",
+        "at": "2026-12-01T03:31:33Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "fb70781377018d449ef98eab431e241b7101a2f8",
+        "subject": "chore(deps): update yschimke/android-simulator action to v0.11.0 (#756)",
+        "at": "2026-11-30T21:53:09Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "a093e3aea810b6b004e2253710d35722acb668b0",
+        "subject": "chore(deps): update yschimke/compose-ai-tools action to v2.106.0 (#755)",
+        "at": "2026-11-30T09:22:42Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "28ee57fbc72138739058bff1734298636fd229db",
         "subject": "chore(main): release 0.1.42 (#733)",
@@ -411,78 +483,6 @@
         "subject": "chore(main): release 0.1.38 (#697)",
         "at": "2026-11-23T07:57:22Z",
         "author": "github-actions[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "e08dde63a13bc92bb34e4acec8dfcb3713eb090c",
-        "subject": "fix: stop Android 17 crashing on Remote Compose notification bodies (#699)",
-        "at": "2026-11-23T07:56:07Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "e870eecf6daa6bb50edabc5d5daa34e1c80e04e1",
-        "subject": "fix: mark sign-in fields as username/email/password for autofill (#700)",
-        "at": "2026-11-23T07:25:46Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "90a9a09327d8ae1c5169735c08339dc875ff4956",
-        "subject": "chore(deps): update yschimke/livery action to v0.23.0 (#698)",
-        "at": "2026-11-23T00:44:22Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "953451fb3aad18dead68095b248813a7a69b8bd5",
-        "subject": "fix(deps): update dependency ee.schimke.composeai:compose-preview-daemon-bom to v3.29.0 (#682)",
-        "at": "2026-11-22T14:06:56Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "55eac92f7faaeef9ec229696fd3fad328e3d451d",
-        "subject": "chore(main): release 0.1.37 (#691)",
-        "at": "2026-11-22T12:47:16Z",
-        "author": "github-actions[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "7c32db9abed7c0ee434579f049ef0834cc77388d",
-        "subject": "feat: add Audiobookshelf, Subsonic/OpenSubsonic, Jellyfin, Plex and LibriVox sources (#696)",
-        "at": "2026-11-22T12:34:11Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "e37c2e04a4e9b2da202464be2248ebb5f9c99f05",
-        "subject": "fix(deps): update dependency ee.schimke.composeai:rc-players-bom to v3.12.0 (#694)",
-        "at": "2026-11-22T11:25:44Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "5659ed092d2a2b8ceaf4d81dcbc714777931f803",
-        "subject": "chore(deps): update yschimke/compose-ai-tools action to v2.103.0 (#692)",
-        "at": "2026-11-22T11:19:47Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "bacabd5b3915671fe7817e07d8df07a16acac87f",
-        "subject": "fix(deps): update livery to v0.22.0 (#695)",
-        "at": "2026-11-22T11:19:37Z",
-        "author": "renovate[bot]",
         "previewIds": [],
         "components": []
       }
