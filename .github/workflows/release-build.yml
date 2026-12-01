@@ -155,7 +155,7 @@ jobs:
           CADENCE_GOOGLE_ANDROID_CLIENT_ID: ${{ secrets.CADENCE_GOOGLE_ANDROID_CLIENT_ID }}
         run: |
           set -euo pipefail
-          args=(:composeApp:assembleRelease :composeApp:bundleRelease :wearApp:bundleRelease --stacktrace)
+          args=(:composeApp:assembleRelease :composeApp:bundleRelease :wearApp:assembleRelease :wearApp:bundleRelease --stacktrace)
           if [[ -n "${CADENCE_GOOGLE_ANDROID_CLIENT_ID:-}" ]]; then
             args+=("-PcadenceGoogleAndroidClientId=$CADENCE_GOOGLE_ANDROID_CLIENT_ID")
           fi
@@ -234,6 +234,16 @@ jobs:
           done
           for f in composeApp/build/outputs/bundle/release/*.aab; do
             cp "$f" "_release/cadence-${version}.aab"
+          done
+          # The Wear APK too, for side-loading and for the hosted simulator
+          # (sim.coo.ee), which runs APKs only and pairs it with the phone's.
+          for f in wearApp/build/outputs/apk/release/*.apk; do
+            name=$(basename "$f" .apk)
+            suffix=""
+            case "$name" in
+              *-unsigned) suffix="-unsigned" ;;
+            esac
+            cp "$f" "_release/cadence-wear-${version}${suffix}.apk"
           done
           for f in wearApp/build/outputs/bundle/release/*.aab; do
             cp "$f" "_release/cadence-wear-${version}.aab"
