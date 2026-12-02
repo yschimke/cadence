@@ -1,11 +1,83 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-01T18:24:55.208Z",
+  "generatedAt": "2026-12-02T02:10:21.084Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "39812d4f6192323aead4334a1917bcd6e9b67947",
+        "subject": "fix(deps): update dependency ee.schimke.composeai:compose-preview-daemon-bom to v3.30.0 (#773)",
+        "at": "2026-12-02T01:56:38Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "2e43b2492f5f11d4a438f8a3fc8b558e5a3a836f",
+        "subject": "chore(deps): update github-actions (#771)",
+        "at": "2026-12-02T01:55:37Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "9d5eb1d620d28bd2643bd438466deaca7625909d",
+        "subject": "chore(deps): update yschimke/compose-ai-tools action to v2.108.0 (#772)",
+        "at": "2026-12-02T01:45:47Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "d014644d5a62c471f6c09494b40725b577b8ded5",
+        "subject": "ci: bump sim-publish workflow to v0.15.1 (#770)",
+        "at": "2026-12-01T21:02:21Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "d7ee185db36f7a32bb08a06ee6ead240ded15c92",
+        "subject": "chore(deps): update yschimke/android-simulator action to v0.15.0 (#768)",
+        "at": "2026-12-01T20:55:46Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "31b40183ee8f5356011433e8314483e47930abad",
+        "subject": "chore(deps): update yschimke/livery action to v0.28.0 (#769)",
+        "at": "2026-12-01T20:53:34Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "6076247d6fddfe561293e61bfd5ce8ac5e65761f",
+        "subject": "ci: bump sim-publish workflow to v0.15.0 (#767)",
+        "at": "2026-12-01T20:44:38Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "738b46088ef6986b814ae0c85fe95296ff4a0e85",
+        "subject": "ci: trigger sim-publish from sticky PR comment checkbox (#763)",
+        "at": "2026-12-01T19:08:55Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "954ce57c9817e3b121cb3d6c0250bd0e08fc944c",
+        "subject": "chore(deps): update yschimke/android-simulator action to v0.14.0 (#765)",
+        "at": "2026-12-01T18:20:26Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "eb38e22380322cb7e624eff36a4fdde7ebbe22b9",
         "subject": "fix(deps): update compose-multiplatform to v1.13.0 (#764)",
@@ -411,78 +483,6 @@
         "subject": "fix: harden coroutine cancellation, lifecycle, and sync resilience (#708)",
         "at": "2026-11-24T11:07:42Z",
         "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "733c312cdd163a25cda583f67c69a9085fffcb8c",
-        "subject": "refactor: use Ktor with OkHttp engine exclusively for HTTP (#709)",
-        "at": "2026-11-24T11:07:38Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "0d0a3cfedfc41c8ce811371fdd47e6f53ed53850",
-        "subject": "feat: upgrade CMP Material 3 to 1.13.0-rc01 and modernize Compose motion and lifecycle (#710)",
-        "at": "2026-11-24T10:33:35Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "e749ce270b4b255952595152e63d72832d491f42",
-        "subject": "feat: press Eject on the system's drive notification for Eject USB (#707)",
-        "at": "2026-11-24T08:23:53Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "d20cdf620dd72b78d48d6448532e432761194738",
-        "subject": "fix: offer Download/Process on Home before the headphone drive is chosen (#705)",
-        "at": "2026-11-24T07:09:12Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "bc1d49a9a248cc932bdf06e6505316d54300adac",
-        "subject": "fix(deps): update livery to v0.25.0 (#706)",
-        "at": "2026-11-24T07:03:49Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "61c81e5d7a9972417aa02f7afeaa2106b3f82570",
-        "subject": "fix(deps): update dependency ee.schimke.composeai:rc-players-bom to v3.12.1 (#701)",
-        "at": "2026-11-24T03:02:08Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "3b5866a39ccc2662938e7820232f95304df49b0c",
-        "subject": "chore(deps): update anthropics/claude-code-action action to v1.0.289 (#703)",
-        "at": "2026-11-24T02:26:31Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "0e9cbb5dbae4d672340818a0b946d37242be8842",
-        "subject": "chore(deps): update yschimke/livery action to v0.25.0 (#702)",
-        "at": "2026-11-23T21:44:43Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "c202b9f74401bce4572fc933f931eeed93393eb6",
-        "subject": "chore(main): release 0.1.38 (#697)",
-        "at": "2026-11-23T07:57:22Z",
-        "author": "github-actions[bot]",
         "previewIds": [],
         "components": []
       }
