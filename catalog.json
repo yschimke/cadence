@@ -17211,28 +17211,7 @@
       "sourceModule": ":wearApp",
       "bodyLine": 384,
       "sourceDirectory": "wearApp",
-      "sourceFunction": "ConnectedWearCompanionPreview",
-      "parameters": [
-        {
-          "name": "snapshot",
-          "type": "HeadsetSnapshot"
-        },
-        {
-          "name": "startPage",
-          "type": "Int",
-          "hasDefault": true
-        },
-        {
-          "name": "modifier",
-          "type": "Modifier",
-          "hasDefault": true
-        },
-        {
-          "name": "onAction",
-          "type": "(HeadsetAction) -> Unit",
-          "hasDefault": true
-        }
-      ]
+      "sourceFunction": "ConnectedWearCompanionPreview"
     },
     {
       "componentId": "wearApp/LocalAudioPlaylistPreview",
@@ -17431,28 +17410,7 @@
       "sourceModule": ":wearApp",
       "bodyLine": 425,
       "sourceDirectory": "wearApp",
-      "sourceFunction": "LocalAudioPlaylistPreview",
-      "parameters": [
-        {
-          "name": "snapshot",
-          "type": "HeadsetSnapshot"
-        },
-        {
-          "name": "startPage",
-          "type": "Int",
-          "hasDefault": true
-        },
-        {
-          "name": "modifier",
-          "type": "Modifier",
-          "hasDefault": true
-        },
-        {
-          "name": "onAction",
-          "type": "(HeadsetAction) -> Unit",
-          "hasDefault": true
-        }
-      ]
+      "sourceFunction": "LocalAudioPlaylistPreview"
     },
     {
       "componentId": "wearApp/ModeAndControlsWearWidgetRectangularPreview",
@@ -17895,7 +17853,7 @@
     "ee.schimke.cadence (CadenceTheme)"
   ],
   "renderer": "compose-preview 2.79.0",
-  "generatedAt": "2026-12-02T02:10:15.657Z",
+  "generatedAt": "2026-12-02T19:22:12.708Z",
   "failures": [
     {
       "id": "render-failed--googleoauthactivity--activity-googleoauthactivity",
@@ -17967,7 +17925,7 @@
   "componentsFile": "components.json",
   "source": {
     "repo": "yschimke/cadence",
-    "ref": "39812d4f6192323aead4334a1917bcd6e9b67947",
+    "ref": "26bd0eef2d8066683e34187e0f192988d24b5953",
     "module": ""
   }
 }

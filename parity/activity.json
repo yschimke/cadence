@@ -1,11 +1,43 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-02T02:10:21.084Z",
+  "generatedAt": "2026-12-02T19:22:18.429Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "26bd0eef2d8066683e34187e0f192988d24b5953",
+        "subject": "fix(deps): update androidx to v1.0.0-alpha04 (#777)",
+        "at": "2026-12-02T19:09:37Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "9d8484fba57b110cda2e7208a08ed1e8d8d8ed23",
+        "subject": "chore(deps): update yschimke/android-simulator action to v0.18.0 (#775)",
+        "at": "2026-12-02T17:10:56Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "bfe6caef339303407e5c87d10d0ed657a10c0475",
+        "subject": "fix(deps): update kotlin to v2.5.0 (#776)",
+        "at": "2026-12-02T17:09:27Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "c5d3bd99c84dc87cc52104fb62dd1fe71773d375",
+        "subject": "chore(deps): update yschimke/compose-ai-tools action to v2.108.1 (#774)",
+        "at": "2026-12-02T17:02:25Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "39812d4f6192323aead4334a1917bcd6e9b67947",
         "subject": "fix(deps): update dependency ee.schimke.composeai:compose-preview-daemon-bom to v3.30.0 (#773)",
@@ -451,38 +483,6 @@
         "subject": "chore(deps): update yschimke/livery action to v0.26.0 (#716)",
         "at": "2026-11-24T14:32:13Z",
         "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "cf8e25188abb0badaa91ae5256d06dfc9e254c6f",
-        "subject": "feat: migrate password fields to OutlinedSecureTextField and animate Expandable sections (#713)",
-        "at": "2026-11-24T14:10:47Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "eeeb83047a9905c068b843f5aa529c216e555d7e",
-        "subject": "chore(deps): update yschimke/compose-ai-tools action to v2.103.1 (#714)",
-        "at": "2026-11-24T13:45:58Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "a37f0ffc68f6616aec85eebfa80311da5ab4303f",
-        "subject": "refactor: modernize DI with Metro 1.6, metrox, and KMP graphs (#712)",
-        "at": "2026-11-24T13:18:03Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "46f860037c9d44391cdf21703f3b7f7c551fb28f",
-        "subject": "fix: harden coroutine cancellation, lifecycle, and sync resilience (#708)",
-        "at": "2026-11-24T11:07:42Z",
-        "author": "Yuri Schimke",
         "previewIds": [],
         "components": []
       }
