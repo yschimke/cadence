@@ -1,11 +1,19 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-02T19:22:18.429Z",
+  "generatedAt": "2026-12-02T19:48:45.410Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "dca2a92a31b794157eff29110639c9ec96e99504",
+        "subject": "fix(deps): update metro to v1.6.1 (#778)",
+        "at": "2026-12-02T19:38:16Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "26bd0eef2d8066683e34187e0f192988d24b5953",
         "subject": "fix(deps): update androidx to v1.0.0-alpha04 (#777)",
@@ -474,14 +482,6 @@
         "sha": "e5a698298169434caf51207c895a179043455c97",
         "subject": "fix(deps): update dependency ee.schimke.composeai:compose-preview-daemon-bom to v3.29.1 (#715)",
         "at": "2026-11-24T14:36:31Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "bd34c7e5ea3b4b96139a4357e3970fcebb5a38da",
-        "subject": "chore(deps): update yschimke/livery action to v0.26.0 (#716)",
-        "at": "2026-11-24T14:32:13Z",
         "author": "renovate[bot]",
         "previewIds": [],
         "components": []
