@@ -69,7 +69,7 @@ class MainActivity(
           LocalCardDesigns provides statusCardLivery.designs,
           LocalStatusCardRenderer provides statusCardLivery,
         ) {
-          App()
+          SimPrBanner { App() }
         }
       }
     }
