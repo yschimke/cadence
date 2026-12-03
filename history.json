@@ -1,6 +1,6 @@
 {
     "formatVersion": "compose-preview-history/v1",
-    "generatedFrom": "8c97663c537b65142b9751d5abe2f3bbbd3e8b39",
+    "generatedFrom": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
     "previews": {
         "composeApp/activity__MainActivity": {
             "path": "renders/composeApp/activity__MainActivity.png",
@@ -8692,6 +8692,13 @@
             "path": "renders/wearApp/LocalAudioPlaylistWearWidgetRoundPreview_Playlist_round_Samsung-8676e176_PARAM_0.png",
             "versions": [
                 {
+                    "blob": "500484f232b08430e6874a17de1a3107e9040b88",
+                    "commit": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
+                    "date": "2026-12-03T08:56:08Z",
+                    "sourceSha": "c015a5ed",
+                    "commits": 1
+                },
+                {
                     "blob": "c3eaf02dae21a1fef23a1f0bce53038bef8d020a",
                     "commit": "02a73444c75f8417b198202aba765051cf3ef157",
                     "date": "2026-11-15T14:04:12Z",
@@ -8713,13 +8720,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.LocalAudioPlaylistWearWidgetRoundPreview_Playlist · round (Samsung)#1": {
             "path": "renders/wearApp/LocalAudioPlaylistWearWidgetRoundPreview_Playlist_round_Samsung-8676e176_PARAM_1.png",
             "versions": [
+                {
+                    "blob": "212e99aeb9acff88ff44f854a8ae9722968157c0",
+                    "commit": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
+                    "date": "2026-12-03T08:56:08Z",
+                    "sourceSha": "c015a5ed",
+                    "commits": 1
+                },
                 {
                     "blob": "7a31cdfed0ece75b0cedea3ce3620156f5aa2c3a",
                     "commit": "02a73444c75f8417b198202aba765051cf3ef157",
@@ -8742,13 +8756,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.LocalAudioPlaylistWearWidgetRoundPreview_Playlist · round (Samsung)#2": {
             "path": "renders/wearApp/LocalAudioPlaylistWearWidgetRoundPreview_Playlist_round_Samsung-8676e176_PARAM_2.png",
             "versions": [
+                {
+                    "blob": "65fef3b3de2ee011ea0184ba39ce4d4bff69253f",
+                    "commit": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
+                    "date": "2026-12-03T08:56:08Z",
+                    "sourceSha": "c015a5ed",
+                    "commits": 1
+                },
                 {
                     "blob": "d18272aa358eba0b7bd6716209ef5282aec0def1",
                     "commit": "02a73444c75f8417b198202aba765051cf3ef157",
@@ -8771,13 +8792,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.LocalAudioPlaylistWearWidgetRoundPreview_Playlist · round (Samsung)#3": {
             "path": "renders/wearApp/LocalAudioPlaylistWearWidgetRoundPreview_Playlist_round_Samsung-8676e176_PARAM_3.png",
             "versions": [
+                {
+                    "blob": "adf0df09a56e0503d161826a1c679e1d7a70524e",
+                    "commit": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
+                    "date": "2026-12-03T08:56:08Z",
+                    "sourceSha": "c015a5ed",
+                    "commits": 1
+                },
                 {
                     "blob": "b026b0ce8866df5433ec45f87520e7277746283a",
                     "commit": "02a73444c75f8417b198202aba765051cf3ef157",
@@ -8800,13 +8828,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.LocalAudioPlaylistWearWidgetSquirclePreview_Playlist · squircle": {
             "path": "renders/wearApp/LocalAudioPlaylistWearWidgetSquirclePreview_Playlist_squircle-fe5fe95f_PARAM_0.png",
             "versions": [
+                {
+                    "blob": "21fabb722e121b439b61cf91ebff98cd3ceb9763",
+                    "commit": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
+                    "date": "2026-12-03T08:56:08Z",
+                    "sourceSha": "c015a5ed",
+                    "commits": 1
+                },
                 {
                     "blob": "a8f49c7e88fca562338af8edac59ac78b585c8fd",
                     "commit": "db67a287a1f43f744ec94f8203174c5674ffd7dd",
@@ -8836,13 +8871,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 4,
+            "observations": 5,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.LocalAudioPlaylistWearWidgetSquirclePreview_Playlist · squircle#1": {
             "path": "renders/wearApp/LocalAudioPlaylistWearWidgetSquirclePreview_Playlist_squircle-fe5fe95f_PARAM_1.png",
             "versions": [
+                {
+                    "blob": "18c5f9867cd1020718b335f23b04a5521c0e841d",
+                    "commit": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
+                    "date": "2026-12-03T08:56:08Z",
+                    "sourceSha": "c015a5ed",
+                    "commits": 1
+                },
                 {
                     "blob": "082608bc4fdb83e80ad2b44e70b4cb48d6ed3b50",
                     "commit": "db67a287a1f43f744ec94f8203174c5674ffd7dd",
@@ -8872,13 +8914,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 4,
+            "observations": 5,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.LocalAudioPlaylistWearWidgetSquirclePreview_Playlist · squircle#2": {
             "path": "renders/wearApp/LocalAudioPlaylistWearWidgetSquirclePreview_Playlist_squircle-fe5fe95f_PARAM_2.png",
             "versions": [
+                {
+                    "blob": "775e8eb964e155d84b6c29ff73a390d9377c6b34",
+                    "commit": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
+                    "date": "2026-12-03T08:56:08Z",
+                    "sourceSha": "c015a5ed",
+                    "commits": 1
+                },
                 {
                     "blob": "1da83cdd2592442ce03a456a31cd741437b7713d",
                     "commit": "db67a287a1f43f744ec94f8203174c5674ffd7dd",
@@ -8908,13 +8957,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 4,
+            "observations": 5,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.LocalAudioPlaylistWearWidgetSquirclePreview_Playlist · squircle#3": {
             "path": "renders/wearApp/LocalAudioPlaylistWearWidgetSquirclePreview_Playlist_squircle-fe5fe95f_PARAM_3.png",
             "versions": [
+                {
+                    "blob": "439bd80c3c63f0dd8954d55006d8c09c3b670bf9",
+                    "commit": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
+                    "date": "2026-12-03T08:56:08Z",
+                    "sourceSha": "c015a5ed",
+                    "commits": 1
+                },
                 {
                     "blob": "0dc277e127db2611dfb0e19d71c6211f8b964f34",
                     "commit": "db67a287a1f43f744ec94f8203174c5674ffd7dd",
@@ -8944,13 +9000,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 4,
+            "observations": 5,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetAnimatedPreview_Now playing · animated": {
             "path": "renders/wearApp/ModeAndControlsWearWidgetAnimatedPreview_Now_playing_animated-da6d1cec_PARAM_0.gif",
             "versions": [
+                {
+                    "blob": "d699e7ee208636818d285201e75e0119a935ccdf",
+                    "commit": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
+                    "date": "2026-12-03T08:56:08Z",
+                    "sourceSha": "c015a5ed",
+                    "commits": 1
+                },
                 {
                     "blob": "afd9918a90c569b7973fcf3ecbd93984d7437b51",
                     "commit": "02a73444c75f8417b198202aba765051cf3ef157",
@@ -8987,13 +9050,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 5,
+            "observations": 6,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetAnimatedPreview_Now playing · animated#1": {
             "path": "renders/wearApp/ModeAndControlsWearWidgetAnimatedPreview_Now_playing_animated-da6d1cec_PARAM_1.gif",
             "versions": [
+                {
+                    "blob": "3b6528fe898bf6f22c2fd0fc903911d9c9dcf491",
+                    "commit": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
+                    "date": "2026-12-03T08:56:08Z",
+                    "sourceSha": "c015a5ed",
+                    "commits": 1
+                },
                 {
                     "blob": "0100e3c5a8fb55181b25ac59f3f2a84a5dea2b68",
                     "commit": "02a73444c75f8417b198202aba765051cf3ef157",
@@ -9016,13 +9086,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetAnimatedPreview_Now playing · animated#2": {
             "path": "renders/wearApp/ModeAndControlsWearWidgetAnimatedPreview_Now_playing_animated-da6d1cec_PARAM_2.gif",
             "versions": [
+                {
+                    "blob": "9ed504fc3527a41562753489702f1ff5d16af9dc",
+                    "commit": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
+                    "date": "2026-12-03T08:56:08Z",
+                    "sourceSha": "c015a5ed",
+                    "commits": 1
+                },
                 {
                     "blob": "99fa71fe4661356fa0b6ab487419c29b9c661c96",
                     "commit": "db67a287a1f43f744ec94f8203174c5674ffd7dd",
@@ -9052,13 +9129,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 4,
+            "observations": 5,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetAnimatedPreview_Now playing · animated#3": {
             "path": "renders/wearApp/ModeAndControlsWearWidgetAnimatedPreview_Now_playing_animated-da6d1cec_PARAM_3.gif",
             "versions": [
+                {
+                    "blob": "74128c6a5e5c2ec2f116081638cf40814a3b9bb9",
+                    "commit": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
+                    "date": "2026-12-03T08:56:08Z",
+                    "sourceSha": "c015a5ed",
+                    "commits": 1
+                },
                 {
                     "blob": "66739aa57e926bf048c6559cd198daaac58089f5",
                     "commit": "db67a287a1f43f744ec94f8203174c5674ffd7dd",
@@ -9088,7 +9172,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 4,
+            "observations": 5,
             "unstable": false,
             "flapCount": 0
         },
@@ -9182,6 +9266,13 @@
             "path": "renders/wearApp/ModeAndControlsWearWidgetRoundPreview_Now_playing_round_Samsung-4f203db6_PARAM_0.png",
             "versions": [
                 {
+                    "blob": "8215bd2f28d809509cd6a26dac123b90ea146210",
+                    "commit": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
+                    "date": "2026-12-03T08:56:08Z",
+                    "sourceSha": "c015a5ed",
+                    "commits": 1
+                },
+                {
                     "blob": "354854e14b1d7e03a273bc69c22bac1db522b6ca",
                     "commit": "02a73444c75f8417b198202aba765051cf3ef157",
                     "date": "2026-11-15T14:04:12Z",
@@ -9203,13 +9294,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetRoundPreview_Now playing · round (Samsung)#1": {
             "path": "renders/wearApp/ModeAndControlsWearWidgetRoundPreview_Now_playing_round_Samsung-4f203db6_PARAM_1.png",
             "versions": [
+                {
+                    "blob": "55e5f63521693179f0d310d447c4d79d925e910f",
+                    "commit": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
+                    "date": "2026-12-03T08:56:08Z",
+                    "sourceSha": "c015a5ed",
+                    "commits": 1
+                },
                 {
                     "blob": "2f399ae7a4442f8400466b61894f3ba1cff5d9be",
                     "commit": "02a73444c75f8417b198202aba765051cf3ef157",
@@ -9232,13 +9330,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetRoundPreview_Now playing · round (Samsung)#2": {
             "path": "renders/wearApp/ModeAndControlsWearWidgetRoundPreview_Now_playing_round_Samsung-4f203db6_PARAM_2.png",
             "versions": [
+                {
+                    "blob": "ce30d4a5cbade95e1421f88b293b05938c18b91b",
+                    "commit": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
+                    "date": "2026-12-03T08:56:08Z",
+                    "sourceSha": "c015a5ed",
+                    "commits": 1
+                },
                 {
                     "blob": "2f1145563180a41bd85e96078a8ed5ecde3f8cc5",
                     "commit": "db67a287a1f43f744ec94f8203174c5674ffd7dd",
@@ -9268,13 +9373,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 4,
+            "observations": 5,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetRoundPreview_Now playing · round (Samsung)#3": {
             "path": "renders/wearApp/ModeAndControlsWearWidgetRoundPreview_Now_playing_round_Samsung-4f203db6_PARAM_3.png",
             "versions": [
+                {
+                    "blob": "3cbbdae7adc2e7f16255ceafb1b946fa1cb18fbb",
+                    "commit": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
+                    "date": "2026-12-03T08:56:08Z",
+                    "sourceSha": "c015a5ed",
+                    "commits": 1
+                },
                 {
                     "blob": "7af7d41fb71b232eeec1ae4dfd72319878c80b09",
                     "commit": "db67a287a1f43f744ec94f8203174c5674ffd7dd",
@@ -9304,13 +9416,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 4,
+            "observations": 5,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetSquirclePreview_Now playing · squircle": {
             "path": "renders/wearApp/ModeAndControlsWearWidgetSquirclePreview_Now_playing_squircle-f7452489_PARAM_0.png",
             "versions": [
+                {
+                    "blob": "cdcae359ba27ce526ed068236ce4e7a75bbe0628",
+                    "commit": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
+                    "date": "2026-12-03T08:56:08Z",
+                    "sourceSha": "c015a5ed",
+                    "commits": 1
+                },
                 {
                     "blob": "fc9e4cf65f1692c58e489828aea5169cb8b5c082",
                     "commit": "db67a287a1f43f744ec94f8203174c5674ffd7dd",
@@ -9340,13 +9459,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 4,
+            "observations": 5,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetSquirclePreview_Now playing · squircle#1": {
             "path": "renders/wearApp/ModeAndControlsWearWidgetSquirclePreview_Now_playing_squircle-f7452489_PARAM_1.png",
             "versions": [
+                {
+                    "blob": "703f6ba24ebed5cf1291b350e44e50d9a52dbe63",
+                    "commit": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
+                    "date": "2026-12-03T08:56:08Z",
+                    "sourceSha": "c015a5ed",
+                    "commits": 1
+                },
                 {
                     "blob": "c87957fa619dc3b493b1488c16f7110fca2980f3",
                     "commit": "db67a287a1f43f744ec94f8203174c5674ffd7dd",
@@ -9376,13 +9502,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 4,
+            "observations": 5,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetSquirclePreview_Now playing · squircle#2": {
             "path": "renders/wearApp/ModeAndControlsWearWidgetSquirclePreview_Now_playing_squircle-f7452489_PARAM_2.png",
             "versions": [
+                {
+                    "blob": "66f73892d861a207328660a819a0bb9fd7677969",
+                    "commit": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
+                    "date": "2026-12-03T08:56:08Z",
+                    "sourceSha": "c015a5ed",
+                    "commits": 1
+                },
                 {
                     "blob": "9e757f4cf47f0c1dc2d058a8725b1a6ac794a3b2",
                     "commit": "db67a287a1f43f744ec94f8203174c5674ffd7dd",
@@ -9412,13 +9545,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 4,
+            "observations": 5,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetSquirclePreview_Now playing · squircle#3": {
             "path": "renders/wearApp/ModeAndControlsWearWidgetSquirclePreview_Now_playing_squircle-f7452489_PARAM_3.png",
             "versions": [
+                {
+                    "blob": "b29b33c9ec64475a652aa2e1f1398095484c4f69",
+                    "commit": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
+                    "date": "2026-12-03T08:56:08Z",
+                    "sourceSha": "c015a5ed",
+                    "commits": 1
+                },
                 {
                     "blob": "fd6bc974f958f6e64bb91b3ba2096d7098c74b46",
                     "commit": "db67a287a1f43f744ec94f8203174c5674ffd7dd",
@@ -9448,7 +9588,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 4,
+            "observations": 5,
             "unstable": false,
             "flapCount": 0
         },
@@ -9514,6 +9654,13 @@
             "path": "renders/wearApp/SyncStatusWearWidgetRoundPreview_Sync_round_Samsung-f0a0a37a_PARAM_0.png",
             "versions": [
                 {
+                    "blob": "afd2900ccc7393a9e7858f4d53a9be3d01757e1a",
+                    "commit": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
+                    "date": "2026-12-03T08:56:08Z",
+                    "sourceSha": "c015a5ed",
+                    "commits": 1
+                },
+                {
                     "blob": "bd7d92822777fb02136a57dbdad2745b1bd3d18a",
                     "commit": "02a73444c75f8417b198202aba765051cf3ef157",
                     "date": "2026-11-15T14:04:12Z",
@@ -9535,13 +9682,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.SyncStatusWearWidgetRoundPreview_Sync · round (Samsung)#1": {
             "path": "renders/wearApp/SyncStatusWearWidgetRoundPreview_Sync_round_Samsung-f0a0a37a_PARAM_1.png",
             "versions": [
+                {
+                    "blob": "8fc631e118f41dcf0338cd2a4f750b8a21050c19",
+                    "commit": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
+                    "date": "2026-12-03T08:56:08Z",
+                    "sourceSha": "c015a5ed",
+                    "commits": 1
+                },
                 {
                     "blob": "bac180a178ee2ea291e9e66373e8dae961a62428",
                     "commit": "02a73444c75f8417b198202aba765051cf3ef157",
@@ -9564,13 +9718,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.SyncStatusWearWidgetRoundPreview_Sync · round (Samsung)#2": {
             "path": "renders/wearApp/SyncStatusWearWidgetRoundPreview_Sync_round_Samsung-f0a0a37a_PARAM_2.png",
             "versions": [
+                {
+                    "blob": "1fac44acfa5bd357ac4dcc8e63995523b910a386",
+                    "commit": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
+                    "date": "2026-12-03T08:56:08Z",
+                    "sourceSha": "c015a5ed",
+                    "commits": 1
+                },
                 {
                     "blob": "53f07583696f41d69943fc55f727b93f37b4f9a5",
                     "commit": "02a73444c75f8417b198202aba765051cf3ef157",
@@ -9593,13 +9754,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.SyncStatusWearWidgetRoundPreview_Sync · round (Samsung)#3": {
             "path": "renders/wearApp/SyncStatusWearWidgetRoundPreview_Sync_round_Samsung-f0a0a37a_PARAM_3.png",
             "versions": [
+                {
+                    "blob": "663566446ac8e93c5f9912469aa02e1e3282116e",
+                    "commit": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
+                    "date": "2026-12-03T08:56:08Z",
+                    "sourceSha": "c015a5ed",
+                    "commits": 1
+                },
                 {
                     "blob": "1853e06493cc78e1e7c93c1cd7b3f9c4059df89a",
                     "commit": "02a73444c75f8417b198202aba765051cf3ef157",
@@ -9622,13 +9790,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.SyncStatusWearWidgetSquirclePreview_Sync · squircle": {
             "path": "renders/wearApp/SyncStatusWearWidgetSquirclePreview_Sync_squircle-d27e8677_PARAM_0.png",
             "versions": [
+                {
+                    "blob": "cbe71819d6ab99a8a23e550edca8ad5a6724a9e3",
+                    "commit": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
+                    "date": "2026-12-03T08:56:08Z",
+                    "sourceSha": "c015a5ed",
+                    "commits": 1
+                },
                 {
                     "blob": "6ebc8e41714a4bbb1c0242dc10e0bc797db811d9",
                     "commit": "db67a287a1f43f744ec94f8203174c5674ffd7dd",
@@ -9658,13 +9833,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 4,
+            "observations": 5,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.SyncStatusWearWidgetSquirclePreview_Sync · squircle#1": {
             "path": "renders/wearApp/SyncStatusWearWidgetSquirclePreview_Sync_squircle-d27e8677_PARAM_1.png",
             "versions": [
+                {
+                    "blob": "72a292ddb01fbfbea3a58bbf06584e561cb9ff20",
+                    "commit": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
+                    "date": "2026-12-03T08:56:08Z",
+                    "sourceSha": "c015a5ed",
+                    "commits": 1
+                },
                 {
                     "blob": "ed1e601f194dc071902cf693aee159400aa2793f",
                     "commit": "db67a287a1f43f744ec94f8203174c5674ffd7dd",
@@ -9694,13 +9876,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 4,
+            "observations": 5,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.SyncStatusWearWidgetSquirclePreview_Sync · squircle#2": {
             "path": "renders/wearApp/SyncStatusWearWidgetSquirclePreview_Sync_squircle-d27e8677_PARAM_2.png",
             "versions": [
+                {
+                    "blob": "d9fcebbb4588887f453a2105564f803a399e6234",
+                    "commit": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
+                    "date": "2026-12-03T08:56:08Z",
+                    "sourceSha": "c015a5ed",
+                    "commits": 1
+                },
                 {
                     "blob": "4ee2a1c8afbfe4a7447cce172600a2486e93ba73",
                     "commit": "db67a287a1f43f744ec94f8203174c5674ffd7dd",
@@ -9730,13 +9919,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 4,
+            "observations": 5,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.SyncStatusWearWidgetSquirclePreview_Sync · squircle#3": {
             "path": "renders/wearApp/SyncStatusWearWidgetSquirclePreview_Sync_squircle-d27e8677_PARAM_3.png",
             "versions": [
+                {
+                    "blob": "2025a1adfbdbabd755dc96c3e20f388b7118807b",
+                    "commit": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
+                    "date": "2026-12-03T08:56:08Z",
+                    "sourceSha": "c015a5ed",
+                    "commits": 1
+                },
                 {
                     "blob": "b1d1cd30dbb733ab347ea769267edf035bddcf9d",
                     "commit": "db67a287a1f43f744ec94f8203174c5674ffd7dd",
@@ -9766,7 +9962,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 4,
+            "observations": 5,
             "unstable": false,
             "flapCount": 0
         }
