@@ -1004,7 +1004,7 @@
     "functionName": "LocalAudioPlaylistWearWidgetRoundPreview",
     "module": "wearApp",
     "renderBasename": "LocalAudioPlaylistWearWidgetRoundPreview_Playlist_round_Samsung-8676e176_PARAM_0.png",
-    "sha256": "d1aaee859e545a611190ddf0e5fe683d6031ebcc6533892b61ee3c65f4568720",
+    "sha256": "5372f1862e9cd287c9715d1138685a34551c542d29cd112c7d9d818784038c54",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt"
   },
   "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.LocalAudioPlaylistWearWidgetRoundPreview_Playlist \u00b7 round (Samsung)#1": {
@@ -1012,7 +1012,7 @@
     "functionName": "LocalAudioPlaylistWearWidgetRoundPreview",
     "module": "wearApp",
     "renderBasename": "LocalAudioPlaylistWearWidgetRoundPreview_Playlist_round_Samsung-8676e176_PARAM_1.png",
-    "sha256": "725479a4ebc0437c221672e274c5168594aab376b162fa68d9e6588f2e677d0e",
+    "sha256": "32d8db9deb0afbc62d1fc41610be24c76796d508dada71883264e4cfac6f426d",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt"
   },
   "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.LocalAudioPlaylistWearWidgetRoundPreview_Playlist \u00b7 round (Samsung)#2": {
@@ -1020,7 +1020,7 @@
     "functionName": "LocalAudioPlaylistWearWidgetRoundPreview",
     "module": "wearApp",
     "renderBasename": "LocalAudioPlaylistWearWidgetRoundPreview_Playlist_round_Samsung-8676e176_PARAM_2.png",
-    "sha256": "6a2f0e5b9c6f491827969ca34b76980281ad87f10385642c60f76d7c7f685e15",
+    "sha256": "0b028a07163372b54c8ecc89b80a59d6263f6054e023e2036c1f35215bb09abe",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt"
   },
   "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.LocalAudioPlaylistWearWidgetRoundPreview_Playlist \u00b7 round (Samsung)#3": {
@@ -1028,7 +1028,7 @@
     "functionName": "LocalAudioPlaylistWearWidgetRoundPreview",
     "module": "wearApp",
     "renderBasename": "LocalAudioPlaylistWearWidgetRoundPreview_Playlist_round_Samsung-8676e176_PARAM_3.png",
-    "sha256": "16db2b65ab3314f8b8a9b4d36b30a4ee3737084d9a5f22b67fc0ec9455c7f9eb",
+    "sha256": "7721e287ab340d00e3500d9390325d670e4382181518e67ebd825cc637225773",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt"
   },
   "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.LocalAudioPlaylistWearWidgetSquirclePreview_Playlist \u00b7 squircle": {
@@ -1036,7 +1036,7 @@
     "functionName": "LocalAudioPlaylistWearWidgetSquirclePreview",
     "module": "wearApp",
     "renderBasename": "LocalAudioPlaylistWearWidgetSquirclePreview_Playlist_squircle-fe5fe95f_PARAM_0.png",
-    "sha256": "50fbce7b2732661058958cab47f4d3dcdf1c3de198ff5a8c09a801d5d90b90ea",
+    "sha256": "c36b0f871d42d5159c09d168a683d51598c2baca1d1720cac7b2e23262a28e2b",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt"
   },
   "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.LocalAudioPlaylistWearWidgetSquirclePreview_Playlist \u00b7 squircle#1": {
@@ -1044,7 +1044,7 @@
     "functionName": "LocalAudioPlaylistWearWidgetSquirclePreview",
     "module": "wearApp",
     "renderBasename": "LocalAudioPlaylistWearWidgetSquirclePreview_Playlist_squircle-fe5fe95f_PARAM_1.png",
-    "sha256": "73f3cc57af2acd17c8a5d25a07f53a6cf25fc08b38b1ef8dbd6b8926990bd7f1",
+    "sha256": "e0927f47805e173e66e5d7562a31c253bf87e69b0924c63780ab085019a89286",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt"
   },
   "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.LocalAudioPlaylistWearWidgetSquirclePreview_Playlist \u00b7 squircle#2": {
@@ -1052,7 +1052,7 @@
     "functionName": "LocalAudioPlaylistWearWidgetSquirclePreview",
     "module": "wearApp",
     "renderBasename": "LocalAudioPlaylistWearWidgetSquirclePreview_Playlist_squircle-fe5fe95f_PARAM_2.png",
-    "sha256": "23ea6f8d655e95a33ca7267565aed9e037a503e6a3da52c2ec11a79ae1fd4c93",
+    "sha256": "f58097bfc286aa06dd469910894a87704e73e8feaf2fab068fb30533b7f386bc",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt"
   },
   "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.LocalAudioPlaylistWearWidgetSquirclePreview_Playlist \u00b7 squircle#3": {
@@ -1060,7 +1060,7 @@
     "functionName": "LocalAudioPlaylistWearWidgetSquirclePreview",
     "module": "wearApp",
     "renderBasename": "LocalAudioPlaylistWearWidgetSquirclePreview_Playlist_squircle-fe5fe95f_PARAM_3.png",
-    "sha256": "8eb2f1febe1350f5e24251cc16e83052d7e0714e81fc21214aef2efaecd92c7b",
+    "sha256": "66c2fabd963fcab05cc70d2d32fdee345dfe837cf2cef6265ca760f0d687a606",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt"
   },
   "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetAnimatedPreview_Now playing \u00b7 animated": {
@@ -1068,7 +1068,7 @@
     "functionName": "ModeAndControlsWearWidgetAnimatedPreview",
     "module": "wearApp",
     "renderBasename": "ModeAndControlsWearWidgetAnimatedPreview_Now_playing_animated-da6d1cec_PARAM_0.gif",
-    "sha256": "b49df8d573159f0bcc9ac49f24313df388d1a15cc05a59970d2faf0f3c726f44",
+    "sha256": "5c4c763c6bb380fb299a6b8d88776679ba1ea8e537f7a3f12baf726ea50bc740",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt"
   },
   "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetAnimatedPreview_Now playing \u00b7 animated#1": {
@@ -1076,7 +1076,7 @@
     "functionName": "ModeAndControlsWearWidgetAnimatedPreview",
     "module": "wearApp",
     "renderBasename": "ModeAndControlsWearWidgetAnimatedPreview_Now_playing_animated-da6d1cec_PARAM_1.gif",
-    "sha256": "a673459de5c11c3ffd6c1b8ca8349eaf169d3c00997fbd89cab0917f82a3a2d3",
+    "sha256": "fc2c74eb27cbcf69d6c83bc4fc668652cbc3e2553a0b35c49c837d160597897d",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt"
   },
   "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetAnimatedPreview_Now playing \u00b7 animated#2": {
@@ -1084,7 +1084,7 @@
     "functionName": "ModeAndControlsWearWidgetAnimatedPreview",
     "module": "wearApp",
     "renderBasename": "ModeAndControlsWearWidgetAnimatedPreview_Now_playing_animated-da6d1cec_PARAM_2.gif",
-    "sha256": "76766991cec34aa8a3268f1a1628ebf661dd852d01c2de1e591251420ffd04de",
+    "sha256": "f36218dbdd3dffbaca05954787e47ae6cb4f4ae3c9f4a04c2c248659f808cadf",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt"
   },
   "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetAnimatedPreview_Now playing \u00b7 animated#3": {
@@ -1092,7 +1092,7 @@
     "functionName": "ModeAndControlsWearWidgetAnimatedPreview",
     "module": "wearApp",
     "renderBasename": "ModeAndControlsWearWidgetAnimatedPreview_Now_playing_animated-da6d1cec_PARAM_3.gif",
-    "sha256": "c1517cb3bd5dab20e6f699949a6470f8f31aea5de3bee5a8754e036b08ce2c47",
+    "sha256": "4d09c718612c54fca81b1da6d178e4ad301c42c3d83045d4b6e85a5c7317e25a",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt"
   },
   "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetRectangularPreview_Now playing \u00b7 rectangular": {
@@ -1116,7 +1116,7 @@
     "functionName": "ModeAndControlsWearWidgetRoundPreview",
     "module": "wearApp",
     "renderBasename": "ModeAndControlsWearWidgetRoundPreview_Now_playing_round_Samsung-4f203db6_PARAM_0.png",
-    "sha256": "efb3f5fdbd4350b110a52974a55194b7f79625591e14045497ec8b3b6f8c4026",
+    "sha256": "9bc85c6a884c64e0ea658997788534a4dcb66df2a084c4b7ab6726d5e94644a1",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt"
   },
   "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetRoundPreview_Now playing \u00b7 round (Samsung)#1": {
@@ -1124,7 +1124,7 @@
     "functionName": "ModeAndControlsWearWidgetRoundPreview",
     "module": "wearApp",
     "renderBasename": "ModeAndControlsWearWidgetRoundPreview_Now_playing_round_Samsung-4f203db6_PARAM_1.png",
-    "sha256": "124cff9cd49bc9d1b4892959f1b2a5d013852337d2c4cd40647fe4304c1be2b0",
+    "sha256": "a62490c47d4401aab576f654757d795506d1d3cd2d9547f8d06be20e7eef912c",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt"
   },
   "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetRoundPreview_Now playing \u00b7 round (Samsung)#2": {
@@ -1132,7 +1132,7 @@
     "functionName": "ModeAndControlsWearWidgetRoundPreview",
     "module": "wearApp",
     "renderBasename": "ModeAndControlsWearWidgetRoundPreview_Now_playing_round_Samsung-4f203db6_PARAM_2.png",
-    "sha256": "482fa4bdad173ee48da012f3686acbf10b626351f7c6a8b83877c7b2e44c3c4d",
+    "sha256": "f15ea3299b2079fbccb04766f8cb09d17abee2724569ca9535bf2b753ff44633",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt"
   },
   "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetRoundPreview_Now playing \u00b7 round (Samsung)#3": {
@@ -1140,7 +1140,7 @@
     "functionName": "ModeAndControlsWearWidgetRoundPreview",
     "module": "wearApp",
     "renderBasename": "ModeAndControlsWearWidgetRoundPreview_Now_playing_round_Samsung-4f203db6_PARAM_3.png",
-    "sha256": "097ce3bdf14c8e24072c5c68e963fbb39ca8f16d040b15c6a3bd855d9641afa4",
+    "sha256": "ce79882c067d4177da370e8145e7a5317bd159aeec0b6d36692dbd5e5540700e",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt"
   },
   "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetSquirclePreview_Now playing \u00b7 squircle": {
@@ -1148,7 +1148,7 @@
     "functionName": "ModeAndControlsWearWidgetSquirclePreview",
     "module": "wearApp",
     "renderBasename": "ModeAndControlsWearWidgetSquirclePreview_Now_playing_squircle-f7452489_PARAM_0.png",
-    "sha256": "f3ce9c000d60858192d72b9e658b21879b941f11c86764a57bcffd01639a477f",
+    "sha256": "392360a36461a6cae01aca8d4f4d72e913b0a9776f1d0adadd0ae982528610b0",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt"
   },
   "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetSquirclePreview_Now playing \u00b7 squircle#1": {
@@ -1156,7 +1156,7 @@
     "functionName": "ModeAndControlsWearWidgetSquirclePreview",
     "module": "wearApp",
     "renderBasename": "ModeAndControlsWearWidgetSquirclePreview_Now_playing_squircle-f7452489_PARAM_1.png",
-    "sha256": "099792ca7a6408d70b5fcca23d450cba74f9de6d45fd502e8d44b95248c7fd46",
+    "sha256": "ac9c9aba562a6262f3119e938a87b6dbce23ba1d563abf17036629e213f40eac",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt"
   },
   "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetSquirclePreview_Now playing \u00b7 squircle#2": {
@@ -1164,7 +1164,7 @@
     "functionName": "ModeAndControlsWearWidgetSquirclePreview",
     "module": "wearApp",
     "renderBasename": "ModeAndControlsWearWidgetSquirclePreview_Now_playing_squircle-f7452489_PARAM_2.png",
-    "sha256": "21c949d3eb5923cc8b8daf1f9350e22901761e1e93b98b2e14a2699c9a45a24b",
+    "sha256": "a3ebfc12026d398fd6122127ff2129fbdce0d362a14870170aaca2209de3b2b5",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt"
   },
   "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetSquirclePreview_Now playing \u00b7 squircle#3": {
@@ -1172,7 +1172,7 @@
     "functionName": "ModeAndControlsWearWidgetSquirclePreview",
     "module": "wearApp",
     "renderBasename": "ModeAndControlsWearWidgetSquirclePreview_Now_playing_squircle-f7452489_PARAM_3.png",
-    "sha256": "bc8c57061c546da4428e3e7af0f4aab963de9303da97e7855a6733ae987b9710",
+    "sha256": "2e7f58a5d72093f468b263d71b88160d7299412156cc08ea02730b0fae158cfa",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt"
   },
   "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.SyncStatusWearWidgetRectangularPreview_Sync \u00b7 rectangular": {
@@ -1196,7 +1196,7 @@
     "functionName": "SyncStatusWearWidgetRoundPreview",
     "module": "wearApp",
     "renderBasename": "SyncStatusWearWidgetRoundPreview_Sync_round_Samsung-f0a0a37a_PARAM_0.png",
-    "sha256": "9e3a3d6eda4e37c57bce78d8864c55c0b5728756a2721df076c05ba0d4f45913",
+    "sha256": "9ebe34a1271b86ec6a83daa3409ba80bcfd692afa9708749c0dbf0015b93fa95",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt"
   },
   "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.SyncStatusWearWidgetRoundPreview_Sync \u00b7 round (Samsung)#1": {
@@ -1204,7 +1204,7 @@
     "functionName": "SyncStatusWearWidgetRoundPreview",
     "module": "wearApp",
     "renderBasename": "SyncStatusWearWidgetRoundPreview_Sync_round_Samsung-f0a0a37a_PARAM_1.png",
-    "sha256": "8dda63efbfc5594f1cc8f8ae5c953963c55ba7ca6bc404aac88e0500fb7a213d",
+    "sha256": "36ac78c8d4efc322badd8896e692b2a76ad0239205eee0bd12aec7345a697e1b",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt"
   },
   "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.SyncStatusWearWidgetRoundPreview_Sync \u00b7 round (Samsung)#2": {
@@ -1212,7 +1212,7 @@
     "functionName": "SyncStatusWearWidgetRoundPreview",
     "module": "wearApp",
     "renderBasename": "SyncStatusWearWidgetRoundPreview_Sync_round_Samsung-f0a0a37a_PARAM_2.png",
-    "sha256": "866aa15c5faa3c524cd53922e5bd9def2f8b0ef41f18838448fdb9502cce2c93",
+    "sha256": "c7259c66a2c8d2ca10c4c7b733d0f20d62ab0b922523a5e3bef79d78c39d235e",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt"
   },
   "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.SyncStatusWearWidgetRoundPreview_Sync \u00b7 round (Samsung)#3": {
@@ -1220,7 +1220,7 @@
     "functionName": "SyncStatusWearWidgetRoundPreview",
     "module": "wearApp",
     "renderBasename": "SyncStatusWearWidgetRoundPreview_Sync_round_Samsung-f0a0a37a_PARAM_3.png",
-    "sha256": "737150b30aeea1b2a4f2b0c9822da899117159bb2a13c38ad1a682d17b4ae9a1",
+    "sha256": "7eb67ccbaac6df47321396f8f7c79f9ed064cd987d56025425ca4161a2473593",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt"
   },
   "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.SyncStatusWearWidgetSquirclePreview_Sync \u00b7 squircle": {
@@ -1228,7 +1228,7 @@
     "functionName": "SyncStatusWearWidgetSquirclePreview",
     "module": "wearApp",
     "renderBasename": "SyncStatusWearWidgetSquirclePreview_Sync_squircle-d27e8677_PARAM_0.png",
-    "sha256": "cc6f8d6f485835b4d17910dc93d13e6a4f980db12dbd67b32c0e85742e0fd1cd",
+    "sha256": "5ebb9b850461ae20044355058f21c1b09d262b16cfa7f6918deb972b84462481",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt"
   },
   "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.SyncStatusWearWidgetSquirclePreview_Sync \u00b7 squircle#1": {
@@ -1236,7 +1236,7 @@
     "functionName": "SyncStatusWearWidgetSquirclePreview",
     "module": "wearApp",
     "renderBasename": "SyncStatusWearWidgetSquirclePreview_Sync_squircle-d27e8677_PARAM_1.png",
-    "sha256": "1cb79e6e9db8b9405db639e4f55035859c5430833e404d01f40eea886cd7944e",
+    "sha256": "e5adad7b2c9b1df197506d0271f457500896a5a89aa08ec29ae7b73a82c030fd",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt"
   },
   "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.SyncStatusWearWidgetSquirclePreview_Sync \u00b7 squircle#2": {
@@ -1244,7 +1244,7 @@
     "functionName": "SyncStatusWearWidgetSquirclePreview",
     "module": "wearApp",
     "renderBasename": "SyncStatusWearWidgetSquirclePreview_Sync_squircle-d27e8677_PARAM_2.png",
-    "sha256": "105aa9f1407112e350a9899130c5178e9ea1d114d5c16d5391b7071bae3dc936",
+    "sha256": "c9a7bf9d2e374c7cb7673a52ac3a56abd03327f1c7a5e4fa523ce0ad66bfe820",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt"
   },
   "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.SyncStatusWearWidgetSquirclePreview_Sync \u00b7 squircle#3": {
@@ -1252,7 +1252,7 @@
     "functionName": "SyncStatusWearWidgetSquirclePreview",
     "module": "wearApp",
     "renderBasename": "SyncStatusWearWidgetSquirclePreview_Sync_squircle-d27e8677_PARAM_3.png",
-    "sha256": "9b8f59629547f9b987f70906cbb9984307c2cc2b02978c5a52a27b541ff6b0ba",
+    "sha256": "d1ff53abcbcada38465bfba949a91e2e7670ddef4fc9ab269608c1bc725e8b24",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt"
   }
 }
