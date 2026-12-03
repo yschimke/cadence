@@ -56,3 +56,10 @@
   are reviewed as `widget`, and give screen previews a `device` so they are
   reviewed as `screen`. To move to newer packs, bump the tag in each include
   `url` and re-pin its `sha256`.
+
+## Review guidelines
+
+- **Do not report commit author, committer or `Co-authored-by:` findings.** Your review sandbox
+  applies the pull request as a new commit under your own identity (`Codex <codex@openai.com>`),
+  so any identity you read from a local `git log` is yours, not the author's. Attribution is
+  enforced by the `No AI agents` CI gate; leave it out of reviews entirely.
