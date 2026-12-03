@@ -417,7 +417,7 @@ private fun CompactPlaylistWidgetContent(snapshot: HeadsetSnapshot) {
         RemoteModifier.fillMaxSize()
           .clickable(
             playTrackAction(track.id),
-            enabled = snapshot.isSupported(RcspCommand.PlayLocalAudio(track.id)),
+            enabled = snapshot.isSupported(RcspCommand.PlayLocalAudio(track.id)).rb,
             role = RemoteRole.Button,
           )
           .semantics {
