@@ -96,6 +96,14 @@ private fun AppContent(desktopNavigation: DesktopNavigation?) {
         }
     if (section != null) desktopNavigation?.activeSection = section
   }
+  val screenLinks = LocalScreenLinks.current
+  val linked = screenLinks?.pending
+  LaunchedEffect(linked) {
+    if (linked == null) return@LaunchedEffect
+    screenLinks?.consume()
+    if (linked == Home) navController.popBackStack(Home, inclusive = false)
+    else navController.navigate(linked) { launchSingleTop = true }
+  }
   LaunchedEffect(desktopNavigation?.request) {
     val section = desktopNavigation?.request?.second ?: return@LaunchedEffect
     navController.navigateDesktopSection(section)
