@@ -1,6 +1,7 @@
 package ee.schimke.cadence
 
 import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -44,6 +45,14 @@ class MainActivity(
 
     super.onCreate(savedInstanceState)
     promptForPlayStoreUpgrade()
+    val screenLinks =
+      if (BuildConfig.DEBUG) {
+        ScreenLinks().also { links ->
+          // A link that relaunched the activity is in savedInstanceState's back stack already.
+          if (savedInstanceState == null) intent.screenLink()?.let(links::open)
+          addOnNewIntentListener { it.screenLink()?.let(links::open) }
+        }
+      } else null
 
     setContent {
       var tester by remember { mutableStateOf(isPlayUpdateTester(this)) }
@@ -68,12 +77,15 @@ class MainActivity(
           LocalWidgetDesigns provides widgetDesigns,
           LocalCardDesigns provides statusCardLivery.designs,
           LocalStatusCardRenderer provides statusCardLivery,
+          LocalScreenLinks provides screenLinks,
         ) {
           App()
         }
       }
     }
   }
+
+  private fun Intent.screenLink(): String? = dataString?.takeIf { action == Intent.ACTION_VIEW }
 
   override val defaultViewModelProviderFactory: ViewModelProvider.Factory
     get() = metroViewModelFactory
