@@ -101,93 +101,123 @@ open class DesktopPodcastPlatform(root: File) : FilePodcastPlatform(root) {
     onProgress: (copied: Long, total: Long) -> Unit,
   ) =
     withContext(Dispatchers.IO) {
-      val volume = File(target).toPath().toRealPath()
-      require(Files.isDirectory(volume))
-      val path = volume.resolve("Cadence")
-      if (!Files.exists(path, NOFOLLOW_LINKS)) Files.createDirectory(path)
-      require(!Files.isSymbolicLink(path) && Files.isDirectory(path, NOFOLLOW_LINKS))
-      // An older Cadence/podcasts shows Cadence made this folder, even if files it kept remain.
-      val migrated = removeLegacyPodcastsFolder(path)
-      val marker = path.resolve(".cadence-owner")
-      if (!Files.exists(marker, NOFOLLOW_LINKS)) {
-        Files.list(path).use {
-          require(migrated || !it.findAny().isPresent) { "Existing folder is not owned by Cadence" }
-        }
-        Files.writeString(
-          marker,
-          "cadence-podcasts-v1",
-          java.nio.file.StandardOpenOption.CREATE_NEW,
+      try {
+        copyToVolume(sections, target, manifest, onProgress)
+      } catch (e: IllegalArgumentException) {
+        // Cadence's own checks: their messages say what's wrong with the folder.
+        throw PodcastProblem(
+          e.message?.takeUnless { it == "Failed requirement." }
+            ?: "The Cadence folder on the headphones isn't a plain folder Cadence can copy into",
         )
+      } catch (e: java.nio.file.FileSystemException) {
+        throw headphoneStorageProblem(target, e) ?: e
       }
-      require(!Files.isSymbolicLink(marker) && Files.readString(marker) == "cadence-podcasts-v1")
-      fun commit(parent: java.nio.file.Path, name: String, write: (java.nio.file.Path) -> Unit) {
-        val destination = parent.resolve(name)
-        require(!Files.isSymbolicLink(destination))
-        val temp = Files.createTempFile(parent, ".cadence-", ".tmp")
-        try {
-          write(temp)
-          Files.move(
-            temp,
-            destination,
-            REPLACE_EXISTING,
-          ) // FAT volumes may not support ATOMIC_MOVE.
-        } finally {
-          Files.deleteIfExists(temp)
+    }
+
+  /**
+   * Unexpected failures land in a generic "check network, permissions…" message, so print them
+   * where someone running Cadence from a terminal, or reading its log, can see the real cause.
+   */
+  override fun reportFailure(error: Throwable) {
+    System.err.println("Cadence: operation failed")
+    error.printStackTrace()
+  }
+
+  private fun copyToVolume(
+    sections: List<Section>,
+    target: String,
+    manifest: String,
+    onProgress: (copied: Long, total: Long) -> Unit,
+  ) {
+    val volume = File(target).toPath().toRealPath()
+    require(Files.isDirectory(volume))
+    val path = volume.resolve("Cadence")
+    if (!Files.exists(path, NOFOLLOW_LINKS)) Files.createDirectory(path)
+    require(!Files.isSymbolicLink(path) && Files.isDirectory(path, NOFOLLOW_LINKS))
+    // An older Cadence/podcasts shows Cadence made this folder, even if files it kept remain.
+    val migrated = removeLegacyPodcastsFolder(path)
+    val marker = path.resolve(".cadence-owner")
+    if (!Files.exists(marker, NOFOLLOW_LINKS)) {
+      Files.list(path).use {
+        require(migrated || !it.findAny().isPresent) {
+          "The Cadence folder on the headphones holds files Cadence did not put there. Move them out, then try again"
         }
       }
-      val folders = podcastExportFolders(sections, manifest)
-      // Stale episodes go first, which also frees room on a nearly full volume for the new ones.
-      pruneStaleAudio(path, podcastExportPaths(sections, folders), folders.values.toSet())
-      val totalBytes = sections.sumOf { audio(it).length().coerceAtLeast(0L) }
-      var copiedBytes = 0L
-      if (totalBytes > 0) onProgress(0L, totalBytes)
-      val destinations = mutableMapOf<String, java.nio.file.Path>()
-      val buffer = ByteArray(64 * 1024)
-      sections.forEach { section ->
-        val show = folders[section.fileName]
-        val destination =
-          if (show == null) path
-          else
-            destinations.getOrPut(show) {
-              val dir = path.resolve(show)
-              if (!Files.exists(dir, NOFOLLOW_LINKS)) Files.createDirectory(dir)
-              require(!Files.isSymbolicLink(dir) && Files.isDirectory(dir, NOFOLLOW_LINKS))
-              val owner = dir.resolve(".cadence-owner")
-              if (!Files.exists(owner, NOFOLLOW_LINKS)) {
-                Files.list(dir).use {
-                  require(!it.findAny().isPresent) {
-                    "Existing podcast folder is not owned by Cadence"
-                  }
+      Files.writeString(
+        marker,
+        "cadence-podcasts-v1",
+        java.nio.file.StandardOpenOption.CREATE_NEW,
+      )
+    }
+    require(!Files.isSymbolicLink(marker) && Files.readString(marker) == "cadence-podcasts-v1")
+    fun commit(parent: java.nio.file.Path, name: String, write: (java.nio.file.Path) -> Unit) {
+      val destination = parent.resolve(name)
+      require(!Files.isSymbolicLink(destination))
+      val temp = Files.createTempFile(parent, ".cadence-", ".tmp")
+      try {
+        write(temp)
+        Files.move(
+          temp,
+          destination,
+          REPLACE_EXISTING,
+        ) // FAT volumes may not support ATOMIC_MOVE.
+      } finally {
+        Files.deleteIfExists(temp)
+      }
+    }
+    val folders = podcastExportFolders(sections, manifest)
+    // Stale episodes go first, which also frees room on a nearly full volume for the new ones.
+    pruneStaleAudio(path, podcastExportPaths(sections, folders), folders.values.toSet())
+    val totalBytes = sections.sumOf { audio(it).length().coerceAtLeast(0L) }
+    var copiedBytes = 0L
+    if (totalBytes > 0) onProgress(0L, totalBytes)
+    val destinations = mutableMapOf<String, java.nio.file.Path>()
+    val buffer = ByteArray(64 * 1024)
+    sections.forEach { section ->
+      val show = folders[section.fileName]
+      val destination =
+        if (show == null) path
+        else
+          destinations.getOrPut(show) {
+            val dir = path.resolve(show)
+            if (!Files.exists(dir, NOFOLLOW_LINKS)) Files.createDirectory(dir)
+            require(!Files.isSymbolicLink(dir) && Files.isDirectory(dir, NOFOLLOW_LINKS))
+            val owner = dir.resolve(".cadence-owner")
+            if (!Files.exists(owner, NOFOLLOW_LINKS)) {
+              Files.list(dir).use {
+                require(!it.findAny().isPresent) {
+                  "The ${dir.fileName} folder on the headphones holds files Cadence did not put there. Move them out, then try again"
                 }
-                Files.writeString(
-                  owner,
-                  "cadence-podcasts-v1",
-                  java.nio.file.StandardOpenOption.CREATE_NEW,
-                )
               }
-              require(
-                !Files.isSymbolicLink(owner) && Files.readString(owner) == "cadence-podcasts-v1",
+              Files.writeString(
+                owner,
+                "cadence-podcasts-v1",
+                java.nio.file.StandardOpenOption.CREATE_NEW,
               )
-              dir
             }
-        commit(destination, section.fileName) { temp ->
-          audio(section).inputStream().use { input ->
-            Files.newOutputStream(temp).use { output ->
-              while (true) {
-                val read = input.read(buffer)
-                if (read < 0) break
-                output.write(buffer, 0, read)
-                copiedBytes += read
-                if (totalBytes > 0) onProgress(copiedBytes, totalBytes)
-              }
+            require(
+              !Files.isSymbolicLink(owner) && Files.readString(owner) == "cadence-podcasts-v1",
+            )
+            dir
+          }
+      commit(destination, section.fileName) { temp ->
+        audio(section).inputStream().use { input ->
+          Files.newOutputStream(temp).use { output ->
+            while (true) {
+              val read = input.read(buffer)
+              if (read < 0) break
+              output.write(buffer, 0, read)
+              copiedBytes += read
+              if (totalBytes > 0) onProgress(copiedBytes, totalBytes)
             }
           }
         }
       }
-      // Commit manifest last; a failed transfer never advertises a completed new manifest.
-      commit(path, "cadence-manifest.json") { Files.writeString(it, manifest) }
-      if (totalBytes > 0) onProgress(totalBytes, totalBytes)
     }
+    // Commit manifest last; a failed transfer never advertises a completed new manifest.
+    commit(path, "cadence-manifest.json") { Files.writeString(it, manifest) }
+    if (totalBytes > 0) onProgress(totalBytes, totalBytes)
+  }
 
   /**
    * Earlier versions copied into `Cadence/podcasts`; removes what they put there. True when that
@@ -267,5 +297,36 @@ open class DesktopPodcastPlatform(root: File) : FilePodcastPlatform(root) {
           Files.delete(dir)
         }
       }
+  }
+}
+
+/**
+ * A readable [PodcastProblem] for a filesystem error while copying to [target], or null when it
+ * isn't one people can act on.
+ */
+internal fun headphoneStorageProblem(
+  target: String,
+  error: java.nio.file.FileSystemException,
+): PodcastProblem? {
+  val reason = error.reason.orEmpty()
+  return when {
+    error is java.nio.file.NoSuchFileException && !File(target).exists() ->
+      PodcastProblem("The headphone storage at $target isn't available. Plug it in, then try again")
+    error is java.nio.file.AccessDeniedException ||
+      reason.contains("not permitted", ignoreCase = true) ->
+      PodcastProblem(
+        "Cadence isn't allowed to write to $target. " +
+          (if (System.getProperty("os.name").orEmpty().startsWith("Mac"))
+            "Allow Cadence in System Settings › Privacy & Security › Files and Folders (Removable Volumes), then try again"
+          else
+            "Check the drive is mounted for your user and isn't write-protected, then try again"),
+      )
+    reason.contains("read-only", ignoreCase = true) ->
+      PodcastProblem(
+        "The headphone storage at $target is read-only. Remount it writable, then try again",
+      )
+    reason.contains("no space", ignoreCase = true) ->
+      PodcastProblem("The headphone storage at $target is full")
+    else -> null
   }
 }

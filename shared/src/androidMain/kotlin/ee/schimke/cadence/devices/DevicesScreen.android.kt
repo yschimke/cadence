@@ -122,25 +122,63 @@ actual fun rememberOpenInFilesApp(): ((Path) -> Boolean)? {
 
 /**
  * Android reserves programmatic USB unmounting for system apps (`MOUNT_UNMOUNT_FILESYSTEMS`), so
- * ejecting presses Eject on the system's drive notification ([UsbEject], which needs notification
- * access). Without that, or without such a notification, it opens system Storage settings where
- * Android's Eject action is one tap away.
+ * ejecting presses Eject on the system's drive notification ([UsbEject]). That needs notification
+ * access: without it, this opens Cadence's notification-access page so the next tap can eject.
+ * When the listener finds no drive notification, it opens system Storage settings, where Android's
+ * Eject action is one tap away.
  */
 @Composable
 actual fun rememberEjectUsb(): (() -> Boolean)? {
   val context = LocalContext.current
   return {
-    UsbEject.requestEject(context) {
-      if (!openStorageSettingsForEject(context)) {
-        android.widget.Toast.makeText(
-            context,
-            "Open Storage in Settings to eject USB storage.",
-            android.widget.Toast.LENGTH_LONG,
-          )
-          .show()
+    UsbEject.requestEject(context) { outcome ->
+      when (outcome) {
+        UsbEject.Outcome.Ejected -> Unit
+        UsbEject.Outcome.NoListener ->
+          if (!UsbEject.hasNotificationAccess(context) && openNotificationAccessForEject(context)) {
+            toast(context, "Allow notification access, so Cadence can press Eject for you.")
+          } else {
+            openStorageSettingsOrExplain(context)
+          }
+        UsbEject.Outcome.NoDriveNotification -> openStorageSettingsOrExplain(context)
       }
     }
     true
+  }
+}
+
+private fun toast(context: android.content.Context, text: String) =
+  android.widget.Toast.makeText(context, text, android.widget.Toast.LENGTH_LONG).show()
+
+private fun openStorageSettingsOrExplain(context: android.content.Context) {
+  if (!openStorageSettingsForEject(context)) {
+    toast(context, "Open Storage in Settings to eject USB storage.")
+  }
+}
+
+/** Cadence's own notification-access page, else the list of apps with notification access. */
+fun openNotificationAccessForEject(context: android.content.Context): Boolean {
+  val component =
+    android.content.ComponentName(
+      context,
+      ee.schimke.cadence.bluetooth.NowPlayingNotificationListener::class.java,
+    )
+  val intents =
+    listOf(
+      Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS)
+        .putExtra(
+          android.provider.Settings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME,
+          component.flattenToString(),
+        ),
+      Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS),
+    )
+  return intents.any { intent ->
+    try {
+      context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+      true
+    } catch (_: android.content.ActivityNotFoundException) {
+      false
+    }
   }
 }
 
