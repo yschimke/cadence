@@ -92,6 +92,23 @@ compose.desktop {
       macOS {
         bundleID = "ee.schimke.cadence"
         iconFile.set(project.file("icons/cadence.icns"))
+        // Headphones mount under /Volumes, and music often lives in Downloads or Documents: all
+        // privacy-protected. Without these purpose strings macOS may deny access outright
+        // ("Operation not permitted") instead of asking.
+        infoPlist {
+          extraKeysRawXml =
+            """
+            <key>NSRemovableVolumesUsageDescription</key>
+            <string>Cadence copies podcasts and music to your headphones' USB storage.</string>
+            <key>NSDownloadsFolderUsageDescription</key>
+            <string>Cadence reads music and audiobooks from folders you add.</string>
+            <key>NSDocumentsFolderUsageDescription</key>
+            <string>Cadence reads music and audiobooks from folders you add.</string>
+            <key>NSDesktopFolderUsageDescription</key>
+            <string>Cadence reads music and audiobooks from folders you add.</string>
+            """
+              .trimIndent()
+        }
         // JDK 21 jpackage rejects a zero major in CFBundleVersion. Offset every
         // release major so 0.x packages build and upgrades remain monotonic.
         packageVersion =

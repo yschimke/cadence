@@ -28,7 +28,7 @@ class UsbEjectTest {
 
   @Test
   fun recognisesTheSystemsDriveNotification() {
-    assertTrue(UsbEject.isUsbStorageNotification("STO", null))
+    assertTrue(UsbEject.isUsbStorageNotification("DSK", null))
     assertTrue(UsbEject.isUsbStorageNotification(null, "public:8,1"))
     assertFalse(UsbEject.isUsbStorageNotification("media", "now-playing"))
     assertFalse(UsbEject.isUsbStorageNotification(null, null))
@@ -53,8 +53,8 @@ class UsbEjectTest {
   @Test
   fun ejectsOnlyWhenExactlyOneDriveNotificationMatches() {
     val eject = action("Eject")
-    val usb = UsbEject.Candidate("STO", "public:8,1", arrayOf(action("Explore"), eject))
-    val card = UsbEject.Candidate("STO", "public:179,64", arrayOf(action("Eject")))
+    val usb = UsbEject.Candidate("DSK", "public:8,1", arrayOf(action("Explore"), eject))
+    val card = UsbEject.Candidate("DSK", "public:179,64", arrayOf(action("Eject")))
     val media = UsbEject.Candidate("media", "now-playing", arrayOf(action("Eject")))
     assertEquals(listOf(eject), UsbEject.ejectActions(listOf(media, usb), null))
     // An SD card beside the headphones: two drives, so neither is picked.
@@ -63,10 +63,30 @@ class UsbEjectTest {
   }
 
   @Test
-  fun reportsNotFoundWhenNothingIsListening() {
-    var notFound = 0
-    UsbEject.requestEject(app) { notFound++ }
+  fun reportsNoListenerWhenNothingIsListening() {
+    val outcomes = mutableListOf<UsbEject.Outcome>()
+    UsbEject.requestEject(app) { outcomes += it }
     shadowOf(android.os.Looper.getMainLooper()).idle()
-    assertEquals(1, notFound)
+    // Without notification access there's nothing to rebind, so it answers at once.
+    assertEquals(listOf(UsbEject.Outcome.NoListener), outcomes)
+  }
+
+  @Test
+  fun asksADisconnectedListenerToRebindThenAsksAgain() {
+    val listener =
+      android.content.ComponentName(
+        app,
+        ee.schimke.cadence.bluetooth.NowPlayingNotificationListener::class.java,
+      )
+    shadowOf(app.getSystemService(android.app.NotificationManager::class.java))
+      .setNotificationListenerAccessGranted(listener, true)
+    val outcomes = mutableListOf<UsbEject.Outcome>()
+    UsbEject.requestEject(app) { outcomes += it }
+    val looper = shadowOf(android.os.Looper.getMainLooper())
+    looper.idle()
+    // Access is on but nothing answered: it waits for a rebind instead of giving up.
+    assertEquals(emptyList(), outcomes)
+    looper.idleFor(java.time.Duration.ofSeconds(2))
+    assertEquals(listOf(UsbEject.Outcome.NoListener), outcomes)
   }
 }

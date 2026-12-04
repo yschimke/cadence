@@ -1,7 +1,9 @@
 package ee.schimke.cadence.devices
 
 import android.app.Notification
+import android.app.NotificationManager
 import android.content.BroadcastReceiver
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
@@ -10,6 +12,7 @@ import android.os.Looper
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import android.util.Log
+import ee.schimke.cadence.bluetooth.NowPlayingNotificationListener
 
 /**
  * Ejects the plugged-in USB drive by pressing Eject on the system's own "drive" notification.
@@ -24,14 +27,29 @@ object UsbEject {
   private const val TAG = "CadenceUsbEject"
   private const val ACTION = "ee.schimke.cadence.action.EJECT_USB"
 
-  /** SystemUI's storage notification channel (`NotificationChannels.STORAGE`). */
-  private const val STORAGE_CHANNEL = "STO"
+  /** SystemUI's storage notification channel (`NotificationChannels.STORAGE`, `"DSK"` in AOSP). */
+  private const val STORAGE_CHANNEL = "DSK"
 
   /** Storage notifications are tagged with the volume id; a removable drive is `public:major,minor`. */
   private const val PUBLIC_VOLUME_TAG_PREFIX = "public:"
 
+  /** The initial code: still set when the broadcast comes back, nothing in the listener answered. */
+  private const val RESULT_NO_LISTENER = -1
   private const val RESULT_NOT_FOUND = 0
   private const val RESULT_EJECTED = 1
+
+  /** How long a rebound listener gets to connect before asking it again. */
+  private const val REBIND_WAIT_MS = 1_500L
+
+  /** What came of [requestEject]. */
+  enum class Outcome {
+    /** Eject was pressed on the drive notification. */
+    Ejected,
+    /** The listener answered but found no single drive notification with an Eject action. */
+    NoDriveNotification,
+    /** Nothing answered: notification access is off, or the listener isn't connected. */
+    NoListener,
+  }
 
   /** Whether [channelId] or [tag] mark a notification as the system's removable-drive one. */
   fun isUsbStorageNotification(channelId: String?, tag: String?): Boolean =
@@ -73,7 +91,16 @@ object UsbEject {
    */
   fun ejectFrom(active: Array<StatusBarNotification>): Boolean {
     val candidates = active.map { Candidate(it.notification?.channelId, it.tag, it.notification?.actions) }
-    val intent = ejectActions(candidates, systemEjectLabel()).singleOrNull()?.actionIntent ?: return false
+    val label = systemEjectLabel()
+    val drives = candidates.filter { isUsbStorageNotification(it.channelId, it.tag) }
+    Log.i(
+      TAG,
+      "Drive notifications: " +
+        drives.joinToString { c ->
+          "${c.tag}@${c.channelId}" + c.actions.orEmpty().map { it.title }.toString()
+        } + " (eject label: $label)",
+    )
+    val intent = ejectActions(drives, label).singleOrNull()?.actionIntent ?: return false
     return try {
       intent.send()
       true
@@ -110,15 +137,49 @@ object UsbEject {
     runCatching { listener.unregisterReceiver(receiver) }
   }
 
+  /** Whether the user has given Cadence's notification listener access. */
+  fun hasNotificationAccess(context: Context): Boolean =
+    runCatching {
+        context
+          .getSystemService(NotificationManager::class.java)
+          .isNotificationListenerAccessGranted(listenerComponent(context))
+      }
+      .getOrDefault(false)
+
+  private fun listenerComponent(context: Context) =
+    ComponentName(context, NowPlayingNotificationListener::class.java)
+
   /**
-   * Asks the notification listener to press Eject. [onNotFound] runs on the main thread when it
-   * couldn't: no notification access (nothing is listening), or no drive notification.
+   * Asks the notification listener to press Eject, and reports what came of it on the main thread.
+   *
+   * When access is granted but nothing answers, the listener has been disconnected (Android does
+   * not always rebind one after an app update, and the system may unbind it), so it is asked to
+   * rebind and the request is sent once more before giving up with [Outcome.NoListener].
    */
-  fun requestEject(context: Context, onNotFound: () -> Unit) {
+  fun requestEject(context: Context, onOutcome: (Outcome) -> Unit) {
+    send(context) { outcome ->
+      if (outcome != Outcome.NoListener || !hasNotificationAccess(context)) {
+        onOutcome(outcome)
+        return@send
+      }
+      Log.i(TAG, "Notification listener isn't connected; asking it to rebind")
+      runCatching { NotificationListenerService.requestRebind(listenerComponent(context)) }
+        .onFailure { Log.w(TAG, "Couldn't rebind the notification listener", it) }
+      Handler(Looper.getMainLooper()).postDelayed({ send(context, onOutcome) }, REBIND_WAIT_MS)
+    }
+  }
+
+  private fun send(context: Context, onOutcome: (Outcome) -> Unit) {
     val result =
       object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-          if (resultCode != RESULT_EJECTED) onNotFound()
+          onOutcome(
+            when (resultCode) {
+              RESULT_EJECTED -> Outcome.Ejected
+              RESULT_NOT_FOUND -> Outcome.NoDriveNotification
+              else -> Outcome.NoListener
+            },
+          )
         }
       }
     context.sendOrderedBroadcast(
@@ -126,7 +187,7 @@ object UsbEject {
       null,
       result,
       Handler(Looper.getMainLooper()),
-      RESULT_NOT_FOUND,
+      RESULT_NO_LISTENER,
       null,
       null,
     )

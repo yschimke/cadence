@@ -46,6 +46,26 @@ class DevicesEjectTest {
     assertFalse(openStorageSettingsForEject(app))
   }
 
+  @Test
+  fun opensCadencesOwnNotificationAccessPage() {
+    val app = RuntimeEnvironment.getApplication()
+    shadowOf(app).checkActivities(true)
+    registerSettingsActivity(
+      app,
+      ".NotificationAccessDetails",
+      Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS,
+    )
+
+    assertTrue(openNotificationAccessForEject(app))
+    val started = shadowOf(app).nextStartedActivity
+    assertEquals(Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS, started.action)
+    assertEquals(
+      ComponentName(app, ee.schimke.cadence.bluetooth.NowPlayingNotificationListener::class.java)
+        .flattenToString(),
+      started.getStringExtra(Settings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME),
+    )
+  }
+
   private fun registerSettingsActivity(
     app: android.app.Application,
     className: String,

@@ -158,7 +158,7 @@ class DesktopPodcastTest {
         sections[0].fileName < sections[1].fileName,
       ) // Headphone filename order follows the timeline.
       File(target, "Cadence/.cadence-owner").delete()
-      assertFailsWith<IllegalArgumentException> { platform.export(sections, target.path, "{}") }
+      assertFailsWith<PodcastProblem> { platform.export(sections, target.path, "{}") }
       assertEquals("keep me", File(target, "personal.mp3").readText())
       // MP3 is a genuine alternate encoding, never a renamed M4A.
       val mp3 = segment(episode, Segmentation(chunkFormat = "mp3"))
@@ -195,7 +195,7 @@ class DesktopPodcastTest {
       val outside = File(root, "outside").apply { mkdirs() }
       val target = File(root, "usb").apply { mkdirs() }
       Files.createSymbolicLink(File(target, "Cadence").toPath(), outside.toPath())
-      assertFailsWith<IllegalArgumentException> {
+      assertFailsWith<PodcastProblem> {
         DesktopPodcastPlatform(File(root, "app")).export(emptyList(), target.path, "{}")
       }
       assertTrue(outside.listFiles()!!.isEmpty())
@@ -275,6 +275,61 @@ class DesktopPodcastTest {
         updates.zipWithNext().all { (a, b) -> a.first <= b.first && a.second == b.second },
         "Progress must be monotonic with constant total: $updates",
       )
+    } finally {
+      root.deleteRecursively()
+    }
+  }
+
+  @Test
+  fun storageErrorsSayWhatToDoInsteadOfAGenericFailure() {
+    val target = Files.createTempDirectory("cadence-storage-errors").toFile()
+    try {
+      val denied =
+        headphoneStorageProblem(target.path, java.nio.file.AccessDeniedException(target.path))
+      assertTrue(denied!!.message!!.startsWith("Cadence isn't allowed to write to ${target.path}"))
+      val eperm =
+        headphoneStorageProblem(
+          target.path,
+          java.nio.file.FileSystemException(target.path, null, "Operation not permitted"),
+        )
+      assertTrue(eperm!!.message!!.startsWith("Cadence isn't allowed to write to"))
+      val readOnly =
+        headphoneStorageProblem(
+          target.path,
+          java.nio.file.FileSystemException(target.path, null, "Read-only file system"),
+        )
+      assertTrue(readOnly!!.message!!.contains("is read-only"))
+      val gone = File(target, "unplugged").path
+      assertTrue(
+        headphoneStorageProblem(gone, java.nio.file.NoSuchFileException(gone))!!
+          .message!!
+          .contains("isn't available"),
+      )
+      // Anything else keeps the generic message, and is reported.
+      assertNull(
+        headphoneStorageProblem(
+          target.path,
+          java.nio.file.FileSystemException(target.path, null, "Input/output error"),
+        ),
+      )
+    } finally {
+      target.deleteRecursively()
+    }
+  }
+
+  @Test
+  fun aForeignCadenceFolderIsReportedReadably() = runBlocking {
+    val root = Files.createTempDirectory("cadence-foreign-folder").toFile()
+    try {
+      val target = File(root, "usb").apply { mkdirs() }
+      File(target, "Cadence").mkdirs()
+      File(target, "Cadence/song.mp3").writeText("mine")
+      val problem =
+        assertFailsWith<PodcastProblem> {
+          DesktopPodcastPlatform(File(root, "app")).export(emptyList(), target.path, "{}")
+        }
+      assertTrue(problem.message!!.contains("holds files Cadence did not put there"))
+      assertEquals("mine", File(target, "Cadence/song.mp3").readText())
     } finally {
       root.deleteRecursively()
     }
