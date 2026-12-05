@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.1.43](https://github.com/yschimke/cadence/compare/v0.1.42...v0.1.43) (2026-12-05)
+
+
+### Features
+
+* **app:** debug-only cadence://screen/&lt;name&gt; links to top-level screens ([#790](https://github.com/yschimke/cadence/issues/790)) ([eeeff18](https://github.com/yschimke/cadence/commit/eeeff180267a8b0900b6bd5c95d1559c4dfb8915))
+
+
+### Bug Fixes
+
+* **deps:** update androidx to v1.0.0-alpha04 ([#777](https://github.com/yschimke/cadence/issues/777)) ([26bd0ee](https://github.com/yschimke/cadence/commit/26bd0eef2d8066683e34187e0f192988d24b5953))
+* **deps:** update compose-multiplatform to v1.13.0 ([#764](https://github.com/yschimke/cadence/issues/764)) ([eb38e22](https://github.com/yschimke/cadence/commit/eb38e22380322cb7e624eff36a4fdde7ebbe22b9))
+* **deps:** update dependency ee.schimke.composeai:compose-preview-daemon-bom to v3.30.0 ([#773](https://github.com/yschimke/cadence/issues/773)) ([39812d4](https://github.com/yschimke/cadence/commit/39812d4f6192323aead4334a1917bcd6e9b67947))
+* **deps:** update dependency ee.schimke.composeai:compose-preview-daemon-bom to v3.30.2 ([#788](https://github.com/yschimke/cadence/issues/788)) ([caa66b8](https://github.com/yschimke/cadence/commit/caa66b814580d729080491f8d8c79978f18a33c1))
+* **deps:** update kotlin to v2.5.0 ([#776](https://github.com/yschimke/cadence/issues/776)) ([bfe6cae](https://github.com/yschimke/cadence/commit/bfe6caef339303407e5c87d10d0ed657a10c0475))
+* **deps:** update metro to v1.6.1 ([#778](https://github.com/yschimke/cadence/issues/778)) ([dca2a92](https://github.com/yschimke/cadence/commit/dca2a92a31b794157eff29110639c9ec96e99504))
+* **deps:** update remote-compose ([#779](https://github.com/yschimke/cadence/issues/779)) ([c015a5e](https://github.com/yschimke/cadence/commit/c015a5ed113d492bffc1f9829e9b1994a62a6260))
+* eject USB via the drive notification, and clearer desktop copy errors ([#789](https://github.com/yschimke/cadence/issues/789)) ([acf518c](https://github.com/yschimke/cadence/commit/acf518c50bd786dfe1c35af1066d16fd89132a87))
+
 ## [0.1.42](https://github.com/yschimke/cadence/compare/v0.1.41...v0.1.42) (2026-11-30)
 
 
