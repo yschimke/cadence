@@ -3,7 +3,7 @@
 Auto-generated from `main`. Browse inline or compare against PR branches.
 
 > [!WARNING]
-> 19 preview(s) failed to render in the latest update (19 retained from the prior baseline). See **Render Failures** below.
+> 18 preview(s) failed to render in the latest update (18 retained from the prior baseline). See **Render Failures** below.
 
 ## Render Failures
 
@@ -29,7 +29,6 @@ The render task completed but no PNG was produced for these previews. Entries wi
 | `composeApp/ee.schimke.cadence.preview.playstore.PlayStorePreviewsKt.PlayStoreSevenInchHomeLight_Play Store · 7_ tablet · Home (light)` | composeApp | `PlayStoreSevenInchHomeLight` | `src/main/kotlin/ee/schimke/cadence/preview/playstore/PlayStorePreviews.kt` | retained |
 | `composeApp/ee.schimke.cadence.preview.playstore.PlayStorePreviewsKt.PlayStoreTenInchHomeDark_Play Store · 10_ tablet · Home (dark)` | composeApp | `PlayStoreTenInchHomeDark` | `src/main/kotlin/ee/schimke/cadence/preview/playstore/PlayStorePreviews.kt` | retained |
 | `composeApp/ee.schimke.cadence.preview.playstore.PlayStorePreviewsKt.PlayStoreTenInchHomeLight_Play Store · 10_ tablet · Home (light)` | composeApp | `PlayStoreTenInchHomeLight` | `src/main/kotlin/ee/schimke/cadence/preview/playstore/PlayStorePreviews.kt` | retained |
-| `swimUi/ee.schimke.cadence.swim.SwimAnimatedPreviewsKt.SwimLaneFlipTurnAnimatedPreview_Swim lane · flip turn · animated` | swimUi | `SwimLaneFlipTurnAnimatedPreview` | `src/main/kotlin/ee/schimke/cadence/swim/SwimAnimatedPreviews.kt` | retained |
 
 ## composeApp
 
@@ -117,6 +116,7 @@ The render task completed but no PNG was produced for these previews. Entries wi
 
 | Preview | Image |
 |---------|-------|
+| `SwimLaneFlipTurnAnimatedPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/swimUi/SwimLaneFlipTurnAnimatedPreview_Swim_lane_flip_turn_animated-db9e413a.gif" width="150" /> |
 | `SwimLaneLapsAnimatedPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/swimUi/SwimLaneLapsAnimatedPreview_Swim_lane_laps_animated-726ab47a.gif" width="150" /> |
 | `SwimmingPoolAnimatedPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/swimUi/SwimmingPoolAnimatedPreview_Swimming_pool_animated-d70a85a6.gif" width="150" /> |
 | `WaterButtonAnimatedPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/swimUi/WaterButtonAnimatedPreview_Water_button_animated-55a32d9d.gif" width="150" /> |
