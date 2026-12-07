@@ -1,11 +1,27 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-07T20:46:14.230Z",
+  "generatedAt": "2026-12-07T21:59:26.161Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "6be9ea9b5c04b2e3764ad502971c6c09c5abe93b",
+        "subject": "chore(main): release 0.1.44 (#799)",
+        "at": "2026-12-07T21:45:15Z",
+        "author": "github-actions[bot]",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "c7a76c51c977023501479def68d8bc737b28b5fd",
+        "subject": "fix(deps): update livery to v0.29.0 (#804)",
+        "at": "2026-12-07T20:39:21Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "4ce5b1b96e9dc2825b699b692c09d87503b8e9fc",
         "subject": "fix(deps): update rc-players to 4.7.0 (Remote Compose alpha25) (#803)",
@@ -467,22 +483,6 @@
         "subject": "chore(deps): pin dependency python to 3.13.18 (#743)",
         "at": "2026-11-29T12:17:10Z",
         "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "dca5e5d031baf122a67442006f3a7773f0f1404c",
-        "subject": "test: simulator scenarios for the headphones at the pool, run on pull requests (#742)",
-        "at": "2026-11-29T12:11:04Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "6226dea01ec68f16dff998dceb97ea561e66fa89",
-        "subject": "test: run the restore credential tests by the device's Play services version (#741)",
-        "at": "2026-11-29T07:34:11Z",
-        "author": "Yuri Schimke",
         "previewIds": [],
         "components": []
       }
