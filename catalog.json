@@ -5984,14 +5984,14 @@
             "bounds": {
               "x": 42,
               "y": 222,
-              "width": 319,
+              "width": 485,
               "height": 105
             }
           },
           "bounds": {
             "x": 42,
             "y": 222,
-            "width": 319,
+            "width": 485,
             "height": 105
           }
         },
@@ -6081,7 +6081,7 @@
           "bounds": {
             "x": 42,
             "y": 222,
-            "width": 319,
+            "width": 485,
             "height": 105
           },
           "role": "Button",
@@ -17853,7 +17853,7 @@
     "ee.schimke.cadence (CadenceTheme)"
   ],
   "renderer": "compose-preview 2.79.0",
-  "generatedAt": "2026-12-02T19:48:41.919Z",
+  "generatedAt": "2026-12-07T20:46:10.286Z",
   "failures": [
     {
       "id": "render-failed--googleoauthactivity--activity-googleoauthactivity",
@@ -17925,7 +17925,7 @@
   "componentsFile": "components.json",
   "source": {
     "repo": "yschimke/cadence",
-    "ref": "dca2a92a31b794157eff29110639c9ec96e99504",
+    "ref": "4ce5b1b96e9dc2825b699b692c09d87503b8e9fc",
     "module": ""
   }
 }

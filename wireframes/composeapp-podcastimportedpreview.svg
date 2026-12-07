@@ -24,17 +24,17 @@
     <rect x="42" y="137" width="406" height="42" fill="none" fill-opacity="0" stroke="#A85B6B" stroke-width="1" stroke-opacity="0.5"/>
   </g>
   <g>
-    <rect x="42" y="211" width="319" height="126" fill="none" fill-opacity="0" stroke="#A85B6B" stroke-width="1" stroke-opacity="0.5"/>
+    <rect x="42" y="211" width="485" height="126" fill="none" fill-opacity="0" stroke="#A85B6B" stroke-width="1" stroke-opacity="0.5"/>
   </g>
   <g>
-    <path d="M94.5,222 H308.5 A52.5,52.5 0 0 1 361,274.5 V274.5 A52.5,52.5 0 0 1 308.5,327 H94.5 A52.5,52.5 0 0 1 42,274.5 V274.5 A52.5,52.5 0 0 1 94.5,222 Z" fill="#4C5E8B" fill-opacity="1" stroke="#4F8A4A" stroke-width="1.5" stroke-opacity="1"/>
+    <path d="M94.5,222 H474.5 A52.5,52.5 0 0 1 527,274.5 V274.5 A52.5,52.5 0 0 1 474.5,327 H94.5 A52.5,52.5 0 0 1 42,274.5 V274.5 A52.5,52.5 0 0 1 94.5,222 Z" fill="#4C5E8B" fill-opacity="1" stroke="#4F8A4A" stroke-width="1.5" stroke-opacity="1"/>
     <text x="45" y="234" font-family="system-ui, sans-serif" font-size="9" fill="#4F8A4A">#FF4C5E8B</text>
   </g>
   <g>
-    <rect x="105" y="243" width="193" height="63" fill="none" fill-opacity="0" stroke="#7A7A33" stroke-width="1" stroke-opacity="0.5"/>
+    <rect x="105" y="243" width="359" height="63" fill="none" fill-opacity="0" stroke="#7A7A33" stroke-width="1" stroke-opacity="0.5"/>
   </g>
   <g>
-    <rect x="105" y="248" width="193" height="53" fill="none" fill-opacity="0" stroke="#5B6470" stroke-width="1" stroke-opacity="0.5"/>
+    <rect x="105" y="248" width="359" height="53" fill="none" fill-opacity="0" stroke="#5B6470" stroke-width="1" stroke-opacity="0.5"/>
   </g>
   <g>
     <path d="M73.5,369 H976.5 A31.5,31.5 0 0 1 1008,400.5 V837.5 A31.5,31.5 0 0 1 976.5,869 H73.5 A31.5,31.5 0 0 1 42,837.5 V400.5 A31.5,31.5 0 0 1 73.5,369 Z" fill="#FAF8FE" fill-opacity="1" stroke="#B0B1BC" stroke-width="1.5" stroke-opacity="1"/>
