@@ -196,6 +196,7 @@ class PodcastPlaybackService(
   }
 
   private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+  private var positionPollJob: Job? = null
   private lateinit var player: ExoPlayer
   private lateinit var session: MediaSession
   private val controller by lazy { podcastPlatform.controller() }
@@ -240,12 +241,21 @@ class PodcastPlaybackService(
 
             override fun onIsPlayingChanged(isPlaying: Boolean) {
               publish()
-              if (!isPlaying) savePosition()
+              if (isPlaying) {
+                startPositionPolling()
+              } else {
+                stopPositionPolling()
+                savePosition()
+              }
             }
 
             override fun onPlaybackStateChanged(playbackState: Int) {
               publish()
-              if (playbackState == Player.STATE_ENDED) savePosition()
+              if (playbackState == Player.STATE_ENDED) {
+                stopPositionPolling()
+                savePosition()
+                stopSelf()
+              }
             }
           },
         )
@@ -259,17 +269,38 @@ class PodcastPlaybackService(
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
       )
     session = MediaSession.Builder(this, player).setSessionActivity(sessionActivity).build()
-    scope.launch {
-      var seconds = 0
-      while (isActive) {
-        delay(1000)
-        publish()
-        if (player.isPlaying && ++seconds >= 15) {
-          seconds = 0
-          savePosition()
+  }
+
+  private fun startPositionPolling() {
+    if (positionPollJob?.isActive == true) return
+    positionPollJob =
+      scope.launch {
+        var seconds = 0
+        while (isActive && player.isPlaying) {
+          delay(1000)
+          publish()
+          if (player.isPlaying && ++seconds >= 15) {
+            seconds = 0
+            savePosition()
+          }
         }
       }
+  }
+
+  private fun stopPositionPolling() {
+    positionPollJob?.cancel()
+    positionPollJob = null
+  }
+
+  override fun onTaskRemoved(rootIntent: Intent?) {
+    if (
+      !player.playWhenReady ||
+        player.playbackState == Player.STATE_IDLE ||
+        player.playbackState == Player.STATE_ENDED
+    ) {
+      stopSelf()
     }
+    super.onTaskRemoved(rootIntent)
   }
 
   override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession = session
@@ -305,6 +336,7 @@ class PodcastPlaybackService(
   }
 
   override fun onDestroy() {
+    stopPositionPolling()
     savePosition()
     scope.cancel()
     session.release()

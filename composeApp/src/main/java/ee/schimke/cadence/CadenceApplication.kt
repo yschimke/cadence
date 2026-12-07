@@ -53,6 +53,8 @@ class CadenceApplication :
     }
     // First, so the widgets and workers created below report to it.
     CadenceFirebase.install(this)
+    CadenceMemory.install(this)
+    appScope.launch(Dispatchers.IO) { CadenceMemory.reportRecentMemoryExits(applicationContext) }
     ee.schimke.cadence.podcasts.scheduleOvernightPodcasts(applicationContext)
     ee.schimke.cadence.podcasts.CloudSyncWidget.start(applicationContext)
     PhoneWearDataPublisher(
