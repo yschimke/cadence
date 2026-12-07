@@ -408,6 +408,17 @@ class PodcastController(val platform: PodcastPlatform) {
     )
   }
 
+  /**
+   * Downloads what is missing, then processes it, in one go. Downloading is only ever a step on the
+   * way to the headphones, so stopping between the two just leaves another button to press; once
+   * everything is prepared, plugged-in headphones copy on their own. A download that fails stops
+   * here, since processing would only try (and fail) to fetch the same episode again.
+   */
+  suspend fun downloadAndPrepare() {
+    downloadOriginals()
+    prepare()
+  }
+
   suspend fun importRss(url: String, latest: Int = state.value.library.feedLatest) {
     if (!url.startsWith("https://")) throw PodcastProblem("Enter an HTTPS feed URL")
     val (snapshot, skipped) = RssBackend(platform, url, latest).read()

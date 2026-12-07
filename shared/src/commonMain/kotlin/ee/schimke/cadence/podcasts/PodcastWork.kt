@@ -14,6 +14,7 @@ data class PodcastWorkUi(
   /** Which task [error] came from: "download", "process" or "refresh". */
   val failedTask: String? = null,
   val dismissError: () -> Unit = {},
+  /** Downloads what is missing and then processes it, so the episodes end up ready to sync. */
   val download: () -> Unit = {},
   val process: () -> Unit = {},
   val refresh: () -> Unit = {},

@@ -32,7 +32,7 @@ actual fun rememberPodcastWork(controller: PodcastController): PodcastWorkUi {
     error = failure?.second,
     failedTask = failure?.first,
     dismissError = { failure = null },
-    download = { start("download") { downloadOriginals() } },
+    download = { start("download") { downloadAndPrepare() } },
     process = { start("process") { prepare() } },
     refresh = { start("refresh") { refreshSource() } },
   )

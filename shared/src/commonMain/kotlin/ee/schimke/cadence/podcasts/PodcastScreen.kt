@@ -1452,7 +1452,9 @@ fun PodcastScreen(
           if (!prepared) {
             val missing = playlist.episodes.count { it.key !in local.downloadedEpisodeKeys }
             if (work.supportsDownload && missing > 0)
-              Button(enabled = !busy, onClick = work.download) { Text("Download $missing") }
+              Button(enabled = !busy, onClick = work.download) {
+                Text("Download & prepare $missing")
+              }
             else Button(enabled = !busy, onClick = work.process) { Text("Prepare for headphones") }
           } else
             Button(

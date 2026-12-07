@@ -129,7 +129,7 @@ class PodcastPreparationWorker(
     )
     val title =
       when (task) {
-        "download" -> "Downloading podcasts"
+        "download" -> "Preparing podcasts"
         "refresh" -> "Refreshing podcasts"
         else -> "Processing podcasts"
       }
@@ -189,7 +189,8 @@ class PodcastPreparationWorker(
         controller.run {
           if (!loaded.value) load()
           when (task) {
-            "download" -> downloadOriginals()
+            // Downloading always carries on into processing: see [downloadAndPrepare].
+            "download" -> downloadAndPrepare()
             "refresh" -> {
               status.value = "Refreshing source…"
               platform.publishStatus(status.value, state.value)
