@@ -3,14 +3,14 @@ package ee.schimke.cadence.widgets
 import ee.schimke.composeai.rccreation.compose.action.RemoteAction
 import ee.schimke.composeai.rccreation.compose.layout.RemoteBox
 import ee.schimke.composeai.rccreation.compose.layout.RemoteComposable
-import ee.schimke.composeai.rccreation.compose.layout.RemoteStateLayout
+import ee.schimke.composeai.rccreation.compose.layout.RemoteAllStatesLayout
 import ee.schimke.composeai.rccreation.compose.modifier.RemoteModifier
 import ee.schimke.composeai.rccreation.compose.modifier.background
 import ee.schimke.composeai.rccreation.compose.modifier.fillMaxSize
 import ee.schimke.composeai.rccreation.compose.state.RemoteBoolean
 import ee.schimke.composeai.rccreation.compose.state.RemoteColor
 import ee.schimke.composeai.rccreation.compose.state.RemoteInt
-import ee.schimke.composeai.rccreation.compose.state.RemoteState
+import ee.schimke.composeai.rccreation.compose.state.RemoteValue
 import ee.schimke.composeai.rccreation.compose.state.RemoteString
 import ee.schimke.composeai.rccreation.compose.state.rf
 import androidx.compose.runtime.Composable
@@ -27,7 +27,7 @@ import kotlinx.serialization.json.put
  *
  * What the widget shows changes with its state, not just its text: Play or Pause, the mode switch
  * and its water styling, and whether the detail and settings rows appear. Those are conditional
- * layouts (`RemoteStateLayout`) on [MODE], [HAS_DETAIL], [HAS_EXTRA] and [PLAYING]; instantiation
+ * layouts (`RemoteAllStatesLayout`) on [MODE], [HAS_DETAIL], [HAS_EXTRA] and [PLAYING]; instantiation
  * writes the values in and the player draws the live branch. Each branch lays out exactly as
  * [HeadphoneWidgetLayout] does for that state and tier.
  */
@@ -201,7 +201,7 @@ fun HeadphoneControlsTemplateContent(
   look: HeadphoneLook = HeadphoneLook.Default,
 ) {
   val t = HeadphoneControlsTemplate
-  val user = RemoteState.Domain.User
+  val user = RemoteValue.Domain.User
   fun named(name: String) = RemoteString.createNamedRemoteString(name, "", user)
   val texts =
     HeadphoneWidgetTexts(
@@ -229,9 +229,9 @@ fun HeadphoneControlsTemplateContent(
   val hasExtra = RemoteBoolean.createNamedRemoteBoolean(t.HAS_EXTRA, false, user)
   val playing = RemoteBoolean.createNamedRemoteBoolean(t.PLAYING, false, user)
   val branches: @Composable @RemoteComposable () -> Unit = {
-    RemoteStateLayout(mode, t.MODE_NONE, t.MODE_TO_MP3, t.MODE_TO_BLUETOOTH) { m: Int ->
-      RemoteStateLayout(hasDetail) { d ->
-        RemoteStateLayout(hasExtra) { e ->
+    RemoteAllStatesLayout(mode, 3) { m: Int ->
+      RemoteAllStatesLayout(hasDetail) { d ->
+        RemoteAllStatesLayout(hasExtra) { e ->
           val state = t.variantState(m, d, e)
           HeadphoneControlsBody(
             texts = texts,
@@ -244,7 +244,7 @@ fun HeadphoneControlsTemplateContent(
             drawBackground = look.backdrop == null,
             transportButton = { action, button ->
               if (action == HeadphoneWidgetAction.Play || action == HeadphoneWidgetAction.Pause) {
-                RemoteStateLayout(playing) { p ->
+                RemoteAllStatesLayout(playing) { p ->
                   button(if (p) HeadphoneWidgetAction.Pause else HeadphoneWidgetAction.Play)
                 }
               } else {
