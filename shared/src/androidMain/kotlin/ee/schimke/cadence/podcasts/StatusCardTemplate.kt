@@ -24,7 +24,7 @@ import ee.schimke.composeai.rccreation.compose.layout.RemoteBox
 import ee.schimke.composeai.rccreation.compose.layout.RemoteColumn
 import ee.schimke.composeai.rccreation.compose.layout.RemoteComposable
 import ee.schimke.composeai.rccreation.compose.layout.RemoteRow
-import ee.schimke.composeai.rccreation.compose.layout.RemoteStateLayout
+import ee.schimke.composeai.rccreation.compose.layout.RemoteAllStatesLayout
 import ee.schimke.composeai.rccreation.compose.layout.RemoteText
 import ee.schimke.composeai.rccreation.compose.modifier.RemoteModifier
 import ee.schimke.composeai.rccreation.compose.modifier.RemoteRole
@@ -46,7 +46,7 @@ import ee.schimke.composeai.rccreation.compose.state.RemoteBoolean
 import ee.schimke.composeai.rccreation.compose.state.RemoteColor
 import ee.schimke.composeai.rccreation.compose.state.RemoteFloat
 import ee.schimke.composeai.rccreation.compose.state.RemoteInt
-import ee.schimke.composeai.rccreation.compose.state.RemoteState
+import ee.schimke.composeai.rccreation.compose.state.RemoteValue
 import ee.schimke.composeai.rccreation.compose.state.RemoteString
 import ee.schimke.composeai.rccreation.compose.state.rdp
 import ee.schimke.composeai.rccreation.compose.state.rf
@@ -260,7 +260,7 @@ private class CardPalette(named: (String) -> RemoteColor) {
 @RemoteComposable
 fun StatusCardTemplateContent(onAction: @Composable (String) -> RemoteAction?) {
   val t = StatusCardTemplate
-  val user = RemoteState.Domain.User
+  val user = RemoteValue.Domain.User
   fun text(name: String) = RemoteString.createNamedRemoteString(name, "", user)
   fun flag(name: String) = RemoteBoolean.createNamedRemoteBoolean(name, false, user)
   val palette = CardPalette { role ->
@@ -365,7 +365,7 @@ fun StatusCardTemplateContent(onAction: @Composable (String) -> RemoteAction?) {
       }
       val ready = flag(t.READY)
       // The pool's water follows the card's light or dark colours.
-      RemoteStateLayout(flag(t.DARK)) { dark ->
+      RemoteAllStatesLayout(flag(t.DARK)) { dark ->
         SwimmingPool(
           RemoteModifier.fillMaxWidth().height(STATUS_CARD_POOL_DP.rdp),
           water = if (dark) WaterColors.Night else WaterColors.Pool,
@@ -389,7 +389,7 @@ fun StatusCardTemplateContent(onAction: @Composable (String) -> RemoteAction?) {
 @Composable
 @RemoteComposable
 private fun Shown(flag: RemoteBoolean, content: @Composable @RemoteComposable () -> Unit) {
-  RemoteStateLayout(flag) { shown -> if (shown) content() else RemoteBox(RemoteModifier.size(0.rdp)) }
+  RemoteAllStatesLayout(flag) { shown -> if (shown) content() else RemoteBox(RemoteModifier.size(0.rdp)) }
 }
 
 /** [ee.schimke.cadence.swim.NoProgress], for a template's default. */
@@ -405,7 +405,7 @@ private fun MetricLine(
   text: String,
   body: RemoteColor,
 ) {
-  val user = RemoteState.Domain.User
+  val user = RemoteValue.Domain.User
   RemoteRow(
     horizontalArrangement = RemoteArrangement.spacedBy(6.rdp),
     verticalAlignment = RemoteAlignment.CenterVertically,
@@ -478,7 +478,7 @@ private fun ChangesRow(
         maxLines = 1,
         overflow = RemoteTextOverflow.Ellipsis,
       )
-      RemoteStateLayout(expanded) { open ->
+      RemoteAllStatesLayout(expanded) { open ->
         WidgetIcon(if (open) Icons.Default.ExpandLess else Icons.Default.ExpandMore, palette.onBackground)
       }
     }
@@ -561,7 +561,7 @@ private fun SlotButton(
   ) {
     val content = primary.select(palette.onPrimary, palette.primary)
     // A known action reads as its icon in a narrow pill; the label stays for screen readers.
-    RemoteStateLayout(icon, *IntArray(StatusButtonIcons.size + 1) { it }) { which ->
+    RemoteAllStatesLayout(icon, StatusButtonIcons.size + 1) { which ->
       if (which > 0)
         RemoteBox(
           RemoteModifier.width(STATUS_ICON_BUTTON_WIDTH_DP.rdp),
