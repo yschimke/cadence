@@ -25,7 +25,7 @@ import androidx.compose.remote.creation.compose.modifier.height
 import androidx.compose.remote.creation.compose.modifier.padding
 import androidx.compose.remote.creation.compose.state.RemoteBoolean
 import androidx.compose.remote.creation.compose.state.RemoteFloat
-import androidx.compose.remote.creation.compose.state.RemoteValue
+import androidx.compose.remote.creation.compose.state.RemoteState
 import androidx.compose.remote.creation.compose.state.rb
 import androidx.compose.remote.creation.compose.state.rc
 import androidx.compose.remote.creation.compose.state.rdp
@@ -490,15 +490,15 @@ internal fun compactMinutes(part: String): String {
  */
 data class StatusCardPool(val swimming: Boolean, val standing: Boolean, val progress: Float) {
   fun remoteSwimming(named: Boolean): RemoteBoolean =
-    if (named) RemoteBoolean.createNamedRemoteBoolean(SWIMMING, swimming, RemoteValue.Domain.User)
+    if (named) RemoteBoolean.createNamedRemoteBoolean(SWIMMING, swimming, RemoteState.Domain.User)
     else swimming.rb
 
   fun remoteStanding(named: Boolean): RemoteBoolean =
-    if (named) RemoteBoolean.createNamedRemoteBoolean(STANDING, standing, RemoteValue.Domain.User)
+    if (named) RemoteBoolean.createNamedRemoteBoolean(STANDING, standing, RemoteState.Domain.User)
     else standing.rb
 
   fun remoteProgress(named: Boolean): RemoteFloat =
-    if (named) RemoteFloat.createNamedRemoteFloat(PROGRESS, progress, RemoteValue.Domain.User)
+    if (named) RemoteFloat.createNamedRemoteFloat(PROGRESS, progress, RemoteState.Domain.User)
     else progress.rf
 
   companion object {
