@@ -55,7 +55,7 @@ android {
   namespace = "ee.schimke.cadence"
   sourceSets.getByName("main").res.directories.add(rootProject.file("branding/src/main/res").path)
   compileSdk {
-    version = release(libs.versions.android.compileSdk.get().toInt()) { minorApiLevel = 1 }
+    version = release(libs.versions.android.compileSdk.get().toInt()) { minorApiLevel = 2 }
   }
 
   defaultConfig {
