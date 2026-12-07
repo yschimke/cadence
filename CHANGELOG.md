@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.1.44](https://github.com/yschimke/cadence/compare/v0.1.43...v0.1.44) (2026-12-07)
+
+
+### Features
+
+* carry Download straight through to processing ([#798](https://github.com/yschimke/cadence/issues/798)) ([6c46233](https://github.com/yschimke/cadence/commit/6c46233de58017e3f19d7c72dbb9cb0f5349a2db))
+
+
+### Bug Fixes
+
+* **deps:** update livery to v0.29.0 ([#804](https://github.com/yschimke/cadence/issues/804)) ([c7a76c5](https://github.com/yschimke/cadence/commit/c7a76c51c977023501479def68d8bc737b28b5fd))
+* **deps:** update rc-players to 4.7.0 (Remote Compose alpha25) ([#803](https://github.com/yschimke/cadence/issues/803)) ([4ce5b1b](https://github.com/yschimke/cadence/commit/4ce5b1b96e9dc2825b699b692c09d87503b8e9fc))
+
 ## [0.1.43](https://github.com/yschimke/cadence/compare/v0.1.42...v0.1.43) (2026-12-07)
 
 
