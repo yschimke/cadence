@@ -1,8 +1,18 @@
 # Accessibility Report
 
-_Auto-generated from `compose-preview/a11y/pr`. 9 preview(s) across 1 module(s) · 9 error(s) · 0 warning(s) · 0 info._
+_Auto-generated from `compose-preview/a11y/pr`. 10 preview(s) across 2 module(s) · 9 error(s) · 0 warning(s) · 1 info._
 
 Browse inline; image URLs are pinned to the commit SHA on the baseline branch so links keep resolving after merge.
+
+## composeApp
+
+### `HomeDownloadingPreview` · `spec:width=411dp,height=1200dp,dpi=420`
+
+<img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/a11y/pr/renders/composeApp/HomeDownloadingPreview_Home_downloading-1b5958c7.a11y.png" width="400" />
+
+| # | Level | Rule | Element | Message |
+|--:|---|---|---|---|
+| 1 | INFO | DuplicateSpeakableTextCheck | android.view.View | This non-clickable item's speakable text: "Downloading 2 of 5: Tides of the Pacific · 42%" is identical to that of 1 other item(s). |
 
 ## wearApp
 
