@@ -33,7 +33,7 @@ sealed interface HeadphoneSyncStep {
   /** Episodes still need downloading or processing before a copy. */
   data class Prepare(val pluggedIn: Boolean) : HeadphoneSyncStep {
     override val message =
-      if (pluggedIn) "New episodes on this phone need processing before they can sync."
+      if (pluggedIn) "New episodes need processing first. They sync as soon as they're ready."
       else "New episodes on this phone are processed overnight while charging, or process them now."
   }
 
@@ -143,7 +143,10 @@ fun widgetButton(step: HeadphoneSyncStep, cloud: CloudSyncStatus): StatusCardBut
     else -> null
   }
 
-/** Download or Process, whichever is still to do, or null when nothing is left to prepare. */
+/**
+ * Download or Process, whichever is still to do, or null when nothing is left to prepare. Download
+ * carries on into processing by itself, so it is never followed by a separate Process tap.
+ */
 private fun prepareButton(cloud: CloudSyncStatus, primary: Boolean): StatusCardButton? =
   when {
     cloud.canDownload -> StatusCardButton("download", "Download", primary)

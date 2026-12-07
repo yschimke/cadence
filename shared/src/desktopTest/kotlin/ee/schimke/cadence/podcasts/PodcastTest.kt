@@ -569,6 +569,44 @@ class PodcastTest {
     assertNull(controller.progress.value)
   }
 
+  @Test
+  fun downloadCarriesOnIntoProcessingSoEpisodesAreReadyToSync() = runBlocking {
+    val platform = FakePlatform()
+    val second = episode.copy(id = "episode-2", title = "Second episode")
+    val controller = PodcastController(platform)
+    controller.state.value =
+      LocalPodcastState(
+        library =
+          PodcastLibrary(
+            playlist = PlaylistSnapshot(name = "Test", episodes = listOf(episode, second)),
+          ),
+        target = "fixture-device",
+      )
+
+    assertTrue(controller.run { downloadAndPrepare() }, controller.status.value)
+    assertEquals(setOf(episode.key, second.key), controller.state.value.downloadedEpisodeKeys)
+    assertTrue(controller.state.value.readyForDevice())
+  }
+
+  @Test
+  fun aFailedDownloadStopsBeforeProcessing() = runBlocking {
+    val platform = FakePlatform()
+    val second = episode.copy(id = "episode-2", title = "Second episode")
+    platform.failDownloads += episode.key
+    val controller = PodcastController(platform)
+    controller.state.value =
+      LocalPodcastState(
+        library =
+          PodcastLibrary(
+            playlist = PlaylistSnapshot(name = "Test", episodes = listOf(episode, second)),
+          ),
+      )
+
+    assertFalse(controller.run { downloadAndPrepare() })
+    assertTrue(controller.status.value.startsWith("Downloaded 1 of 2."), controller.status.value)
+    assertFalse(controller.state.value.readyForDevice())
+  }
+
   private class FakePlatform(override val splitFormats: Set<String> = setOf("mp3", "m4a")) :
     PodcastPlatform {
     override val description = "Fixture"
