@@ -2,34 +2,6 @@
 
 Auto-generated from `main`. Browse inline or compare against PR branches.
 
-> [!WARNING]
-> 18 preview(s) failed to render in the latest update (18 retained from the prior baseline). See **Render Failures** below.
-
-## Render Failures
-
-The render task completed but no PNG was produced for these previews. Entries with a prior baseline keep their previous image; the rest are absent from the gallery until a successful render lands.
-
-| Preview | Module | Function | Source | Baseline |
-|---------|--------|----------|--------|----------|
-| `composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeChooseDriveProcessPreview_Home — choose drive, to process` | composeApp | `HomeChooseDriveProcessPreview` | `src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt` | retained |
-| `composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeConnectedControlsPreview_Home — headphones and controls` | composeApp | `HomeConnectedControlsPreview` | `src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt` | retained |
-| `composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeDownloadFailedPreview_Home — download failed` | composeApp | `HomeDownloadFailedPreview` | `src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt` | retained |
-| `composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeDownloadingPreview_Home — downloading` | composeApp | `HomeDownloadingPreview` | `src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt` | retained |
-| `composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeFreshPreview_Home — new releases` | composeApp | `HomeFreshPreview` | `src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt` | retained |
-| `composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeHeadphoneControlsPreview_Home — headphone controls` | composeApp | `HomeHeadphoneControlsPreview` | `src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt` | retained |
-| `composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeHeadphonesPreview_Home — headphones connected` | composeApp | `HomeHeadphonesPreview` | `src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt` | retained |
-| `composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeLibraryPreview_Home — library` | composeApp | `HomeLibraryPreview` | `src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt` | retained |
-| `composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeReadyToCopyPreview_Home — ready to copy` | composeApp | `HomeReadyToCopyPreview` | `src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt` | retained |
-| `composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeSetupDownloadPreview_Home — set up, to download` | composeApp | `HomeSetupDownloadPreview` | `src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt` | retained |
-| `composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeSetupProcessPreview_Home — set up, to process` | composeApp | `HomeSetupProcessPreview` | `src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt` | retained |
-| `composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeUpToDatePreview_Home — up to date` | composeApp | `HomeUpToDatePreview` | `src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt` | retained |
-| `composeApp/ee.schimke.cadence.preview.playstore.PlayStorePreviewsKt.PlayStorePhoneHomeDark_Play Store · phone · Home (dark)` | composeApp | `PlayStorePhoneHomeDark` | `src/main/kotlin/ee/schimke/cadence/preview/playstore/PlayStorePreviews.kt` | retained |
-| `composeApp/ee.schimke.cadence.preview.playstore.PlayStorePreviewsKt.PlayStorePhoneHomeLight_Play Store · phone · Home (light)` | composeApp | `PlayStorePhoneHomeLight` | `src/main/kotlin/ee/schimke/cadence/preview/playstore/PlayStorePreviews.kt` | retained |
-| `composeApp/ee.schimke.cadence.preview.playstore.PlayStorePreviewsKt.PlayStoreSevenInchHomeDark_Play Store · 7_ tablet · Home (dark)` | composeApp | `PlayStoreSevenInchHomeDark` | `src/main/kotlin/ee/schimke/cadence/preview/playstore/PlayStorePreviews.kt` | retained |
-| `composeApp/ee.schimke.cadence.preview.playstore.PlayStorePreviewsKt.PlayStoreSevenInchHomeLight_Play Store · 7_ tablet · Home (light)` | composeApp | `PlayStoreSevenInchHomeLight` | `src/main/kotlin/ee/schimke/cadence/preview/playstore/PlayStorePreviews.kt` | retained |
-| `composeApp/ee.schimke.cadence.preview.playstore.PlayStorePreviewsKt.PlayStoreTenInchHomeDark_Play Store · 10_ tablet · Home (dark)` | composeApp | `PlayStoreTenInchHomeDark` | `src/main/kotlin/ee/schimke/cadence/preview/playstore/PlayStorePreviews.kt` | retained |
-| `composeApp/ee.schimke.cadence.preview.playstore.PlayStorePreviewsKt.PlayStoreTenInchHomeLight_Play Store · 10_ tablet · Home (light)` | composeApp | `PlayStoreTenInchHomeLight` | `src/main/kotlin/ee/schimke/cadence/preview/playstore/PlayStorePreviews.kt` | retained |
-
 ## composeApp
 
 | Preview | Image |
@@ -98,15 +70,33 @@ The render task completed but no PNG was produced for these previews. Entries wi
 | `DevicesScreenEmptyPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/DevicesScreenEmptyPreview_Devices_empty-af5a9e1c.png" width="150" /> |
 | `DevicesScreenLoadedPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/DevicesScreenLoadedPreview_Devices_loaded-cfb106a7.png" width="150" /> |
 | `DevicesScreenLoadingPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/DevicesScreenLoadingPreview_Devices_loading-8e171a67.png" width="150" /> |
+| `HomeChooseDriveProcessPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/HomeChooseDriveProcessPreview_Home_choose_drive_to_process-03be1471.png" width="150" /> |
+| `HomeConnectedControlsPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/HomeConnectedControlsPreview_Home_headphones_and_controls-d527acc7.png" width="150" /> |
+| `HomeDownloadFailedPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/HomeDownloadFailedPreview_Home_download_failed-c8141de9.png" width="150" /> |
+| `HomeDownloadingPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/HomeDownloadingPreview_Home_downloading-1b5958c7.png" width="150" /> |
 | `HomeEmptyPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/HomeEmptyPreview_Home_empty-571e68af.png" width="150" /> |
+| `HomeFreshPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/HomeFreshPreview_Home_new_releases-638a4962.png" width="150" /> |
+| `HomeHeadphoneControlsPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/HomeHeadphoneControlsPreview_Home_headphone_controls-dc41f7aa.png" width="150" /> |
+| `HomeHeadphonesPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/HomeHeadphonesPreview_Home_headphones_connected-71a28d46.png" width="150" /> |
+| `HomeLibraryPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/HomeLibraryPreview_Home_library-7701225c.png" width="150" /> |
+| `HomeReadyToCopyPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/HomeReadyToCopyPreview_Home_ready_to_copy-3a801e9d.png" width="150" /> |
+| `HomeSetupDownloadPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/HomeSetupDownloadPreview_Home_set_up_to_download-6ff1ff1a.png" width="150" /> |
+| `HomeSetupProcessPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/HomeSetupProcessPreview_Home_set_up_to_process-06153b3f.png" width="150" /> |
+| `HomeUpToDatePreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/HomeUpToDatePreview_Home_up_to_date-2cbd5a11.png" width="150" /> |
 | `ManageEmptyPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/ManageEmptyPreview_Manage_empty-55c57410.png" width="150" /> |
 | `ManagePopulatedPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/ManagePopulatedPreview_Manage_populated-41ab32cd.png" width="150" /> |
 | `ManageRefreshingPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/ManageRefreshingPreview_Manage_developer_refreshing-8faaf151.png" width="150" /> |
 | `SettingsDeveloperPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/SettingsDeveloperPreview_Settings_advanced_and_developer-ce10762d.png" width="150" /> |
 | `SettingsPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/SettingsPreview_Settings-bb788da3.png" width="150" /> |
 | `PlayStorePhoneBluetooth` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/PlayStorePhoneBluetooth_Play_Store_phone_Bluetooth-37d78602.png" width="150" /> |
+| `PlayStorePhoneHomeDark` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/PlayStorePhoneHomeDark_Play_Store_phone_Home_dark-aef8b2b7.png" width="150" /> |
+| `PlayStorePhoneHomeLight` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/PlayStorePhoneHomeLight_Play_Store_phone_Home_light-a1bae343.png" width="150" /> |
 | `PlayStorePhoneManage` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/PlayStorePhoneManage_Play_Store_phone_Manage-5865e3ea.png" width="150" /> |
 | `PlayStorePhoneSync` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/PlayStorePhoneSync_Play_Store_phone_Sync-aa8cb5dd.png" width="150" /> |
+| `PlayStoreSevenInchHomeDark` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/PlayStoreSevenInchHomeDark_Play_Store_7_tablet_Home_dark-79090521.png" width="150" /> |
+| `PlayStoreSevenInchHomeLight` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/PlayStoreSevenInchHomeLight_Play_Store_7_tablet_Home_light-59744afc.png" width="150" /> |
+| `PlayStoreTenInchHomeDark` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/PlayStoreTenInchHomeDark_Play_Store_10_tablet_Home_dark-91cf4524.png" width="150" /> |
+| `PlayStoreTenInchHomeLight` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/PlayStoreTenInchHomeLight_Play_Store_10_tablet_Home_light-536fa195.png" width="150" /> |
 | `SyncModeDonePreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/SyncModeDonePreview_Sync_complete-7dc4927b.png" width="150" /> |
 | `SyncModeReadyDarkPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/SyncModeReadyDarkPreview_Sync_ready_dark-de653549.png" width="150" /> |
 | `SyncModeReadyPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/SyncModeReadyPreview_Sync_ready-ce4e5f0a.png" width="150" /> |
