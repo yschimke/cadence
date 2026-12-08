@@ -1,6 +1,6 @@
 {
     "formatVersion": "compose-preview-history/v1",
-    "generatedFrom": "587acccc0251a54a5133e5375c722e6e190fc010",
+    "generatedFrom": "9ac950c23657f9df8d318c1ddf350c10f0636ad2",
     "previews": {
         "composeApp/activity__MainActivity": {
             "path": "renders/composeApp/activity__MainActivity.png",
@@ -5295,6 +5295,13 @@
             "path": "renders/composeApp/HomeDownloadingPreview_Home_downloading-1b5958c7.png",
             "versions": [
                 {
+                    "blob": "dd689570ee8d351c4efc6711a9b7346b6e87a774",
+                    "commit": "9ac950c23657f9df8d318c1ddf350c10f0636ad2",
+                    "date": "2026-12-08T09:29:01Z",
+                    "sourceSha": "8087b122",
+                    "commits": 1
+                },
+                {
                     "blob": "0c5be44716d717baad298c41d6301740290db91b",
                     "commit": "587acccc0251a54a5133e5375c722e6e190fc010",
                     "date": "2026-12-08T09:02:10Z",
@@ -5750,7 +5757,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 65,
+            "observations": 66,
             "unstable": false,
             "flapCount": 0
         },
