@@ -1,11 +1,27 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-07T21:59:26.161Z",
+  "generatedAt": "2026-12-08T08:21:29.625Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "5dc0dc2928149f71dbe6dbec9a4f5162066f75eb",
+        "subject": "perf: declare release-only perceptible and background memory budgets (#807)",
+        "at": "2026-12-08T08:02:45Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "8f3bde9a354588b591e68a9f7580ea934753b1a8",
+        "subject": "perf: trim UI caches under Android 18 soft limits, tighten playback service, and adopt SDK 37.2 memory APIs (#805)",
+        "at": "2026-12-07T22:07:21Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "6be9ea9b5c04b2e3764ad502971c6c09c5abe93b",
         "subject": "chore(main): release 0.1.44 (#799)",
@@ -467,22 +483,6 @@
         "subject": "ci: run the simulator scenarios on android-simulator 0.6.0 (#745)",
         "at": "2026-11-29T14:10:22Z",
         "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "733fb32d7e8764be5b403e82dca3ddfc04cc066e",
-        "subject": "chore(deps): update dependency python to v3.15.2 (#744)",
-        "at": "2026-11-29T14:07:18Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "d0e32701de02e737c334b655613c2536699b2b7f",
-        "subject": "chore(deps): pin dependency python to 3.13.18 (#743)",
-        "at": "2026-11-29T12:17:10Z",
-        "author": "renovate[bot]",
         "previewIds": [],
         "components": []
       }
