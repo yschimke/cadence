@@ -7,9 +7,9 @@
 </defs>
 <g transform="translate(0, 0)">
   <g id="Root">
-    <g id="ReusableComposeNode">
+    <g id="Box">
         <rect x="0" y="0" width="1076" height="2359" fill="#FAF8FE"/>
-      <g id="ReusableComposeNode">
+      <g id="SubcomposeLayout">
         <g id="Column">
           <g id="Row">
             <g id="Box">

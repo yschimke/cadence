@@ -3,10 +3,10 @@
 <clipPath id="deviceRound"><circle cx="227" cy="227" r="227"/></clipPath>
 <g transform="translate(0, 0)" clip-path="url(#deviceRound)">
   <g id="Root">
-    <g id="ReusableComposeNode">
+    <g id="Box">
         <rect x="0" y="0" width="454" height="454" fill="#000000"/>
-      <g id="ReusableComposeNode">
-        <g id="ReusableComposeNode">
+      <g id="Box">
+        <g id="Box">
           <g id="Box">
             <g id="LayoutNodeSubcompositionsState">
               <g id="Row">
@@ -51,7 +51,7 @@
               </g>
             </g>
           </g>
-          <g id="ReusableComposeNode">
+          <g id="Spacer">
             <g transform="translate(207 426) scale(1 1)">
               <path d="M10,11.76 A211,211 0 0 0 30,11.76" fill="none" stroke="#000000" stroke-opacity="0.85" stroke-width="24" stroke-linecap="round"/>
               <path d="M30,11.76 A211,211 0 0 0 30.2,11.75" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
@@ -61,9 +61,9 @@
             </g>
           </g>
         </g>
-        <g id="ReusableComposeNode">
+        <g id="CurvedLayout">
           <path id="curve-c0" d="M 187.12 36.37 A 194.74 194.74 0 0 1 266.87 36.37" fill="none"/><text font-size="30" font-family="Roboto Flex" font-weight="599" fill="#C6C6C7" dominant-baseline="alphabetic"><textPath href="#curve-c0" startOffset="50%" text-anchor="middle">10:10</textPath></text>
-          <g id="ReusableComposeNode">
+          <g id="Box">
           </g>
         </g>
       </g>

@@ -29,10 +29,10 @@
 <g transform="translate(0, 0)">
   <g id="Root">
     <clipPath id="clip-0"><rect x="0" y="0" width="1076" height="2359"/></clipPath>
-    <g id="ReusableComposeNode">
+    <g id="Box">
         <rect x="0" y="0" width="1076" height="2359" fill="#FAF8FE"/>
       <g clip-path="url(#clip-0)">
-        <g id="ReusableComposeNode">
+        <g id="SubcomposeLayout">
           <clipPath id="clip-1"><rect x="0" y="168" width="1076" height="2191"/></clipPath>
           <g id="LayoutNodeSubcompositionsState">
             <g clip-path="url(#clip-1)">
@@ -40,7 +40,7 @@
               <g id="Box">
                 <g clip-path="url(#clip-2)">
                   <g id="AndroidViewHolder">
-                    <image href="composeapp-homesetupprocesspreview.figma-raster/1755.png" x="42" y="189" width="992" height="651"/>
+                    <image href="composeapp-homesetupprocesspreview.figma-raster/1849.png" x="42" y="189" width="992" height="651"/>
                   </g>
                 </g>
               </g>

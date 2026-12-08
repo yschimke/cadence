@@ -1,11 +1,19 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-08T08:21:29.625Z",
+  "generatedAt": "2026-12-08T08:53:16.376Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "788fdad1876f9bf93ebf06f4d842e0b55c5c5667",
+        "subject": "fix(deps): update dependency ee.schimke.composeai:compose-preview-daemon-bom to v3.30.3 (#809)",
+        "at": "2026-12-08T08:32:24Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "5dc0dc2928149f71dbe6dbec9a4f5162066f75eb",
         "subject": "perf: declare release-only perceptible and background memory budgets (#807)",
@@ -474,14 +482,6 @@
         "sha": "61967d5cbc17a53e50c2ac2c9f6c5b3c4008f916",
         "subject": "ci: drop the Intel Mac desktop installer (#746)",
         "at": "2026-11-29T14:16:24Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "48589770cbd5e4f9f5b22cafab08e89bfc5ba3df",
-        "subject": "ci: run the simulator scenarios on android-simulator 0.6.0 (#745)",
-        "at": "2026-11-29T14:10:22Z",
         "author": "Yuri Schimke",
         "previewIds": [],
         "components": []

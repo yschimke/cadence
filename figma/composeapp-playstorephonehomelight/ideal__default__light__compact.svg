@@ -29,10 +29,10 @@
 <g transform="translate(0, 0)">
   <g id="Root">
     <clipPath id="clip-0"><rect x="0" y="0" width="1076" height="1916"/></clipPath>
-    <g id="ReusableComposeNode">
+    <g id="Box">
         <rect x="0" y="0" width="1076" height="1916" fill="#FAF8FE"/>
       <g clip-path="url(#clip-0)">
-        <g id="ReusableComposeNode">
+        <g id="SubcomposeLayout">
           <clipPath id="clip-1"><rect x="0" y="168" width="1076" height="1748"/></clipPath>
           <g id="LayoutNodeSubcompositionsState">
             <g clip-path="url(#clip-1)">
