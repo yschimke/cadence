@@ -62,21 +62,32 @@ class CadenceMemoryTest {
 
     val first = backoff.onHit(nowMs = 1_000L, usageBytes = 130 * mb, budgetBytes = 128 * mb)
     assertEquals(
-      OverBudgetReport(
-        count = 1,
-        usageBytes = 130 * mb,
-        peakUsageBytes = 130 * mb,
-        budgetBytes = 128 * mb,
-        windowSeconds = 0L,
+      listOf(
+        OverBudgetReport(
+          count = 1,
+          usageBytes = 130 * mb,
+          peakUsageBytes = 130 * mb,
+          budgetBytes = 128 * mb,
+          windowSeconds = 0L,
+        ),
       ),
       first,
     )
     assertEquals(0L, backoff.flushDelayMs(1_000L))
 
-    assertNull(backoff.onHit(nowMs = 11_000L, usageBytes = 140 * mb, budgetBytes = 128 * mb))
+    assertEquals(
+      emptyList(),
+      backoff.onHit(nowMs = 11_000L, usageBytes = 140 * mb, budgetBytes = 128 * mb),
+    )
     assertEquals(50_000L, backoff.flushDelayMs(11_000L))
-    assertNull(backoff.onHit(nowMs = 25_000L, usageBytes = 155 * mb, budgetBytes = 128 * mb))
-    assertNull(backoff.onHit(nowMs = 40_000L, usageBytes = 135 * mb, budgetBytes = 128 * mb))
+    assertEquals(
+      emptyList(),
+      backoff.onHit(nowMs = 25_000L, usageBytes = 155 * mb, budgetBytes = 128 * mb),
+    )
+    assertEquals(
+      emptyList(),
+      backoff.onHit(nowMs = 40_000L, usageBytes = 135 * mb, budgetBytes = 128 * mb),
+    )
 
     val flushed = backoff.flush(nowMs = 61_000L)
     assertEquals(
@@ -91,18 +102,73 @@ class CadenceMemoryTest {
     )
     assertNull(backoff.flush(nowMs = 61_000L))
 
-    assertNull(backoff.onHit(nowMs = 101_000L, usageBytes = 142 * mb, budgetBytes = 128 * mb))
+    assertEquals(
+      emptyList(),
+      backoff.onHit(nowMs = 101_000L, usageBytes = 142 * mb, budgetBytes = 128 * mb),
+    )
     assertEquals(80_000L, backoff.flushDelayMs(101_000L))
 
     val nextWindow = backoff.onHit(nowMs = 181_000L, usageBytes = 150 * mb, budgetBytes = 128 * mb)
-    assertEquals(2, nextWindow?.count)
-    assertEquals(120L, nextWindow?.windowSeconds)
+    assertEquals(1, nextWindow.size)
+    assertEquals(2, nextWindow.single().count)
+    assertEquals(120L, nextWindow.single().windowSeconds)
 
-    assertNull(backoff.onHit(nowMs = 200_000L, usageBytes = 145 * mb, budgetBytes = 128 * mb))
+    assertEquals(
+      emptyList(),
+      backoff.onHit(nowMs = 200_000L, usageBytes = 145 * mb, budgetBytes = 128 * mb),
+    )
     assertEquals(1, backoff.flush(nowMs = 421_000L)?.count)
 
     val fresh = backoff.onHit(nowMs = 1_100_000L, usageBytes = 132 * mb, budgetBytes = 128 * mb)
-    assertEquals(1, fresh?.count)
-    assertEquals(0L, fresh?.windowSeconds)
+    assertEquals(1, fresh.size)
+    assertEquals(1, fresh.single().count)
+    assertEquals(0L, fresh.single().windowSeconds)
+  }
+
+  @Test
+  fun overBudgetBackoffResetsAfterQuietEvenWithPendingHitsInLongWindow() {
+    val mb = 1024L * 1024L
+    val backoff =
+      OverBudgetBackoff(
+        initialBackoffMs = 60_000L,
+        maxBackoffMs = 1_800_000L,
+        resetAfterMs = 600_000L,
+      )
+
+    var now = 0L
+    assertEquals(1, backoff.onHit(now, 130 * mb, 128 * mb).size)
+    for (windowMs in listOf(60_000L, 120_000L, 240_000L, 480_000L)) {
+      now += windowMs
+      assertEquals(1, backoff.onHit(now, 130 * mb, 128 * mb).size)
+    }
+
+    val emitAt = now
+    assertEquals(emptyList(), backoff.onHit(emitAt + 5_000L, 150 * mb, 128 * mb))
+    assertEquals(955_000L, backoff.flushDelayMs(emitAt + 5_000L))
+
+    val renewedAt = emitAt + 610_000L
+    val reports = backoff.onHit(renewedAt, 135 * mb, 128 * mb)
+    assertEquals(
+      listOf(
+        OverBudgetReport(
+          count = 1,
+          usageBytes = 150 * mb,
+          peakUsageBytes = 150 * mb,
+          budgetBytes = 128 * mb,
+          windowSeconds = 610L,
+        ),
+        OverBudgetReport(
+          count = 1,
+          usageBytes = 135 * mb,
+          peakUsageBytes = 135 * mb,
+          budgetBytes = 128 * mb,
+          windowSeconds = 0L,
+        ),
+      ),
+      reports,
+    )
+
+    assertEquals(emptyList(), backoff.onHit(renewedAt + 10_000L, 140 * mb, 128 * mb))
+    assertEquals(50_000L, backoff.flushDelayMs(renewedAt + 10_000L))
   }
 }
