@@ -49,4 +49,60 @@ class CadenceMemoryTest {
       CadenceMemory.classifyExitReason(ApplicationExitInfo.REASON_OTHER, "package update"),
     )
   }
+
+  @Test
+  fun overBudgetBackoffEmitsFirstImmediatelyThenBacksOffWithWindowCountsAndResets() {
+    val mb = 1024L * 1024L
+    val backoff =
+      OverBudgetBackoff(
+        initialBackoffMs = 60_000L,
+        maxBackoffMs = 240_000L,
+        resetAfterMs = 600_000L,
+      )
+
+    val first = backoff.onHit(nowMs = 1_000L, usageBytes = 130 * mb, budgetBytes = 128 * mb)
+    assertEquals(
+      OverBudgetReport(
+        count = 1,
+        usageBytes = 130 * mb,
+        peakUsageBytes = 130 * mb,
+        budgetBytes = 128 * mb,
+        windowSeconds = 0L,
+      ),
+      first,
+    )
+    assertEquals(0L, backoff.flushDelayMs(1_000L))
+
+    assertNull(backoff.onHit(nowMs = 11_000L, usageBytes = 140 * mb, budgetBytes = 128 * mb))
+    assertEquals(50_000L, backoff.flushDelayMs(11_000L))
+    assertNull(backoff.onHit(nowMs = 25_000L, usageBytes = 155 * mb, budgetBytes = 128 * mb))
+    assertNull(backoff.onHit(nowMs = 40_000L, usageBytes = 135 * mb, budgetBytes = 128 * mb))
+
+    val flushed = backoff.flush(nowMs = 61_000L)
+    assertEquals(
+      OverBudgetReport(
+        count = 3,
+        usageBytes = 135 * mb,
+        peakUsageBytes = 155 * mb,
+        budgetBytes = 128 * mb,
+        windowSeconds = 60L,
+      ),
+      flushed,
+    )
+    assertNull(backoff.flush(nowMs = 61_000L))
+
+    assertNull(backoff.onHit(nowMs = 101_000L, usageBytes = 142 * mb, budgetBytes = 128 * mb))
+    assertEquals(80_000L, backoff.flushDelayMs(101_000L))
+
+    val nextWindow = backoff.onHit(nowMs = 181_000L, usageBytes = 150 * mb, budgetBytes = 128 * mb)
+    assertEquals(2, nextWindow?.count)
+    assertEquals(120L, nextWindow?.windowSeconds)
+
+    assertNull(backoff.onHit(nowMs = 200_000L, usageBytes = 145 * mb, budgetBytes = 128 * mb))
+    assertEquals(1, backoff.flush(nowMs = 421_000L)?.count)
+
+    val fresh = backoff.onHit(nowMs = 1_100_000L, usageBytes = 132 * mb, budgetBytes = 128 * mb)
+    assertEquals(1, fresh?.count)
+    assertEquals(0L, fresh?.windowSeconds)
+  }
 }
