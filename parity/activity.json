@@ -1,11 +1,19 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-08T09:07:50.708Z",
+  "generatedAt": "2026-12-08T09:25:57.347Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "8087b122f4c74d928bf9cde4c6fb28c533121926",
+        "subject": "fix: reset over-budget backoff after quiet period even with pending hits (#811)",
+        "at": "2026-12-08T09:11:42Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "9143181ee96380638ba38d7cefce6b980a0aae8c",
         "subject": "feat: log MemoryBudgetManager over-budget events with exponential backoff (#810)",
@@ -474,14 +482,6 @@
         "sha": "887a80a4da00893cd9ad02aab06061b8dc3421ae",
         "subject": "ci: report a requirable Simulator status on every PR (#748)",
         "at": "2026-11-29T15:34:11Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "e1b3e800d04472e041376609047ef95c767ca0a6",
-        "subject": "ci: run the simulator tests through android-simulator's reusable workflow (#747)",
-        "at": "2026-11-29T15:13:40Z",
         "author": "Yuri Schimke",
         "previewIds": [],
         "components": []
