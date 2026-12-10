@@ -25,7 +25,7 @@ jobs:
       id-token: write
       pull-requests: write
       issues: write
-    uses: yschimke/android-simulator/.github/workflows/sim-publish.yml@v0.40.0
+    uses: yschimke/android-simulator/.github/workflows/sim-publish.yml@v0.41.0
     with:
       build: ./gradlew :composeApp:assembleDebug :wearApp:assembleDebug --stacktrace
       phone-apk: composeApp/build/outputs/apk/debug/composeApp-debug.apk
