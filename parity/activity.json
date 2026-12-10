@@ -1,11 +1,35 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-10T03:53:21.559Z",
+  "generatedAt": "2026-12-10T21:19:12.636Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "a7dded7adff680c81f94c065a1f532d684edbcbd",
+        "subject": "chore(deps): update gradle to v9.9.4 (#819)",
+        "at": "2026-12-10T21:07:56Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "387b991a9f9fbbba73e4c6916257e97f0c8d8530",
+        "subject": "chore(deps): update github-actions (#820)",
+        "at": "2026-12-10T20:56:00Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "36e8f1747d0ef7a5eac7944ca1195ec0b92cace9",
+        "subject": "chore(deps): update yschimke/android-simulator action to v0.41.0 (#818)",
+        "at": "2026-12-10T07:44:51Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "5eaaf748e9a5c602bc11763b85ae9a65711f559a",
         "subject": "fix(deps): update dependency com.google.firebase:firebase-bom to v35.3.0 (#817)",
@@ -459,30 +483,6 @@
         "subject": "chore(deps): update yschimke/compose-ai-tools action to v2.106.0 (#755)",
         "at": "2026-11-30T09:22:42Z",
         "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "28ee57fbc72138739058bff1734298636fd229db",
-        "subject": "chore(main): release 0.1.42 (#733)",
-        "at": "2026-11-30T09:07:50Z",
-        "author": "github-actions[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "a5c03b7c7f7ff0d7b3a03b7d9614f58ac5da76fa",
-        "subject": "fix(deps): update livery to v0.27.0 (#754)",
-        "at": "2026-11-30T08:46:08Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "3481a98733d0e71d3f445ed0cf4fa53dcfa60967",
-        "subject": "feat: report headphone copy progress to the swimmer (#753)",
-        "at": "2026-11-30T08:36:25Z",
-        "author": "Yuri Schimke",
         "previewIds": [],
         "components": []
       }
