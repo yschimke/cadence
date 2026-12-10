@@ -1,11 +1,51 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-08T09:25:57.347Z",
+  "generatedAt": "2026-12-10T03:53:21.559Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "5eaaf748e9a5c602bc11763b85ae9a65711f559a",
+        "subject": "fix(deps): update dependency com.google.firebase:firebase-bom to v35.3.0 (#817)",
+        "at": "2026-12-10T03:41:19Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "00c7f221a7c9374900e80a85bdf69c5df8ea4712",
+        "subject": "chore(deps): update github-actions (#816)",
+        "at": "2026-12-10T02:49:13Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "69bcce38b822b25fc14b06794dbcb2a9a8944df1",
+        "subject": "chore(deps): update dependency python to v3.15.3 (#815)",
+        "at": "2026-12-09T04:10:04Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "0705a7624395e390541cedc99acf69130c8e3e5a",
+        "subject": "chore(deps): update github-actions (#813)",
+        "at": "2026-12-08T21:08:59Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "092917c897497ca1b978d6215d1451b7cb3bb5b3",
+        "subject": "chore(deps): update yschimke/compose-ai-tools action to v2.109.2 (#814)",
+        "at": "2026-12-08T21:00:32Z",
+        "author": "renovate[bot]",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "8087b122f4c74d928bf9cde4c6fb28c533121926",
         "subject": "fix: reset over-budget backoff after quiet period even with pending hits (#811)",
@@ -442,46 +482,6 @@
         "sha": "3481a98733d0e71d3f445ed0cf4fa53dcfa60967",
         "subject": "feat: report headphone copy progress to the swimmer (#753)",
         "at": "2026-11-30T08:36:25Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "ca5e3573ef543c16abc3bc85f17e4bb831dcb0dc",
-        "subject": "fix: desktop menu crash, smooth 0.5s swimmer progress, and narrower action buttons (#752)",
-        "at": "2026-11-30T08:12:54Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "9bc3d5b0b8fde2c53802075751ed73302d8ebe9e",
-        "subject": "chore(deps): update yschimke/android-simulator action to v0.8.0 (#749)",
-        "at": "2026-11-29T22:32:53Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "4cea1aaf98884c35e763d14223744b1190ad003c",
-        "subject": "chore(deps): update dependency com.ncorti.ktfmt.gradle to v0.29.0 (#751)",
-        "at": "2026-11-29T22:07:05Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "117dfe89555b98b202c35c9b28088b0690c1eec8",
-        "subject": "chore(deps): update yschimke/compose-ai-tools action to v2.105.0 (#750)",
-        "at": "2026-11-29T17:18:24Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "887a80a4da00893cd9ad02aab06061b8dc3421ae",
-        "subject": "ci: report a requirable Simulator status on every PR (#748)",
-        "at": "2026-11-29T15:34:11Z",
         "author": "Yuri Schimke",
         "previewIds": [],
         "components": []
