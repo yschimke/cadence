@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.1.45](https://github.com/yschimke/cadence/compare/v0.1.44...v0.1.45) (2026-12-12)
+
+
+### Features
+
+* log MemoryBudgetManager over-budget events with exponential backoff ([#810](https://github.com/yschimke/cadence/issues/810)) ([9143181](https://github.com/yschimke/cadence/commit/9143181ee96380638ba38d7cefce6b980a0aae8c))
+
+
+### Bug Fixes
+
+* **deps:** update coil to v3.7.0 ([#808](https://github.com/yschimke/cadence/issues/808)) ([90138cc](https://github.com/yschimke/cadence/commit/90138ccd1e1a870de8c0e8f4a379facb172f3816))
+* **deps:** update dependency com.google.firebase:firebase-bom to v35.3.0 ([#817](https://github.com/yschimke/cadence/issues/817)) ([5eaaf74](https://github.com/yschimke/cadence/commit/5eaaf748e9a5c602bc11763b85ae9a65711f559a))
+* **deps:** update dependency ee.schimke.composeai:compose-preview-daemon-bom to v3.30.3 ([#809](https://github.com/yschimke/cadence/issues/809)) ([788fdad](https://github.com/yschimke/cadence/commit/788fdad1876f9bf93ebf06f4d842e0b55c5c5667))
+* **deps:** update dependency ee.schimke.composeai:compose-preview-daemon-bom to v3.30.4 ([#812](https://github.com/yschimke/cadence/issues/812)) ([7159de4](https://github.com/yschimke/cadence/commit/7159de404a05064bb76c982de3d0270907cf5c54))
+* reset over-budget backoff after quiet period even with pending hits ([#811](https://github.com/yschimke/cadence/issues/811)) ([8087b12](https://github.com/yschimke/cadence/commit/8087b122f4c74d928bf9cde4c6fb28c533121926))
+
+
+### Performance Improvements
+
+* declare release-only perceptible and background memory budgets ([#807](https://github.com/yschimke/cadence/issues/807)) ([5dc0dc2](https://github.com/yschimke/cadence/commit/5dc0dc2928149f71dbe6dbec9a4f5162066f75eb))
+* trim UI caches under Android 18 soft limits, tighten playback service, and adopt SDK 37.2 memory APIs ([#805](https://github.com/yschimke/cadence/issues/805)) ([8f3bde9](https://github.com/yschimke/cadence/commit/8f3bde9a354588b591e68a9f7580ea934753b1a8))
+
 ## [0.1.44](https://github.com/yschimke/cadence/compare/v0.1.43...v0.1.44) (2026-12-07)
 
 
