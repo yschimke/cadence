@@ -1,11 +1,51 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-11T03:30:22.643Z",
+  "generatedAt": "2026-12-13T18:52:41.741Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "ee4c36637f46b800c038542e99533f3c4569f4d5",
+        "subject": "chore(main): release 0.1.45 (#806)",
+        "at": "2026-12-13T18:40:16Z",
+        "author": "github-actions[bot]",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "5626d7ea39dfd33a9ac349b6579b74e4eb119a24",
+        "subject": "test(simulator): pass the host's own headset and drive through, and test the bridges (#825)",
+        "at": "2026-12-13T15:59:46Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "eab7595c3b8739874c6ad3f3b7fc38b07d590d15",
+        "subject": "ci: promote releases to Play closed testing a day after internal, and production when enabled (#823)",
+        "at": "2026-12-13T11:32:14Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "955071a6fd1b2b57b3be1cf82c9f04de3c7e188a",
+        "subject": "test(simulator): play the OpenSwim Pro in hosted sim.coo.ee sessions (#822)",
+        "at": "2026-12-13T10:07:54Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "99f47d1ded03181f3ec13b2ad653802e70aa3b5d",
+        "subject": "ci: close a duplicate release PR from a run racing its merge (#821)",
+        "at": "2026-12-12T15:48:59Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "90138ccd1e1a870de8c0e8f4a379facb172f3816",
         "subject": "fix(deps): update coil to v3.7.0 (#808)",
@@ -443,46 +483,6 @@
         "subject": "ci: add sim-publish workflow for PR simulator builds (#762)",
         "at": "2026-12-01T11:10:04Z",
         "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "e6f1728fc595b320a077fc180d52d8c2b3d23e48",
-        "subject": "chore(deps): update yschimke/android-simulator action to v0.12.1 (#760)",
-        "at": "2026-12-01T11:02:56Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "a1e4c0e57f85b72b2ef7826b2e39d25cdc41da4c",
-        "subject": "chore(deps): update yschimke/compose-ai-tools action to v2.107.1 (#761)",
-        "at": "2026-12-01T10:58:19Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "4d86360a7b83e2fbac69837d42f4ac16b4d3352a",
-        "subject": "ci(release): publish the Wear release APK beside its bundle (#759)",
-        "at": "2026-12-01T07:16:37Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "ddf6d3c038418eba177725797e7c0bf2890f51c1",
-        "subject": "chore(deps): update github-actions (#757)",
-        "at": "2026-12-01T03:36:47Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "43a9927adc5f3dfc975836b8bc9fbe187381170c",
-        "subject": "chore(deps): update yschimke/compose-ai-tools action to v2.107.0 (#758)",
-        "at": "2026-12-01T03:31:33Z",
-        "author": "renovate[bot]",
         "previewIds": [],
         "components": []
       }
