@@ -1,0 +1,164 @@
+[
+  {
+    "device": "phone",
+    "on": {
+      "event": "rfcomm",
+      "op": "write",
+      "address": "A4:C1:38:00:5A:02",
+      "valuePrefix": "40000000",
+      "valueOffset": 40
+    },
+    "send": [
+      {
+        "cmd": "bluetooth",
+        "op": "rfcomm",
+        "address": "A4:C1:38:00:5A:02",
+        "value": "a55a2c00010100002800257e01000000200000000200000004000000010000000300000004000000408000000400000000000000"
+      }
+    ]
+  },
+  {
+    "device": "phone",
+    "on": {
+      "event": "rfcomm",
+      "op": "write",
+      "address": "A4:C1:38:00:5A:02",
+      "valuePrefix": "25000000",
+      "valueOffset": 40
+    },
+    "send": [
+      {
+        "cmd": "bluetooth",
+        "op": "rfcomm",
+        "address": "A4:C1:38:00:5A:02",
+        "value": "a55a2c00010100002800a9f201000000200000000200000004000000010000000300000004000000258000000400000000000000"
+      }
+    ]
+  },
+  {
+    "device": "phone",
+    "on": {
+      "event": "rfcomm",
+      "op": "write",
+      "address": "A4:C1:38:00:5A:02",
+      "valuePrefix": "0a000000",
+      "valueOffset": 40
+    },
+    "send": [
+      {
+        "cmd": "bluetooth",
+        "op": "rfcomm",
+        "address": "A4:C1:38:00:5A:02",
+        "value": "a55a2c000101000028003c59010000002000000002000000040000000100000003000000040000000a8000000400000000000000"
+      }
+    ]
+  },
+  {
+    "device": "phone",
+    "on": {
+      "event": "rfcomm",
+      "op": "write",
+      "address": "A4:C1:38:00:5A:02",
+      "valuePrefix": "26000000",
+      "valueOffset": 40
+    },
+    "send": [
+      {
+        "cmd": "bluetooth",
+        "op": "rfcomm",
+        "address": "A4:C1:38:00:5A:02",
+        "value": "a55a2c00010100002800adf601000000200000000200000004000000010000000300000004000000268000000400000000000000"
+      }
+    ]
+  },
+  {
+    "device": "phone",
+    "on": {
+      "event": "rfcomm",
+      "op": "write",
+      "address": "A4:C1:38:00:5A:02",
+      "valuePrefix": "0e000000",
+      "valueOffset": 40
+    },
+    "send": [
+      {
+        "cmd": "bluetooth",
+        "op": "rfcomm",
+        "address": "A4:C1:38:00:5A:02",
+        "value": "a55a2c00010100002800cd96010000002000000002000000040000000100000003000000040000000e8000000400000000000000"
+      }
+    ]
+  },
+  {
+    "device": "phone",
+    "on": {
+      "event": "rfcomm",
+      "op": "write",
+      "address": "A4:C1:38:00:5A:02",
+      "valuePrefix": "03000000",
+      "valueOffset": 40
+    },
+    "send": [
+      {
+        "cmd": "bluetooth",
+        "op": "rfcomm",
+        "address": "A4:C1:38:00:5A:02",
+        "value": "a55a2c00010100002800204501000000200000000200000004000000010000000300000004000000038000000400000000000000"
+      }
+    ]
+  },
+  {
+    "device": "phone",
+    "on": {
+      "event": "rfcomm",
+      "op": "write",
+      "address": "A4:C1:38:00:5A:02",
+      "valuePrefix": "04000000",
+      "valueOffset": 40
+    },
+    "send": [
+      {
+        "cmd": "bluetooth",
+        "op": "rfcomm",
+        "address": "A4:C1:38:00:5A:02",
+        "value": "a55a2c00010100002800d58e01000000200000000200000004000000010000000300000004000000048000000400000000000000"
+      }
+    ]
+  },
+  {
+    "device": "phone",
+    "on": {
+      "event": "rfcomm",
+      "op": "write",
+      "address": "A4:C1:38:00:5A:02",
+      "valuePrefix": "07000000",
+      "valueOffset": 40
+    },
+    "send": [
+      {
+        "cmd": "bluetooth",
+        "op": "rfcomm",
+        "address": "A4:C1:38:00:5A:02",
+        "value": "a55a2c00010100002800d18a01000000200000000200000004000000010000000300000004000000078000000400000000000000"
+      }
+    ]
+  },
+  {
+    "device": "phone",
+    "on": {
+      "event": "rfcomm",
+      "op": "write",
+      "address": "A4:C1:38:00:5A:02",
+      "valuePrefix": "08000000",
+      "valueOffset": 40
+    },
+    "send": [
+      {
+        "cmd": "bluetooth",
+        "op": "rfcomm",
+        "address": "A4:C1:38:00:5A:02",
+        "value": "a55a2c00010100002800c59e01000000200000000200000004000000010000000300000004000000088000000400000000000000"
+      }
+    ]
+  }
+]

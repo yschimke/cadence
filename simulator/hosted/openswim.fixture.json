@@ -1,0 +1,27 @@
+{
+  "devices": {
+    "phone": {
+      "battery": {
+        "level": 40,
+        "plugged": "none"
+      },
+      "permissions": {
+        "grant": [
+          "android.permission.BLUETOOTH_CONNECT",
+          "android.permission.POST_NOTIFICATIONS"
+        ]
+      },
+      "bluetooth": [
+        {
+          "op": "connect",
+          "address": "A4:C1:38:00:5A:02",
+          "name": "OpenSwim Pro",
+          "battery": 70,
+          "uuids": [
+            "0000fef0-0000-1000-8000-00805f9b34fb"
+          ]
+        }
+      ]
+    }
+  }
+}
