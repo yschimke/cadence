@@ -47,6 +47,8 @@ jobs:
       # Lets Claude read CI results on the PR it is working on.
       actions: read
     steps:
+      # Maven Central answers runners with HTTP 429 under load; Google's mirror doesn't.
+      - uses: yschimke/renovate-config/.github/actions/gradle-central-mirror@main # zizmor: ignore[unpinned-uses]
       - uses: actions/checkout@v7.0.1
         with:
           # Full history so Claude can diff against main and render
