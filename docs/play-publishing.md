@@ -4,7 +4,20 @@ Releases publish `ee.schimke.cadence` to the **internal** track with `COMPLETED`
 status: testers receive the release without a separate draft rollout. The
 release-please workflow calls `release-build.yml` directly because tags made
 with `GITHUB_TOKEN` do not trigger another workflow. Direct `v*` tag pushes
-also publish. Production promotion remains a Play Console action.
+also publish.
+
+After the internal upload, the release promotes the same builds on to closed
+testing (`alpha` / `wear:alpha`) with the **Play promote** workflow
+(`play-promote.yml`), without rebuilding. Closed testing goes through Play
+review before testers get it. Repository variables control how far it goes:
+
+| Variable | Effect |
+| --- | --- |
+| `PLAY_AUTO_CLOSED_TESTING` | `false` stops releases at internal testing. Unset or anything else promotes to `alpha`. |
+| `PLAY_AUTO_PRODUCTION` | `true` also promotes `alpha` → `production` (and `wear:production`). Set it once Play has granted production access. Play reviews it, then it goes live (or waits for **Publish** if managed publishing is on). |
+| `PLAY_PRODUCTION_USER_FRACTION` | e.g. `0.2` makes the production release a staged rollout to that fraction instead of 100%. |
+
+To promote by hand, run **Actions → Play promote**.
 
 The workflow builds and publishes `:composeApp:publishReleaseBundle` to the phone
 internal track and `:wearApp:publishReleaseBundle` to `wear:internal`, the Wear OS
@@ -40,7 +53,8 @@ permission. Record them with `scripts/record-fgs-videos.py`; see
 - `CADENCE_KEYSTORE_PASSWORD`, `CADENCE_KEY_ALIAS`, `CADENCE_KEY_PASSWORD`:
   signing credentials. Keep the established upload key.
 - `PLAY_SERVICE_ACCOUNT_JSON`: raw JSON for a service account authorized
-  for this app's testing releases and store presence in Play Console.
+  for this app's testing releases and store presence in Play Console (and
+  production releases, for `PLAY_AUTO_PRODUCTION`).
 - `GOOGLE_SERVICES_JSON`: base64 of `composeApp/google-services.json` for the
   Firebase Android app registered with package `ee.schimke.cadence`.
 
