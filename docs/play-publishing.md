@@ -6,18 +6,22 @@ release-please workflow calls `release-build.yml` directly because tags made
 with `GITHUB_TOKEN` do not trigger another workflow. Direct `v*` tag pushes
 also publish.
 
-After the internal upload, the release promotes the same builds on to closed
-testing (`alpha` / `wear:alpha`) with the **Play promote** workflow
-(`play-promote.yml`), without rebuilding. Closed testing goes through Play
-review before testers get it. Repository variables control how far it goes:
+A day after a release reaches internal testing, **Play promote (scheduled)**
+(`play-promote-scheduled.yml`, hourly) promotes it on to closed testing (`alpha` /
+`wear:alpha`) with **Play promote** (`play-promote.yml`), without rebuilding. Only
+the latest GitHub release is promoted: one superseded within its day is skipped,
+and the newer one gets its own full day. Closed testing goes through Play review
+before testers get it. Repository variables control it:
 
 | Variable | Effect |
 | --- | --- |
 | `PLAY_AUTO_CLOSED_TESTING` | `false` stops releases at internal testing. Unset or anything else promotes to `alpha`. |
-| `PLAY_AUTO_PRODUCTION` | `true` also promotes `alpha` → `production` (and `wear:production`). Set it once Play has granted production access. Play reviews it, then it goes live (or waits for **Publish** if managed publishing is on). |
+| `PLAY_PROMOTE_DELAY_HOURS` | Hours on internal before promoting. Default `24`. |
+| `PLAY_AUTO_PRODUCTION` | `true` also promotes `alpha` → `production` (and `wear:production`) in the same run. Set it once Play has granted production access. Play reviews it, then it goes live (or waits for **Publish** if managed publishing is on). |
 | `PLAY_PRODUCTION_USER_FRACTION` | e.g. `0.2` makes the production release a staged rollout to that fraction instead of 100%. |
 
-To promote by hand, run **Actions → Play promote**.
+Each release is dispatched once. To retry a failed promotion, or promote early,
+run **Actions → Play promote**.
 
 The workflow builds and publishes `:composeApp:publishReleaseBundle` to the phone
 internal track and `:wearApp:publishReleaseBundle` to `wear:internal`, the Wear OS
