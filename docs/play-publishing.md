@@ -4,7 +4,29 @@ Releases publish `ee.schimke.cadence` to the **internal** track with `COMPLETED`
 status: testers receive the release without a separate draft rollout. The
 release-please workflow calls `release-build.yml` directly because tags made
 with `GITHUB_TOKEN` do not trigger another workflow. Direct `v*` tag pushes
-also publish. Production promotion remains a Play Console action.
+also publish.
+
+A day after a release reaches internal testing, **Play promote (scheduled)**
+(`play-promote-scheduled.yml`, hourly) promotes it on to closed testing (`alpha` /
+`wear:alpha`) with **Play promote** (`play-promote.yml`), without rebuilding. Only
+the latest GitHub release is promoted: one superseded within its day is skipped,
+and the newer one gets its own full day. The day counts from the Play upload:
+the release job attaches `play-internal.json` to the GitHub release when the
+upload succeeds, listing which apps it uploaded, and only those are promoted. A
+release without it (upload failed or skipped) is never promoted, and a later
+re-upload for the same tag (e.g. Wear only) adds its app and restarts the day.
+Closed testing goes through Play review
+before testers get it. Repository variables control it:
+
+| Variable | Effect |
+| --- | --- |
+| `PLAY_AUTO_CLOSED_TESTING` | `false` stops releases at internal testing. Unset or anything else promotes to `alpha`. |
+| `PLAY_PROMOTE_DELAY_HOURS` | Hours on internal before promoting. Default `24`. |
+| `PLAY_AUTO_PRODUCTION` | `true` also promotes `alpha` → `production` (and `wear:production`) in the same run. Set it once Play has granted production access. Play reviews it, then it goes live (or waits for **Publish** if managed publishing is on). |
+| `PLAY_PRODUCTION_USER_FRACTION` | e.g. `0.2` makes the production release a staged rollout to that fraction instead of 100%. |
+
+Each upload is dispatched once. To retry a failed promotion, or promote early,
+run **Actions → Play promote**.
 
 The workflow builds and publishes `:composeApp:publishReleaseBundle` to the phone
 internal track and `:wearApp:publishReleaseBundle` to `wear:internal`, the Wear OS
@@ -40,7 +62,8 @@ permission. Record them with `scripts/record-fgs-videos.py`; see
 - `CADENCE_KEYSTORE_PASSWORD`, `CADENCE_KEY_ALIAS`, `CADENCE_KEY_PASSWORD`:
   signing credentials. Keep the established upload key.
 - `PLAY_SERVICE_ACCOUNT_JSON`: raw JSON for a service account authorized
-  for this app's testing releases and store presence in Play Console.
+  for this app's testing releases and store presence in Play Console (and
+  production releases, for `PLAY_AUTO_PRODUCTION`).
 - `GOOGLE_SERVICES_JSON`: base64 of `composeApp/google-services.json` for the
   Firebase Android app registered with package `ee.schimke.cadence`.
 
