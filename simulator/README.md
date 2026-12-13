@@ -13,6 +13,7 @@ Pro over Bluetooth audio and its RFCOMM control channel, and its SWIM PRO drive 
 | `support.py` | The shared launch: one simulator per test class, screenshots and the simulator log under `build/simulator/<scenario>/`. |
 | `test_rfcomm.py` | A renamed headset is probed (a state query) and verified; switching to MP3 and choosing the Vocal EQ each round-trip; every socket opens, writes once and closes. |
 | `test_pool.py` | The fixture's headphones and drive are shown; adding a folder opens the picker on the drive and grants it; unplugging unmounts it. One known bug is an expected failure: the headphone battery level does not follow the headset. |
+| `hosted/openswim.fixture.json`, `hosted/openswim.responders.json` | The pool as sim.coo.ee plays it, written by `hosted/generate.py` from `peers/openswim.py`: the headset connected and answering its control channel as declarative responders (no peer process runs there). See [Hosted sessions](#hosted-sessions-simcooee). |
 | `test_integrations.py` | Each home-screen widget renders with the headset's state, episode preparation waits for charging, and the first launch asks for no permission. |
 
 ## Run
@@ -39,6 +40,26 @@ android-simulator composeApp/build/outputs/apk/debug/composeApp-debug.apk \
 ```
 
 Turn on Settings → Headphone controls, then open Bluetooth controls on Home.
+
+## Hosted sessions (sim.coo.ee)
+
+[sim.coo.ee/simulator/cadence](https://sim.coo.ee/simulator/cadence) runs the releases, and
+`sim-publish.yml` publishes a PR's build there. Without a device beside it, Cadence there shows
+only onboarding. The hosted service runs no peer process, so the headset is played by its
+**responders**: rules that match each RFCOMM write's command word (past the frame's length and
+checksum, with `valueOffset`) and send `peers/openswim.py`'s acknowledgement. Every session, the
+phone starts on 40% battery with the OpenSwim Pro connected, offering `0xFEF0`, and the Bluetooth
+and notification permissions granted. Open Settings → Headphone controls, then Bluetooth controls
+on Home: the probe verifies the headset, and MP3 mode, EQ presets, volume and the media keys each
+round-trip. The SWIM PRO drive is not there: the service's fixtures don't attach USB devices.
+
+After changing `peers/openswim.py` or `fixtures/pool.yaml`, regenerate and give the files to the
+operator, who stores them as the `cadence` app's and the `yschimke/cadence` project's `fixture` and
+`responders`:
+
+```bash
+python3 simulator/hosted/generate.py
+```
 
 ## In CI
 
