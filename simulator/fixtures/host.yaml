@@ -1,0 +1,20 @@
+# The real OpenSwim Pro and its SWIM PRO drive, on a Linux host, passed through to the simulated
+# phone by android-simulator's host bridges (android_simulator.host): the headset's RFCOMM control
+# channel is relayed to it over BlueZ, every frame both ways recorded to
+# build/simulator/openswim.jsonl, and the drive is plugged into the phone while it is mounted here.
+#
+#   bluetoothctl pair A4:C1:38:00:5A:02           # once; then: sdptool browse <address> for 0xFEF0's channel
+#   OPENSWIM_CHANNEL=<n> android-simulator composeApp-debug.apk --state simulator/fixtures/host.yaml --launcher
+#
+# Another headset: change its address here, in both places. The bridges import android_simulator:
+# pip install it, or put the simulator's clients/python on PYTHONPATH.
+name: the host's own headset and drive
+battery: { level: 40, plugged: none }
+peer:
+  - name: headset
+    dir: ../..
+    command: 'python3 -m android_simulator.host.bluetooth A4:C1:38:00:5A:02 --name "OpenSwim Pro" --uuid fef0 --channel "${OPENSWIM_CHANNEL:?set OPENSWIM_CHANNEL: sdptool browse A4:C1:38:00:5A:02 names the 0xFEF0 channel}" --record build/simulator/openswim.jsonl'
+    addresses: ["A4:C1:38:00:5A:02"]
+  - name: drive
+    command: [python3, -m, android_simulator.host.usb, --vendor, "05E3", --product, "0761"]
+    events: [ready]

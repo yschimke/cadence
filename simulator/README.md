@@ -14,6 +14,8 @@ Pro over Bluetooth audio and its RFCOMM control channel, and its SWIM PRO drive 
 | `test_rfcomm.py` | A renamed headset is probed (a state query) and verified; switching to MP3 and choosing the Vocal EQ each round-trip; every socket opens, writes once and closes. |
 | `test_pool.py` | The fixture's headphones and drive are shown; adding a folder opens the picker on the drive and grants it; unplugging unmounts it. One known bug is an expected failure: the headphone battery level does not follow the headset. |
 | `hosted/openswim.fixture.json`, `hosted/openswim.responders.json` | The pool as sim.coo.ee plays it, written by `hosted/generate.py` from `peers/openswim.py`: the headset connected and answering its control channel as declarative responders (no peer process runs there). See [Hosted sessions](#hosted-sessions-simcooee). |
+| `fixtures/host.yaml` | The real OpenSwim Pro and SWIM PRO drive on a Linux host, passed through by android-simulator's host bridges. See [The real headset and drive](#the-real-headset-and-drive). |
+| `test_host_passthrough.py` | The same bridges with the hardware stood in for: the headset's control channel is a TCP socket answering as `peers/openswim.py` does, and the drive is a directory in a fake sysfs. Probe, MP3 and Vocal EQ go through the bridge, which records each exchange both ways; the drive is the headphones' storage at `/storage/1A2B-3C4D`, the picker grants it whole, and unplugging on the host unplugs the phone. Skipped on an android-simulator without `android_simulator.host`. |
 | `test_integrations.py` | Each home-screen widget renders with the headset's state, episode preparation waits for charging, and the first launch asks for no permission. |
 
 ## Run
@@ -40,6 +42,31 @@ android-simulator composeApp/build/outputs/apk/debug/composeApp-debug.apk \
 ```
 
 Turn on Settings → Headphone controls, then open Bluetooth controls on Home.
+
+## The real headset and drive
+
+On a Linux host with the headphones, `fixtures/host.yaml` passes them through to the simulated
+phone instead of playing them:
+
+- The **headset** must be paired with the host (`bluetoothctl pair A4:C1:38:00:5A:02`). Find the
+  RFCOMM channel it offers `0xFEF0` on with `sdptool browse A4:C1:38:00:5A:02`. The bridge connects
+  it on the phone and relays each of Cadence's control sockets to it over BlueZ. Every frame, both
+  ways, goes to `build/simulator/openswim.jsonl`, one JSON line each: the record of what the real
+  headset answers ([#824](https://github.com/yschimke/cadence/issues/824)). Its audio stays on the
+  host.
+- The **drive**: plug in the headphones with the cable and let the desktop mount SWIM PRO. While it
+  is mounted, the phone has it as a USB device (Genesys Logic `05E3:0761`, the real serial) and a
+  removable volume with the drive's FAT serial as its UUID. It is mounted at `/storage/<UUID>`, as
+  on a phone, and backed by the host's mount point, so what Cadence copies lands on the real
+  drive. Unmounting it on the host unplugs it from the phone.
+
+```bash
+OPENSWIM_CHANNEL=<n> android-simulator composeApp/build/outputs/apk/debug/composeApp-debug.apk \
+  --state simulator/fixtures/host.yaml --launcher
+```
+
+`python3 -m android_simulator.host.usb --list` shows the mounted drives the bridge can see. Another
+headset: change its address in the fixture, in both places.
 
 ## Hosted sessions (sim.coo.ee)
 
