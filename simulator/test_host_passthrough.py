@@ -4,6 +4,7 @@ them. Here the hardware is stood in for: the headset's RFCOMM service is a TCP s
 peers/openswim.py does, and the drive is a directory in a fake sysfs. On a Linux host with the real
 ones, the same bridges relay to them (see README.md, "The real headset and drive")."""
 import os
+import subprocess
 import sys
 import tempfile
 import time
@@ -38,13 +39,16 @@ class HostPassthroughTest(SimulatorTestCase):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.host = FakeUsbHost(Path(cls.tmp.name))
         cls.record = os.path.join(cls.tmp.name, "headset.jsonl")
+        # The host's opt-in list, empty: nothing of the host's is the phone's until it is allowed.
+        cls.allowed = os.path.join(cls.tmp.name, "host-devices.json")
+        cls.env = dict(CLIENT, ANDROID_SIMULATOR_HOST_DEVICES=cls.allowed)
         super().setUpClass()
         sim = cls.sim
         where = cls.host.where()
         sim.cmd("peer", op="start", name="headset", addresses=[HEADSET], env=CLIENT,
                 command=[sys.executable, "-m", "android_simulator.host.bluetooth", HEADSET, "--no-connect",
                          "--uuid", "fef0", "--transport", cls.headset.address, "--record", cls.record])
-        sim.cmd("peer", op="start", name="drive", events=["ready"], env=CLIENT,
+        sim.cmd("peer", op="start", name="drive", events=["ready"], env=cls.env,
                 command=[sys.executable, "-m", "android_simulator.host.usb", "--vendor", "05E3", "--product", "0761",
                          "--interval", "0.5", "--sys-root", where["sys_root"], "--mounts", where["mounts"],
                          "--dev-disk", where["dev_disk"]])
@@ -112,14 +116,18 @@ class HostPassthroughTest(SimulatorTestCase):
         rfcomm = [e for e in self.sim.events if e["event"] == "rfcomm" and e.get("op") == "write"]
         self.assertEqual(len(rfcomm), len(sockets))
 
-    def test_5_the_hosts_drive_is_the_headphones_storage(self):
+    def test_5_the_hosts_drive_once_allowed_is_the_headphones_storage(self):
         sim = self.sim
         sim.back()
         sim.wait_still()
-        mark = sim.mark()
         self.host.plug_in(uuid=DRIVE_UUID, label="SWIM PRO")
         (self.host.mount_dir / "Podcasts").mkdir()
         (self.host.mount_dir / "Podcasts" / "episode.mp3").write_bytes(b"ID3" + bytes(64))
+        time.sleep(2)  # four of the bridge's looks: it is mounted on the host, but not allowed
+        self.assertEqual([], sim.cmd("usb")["devices"])
+        mark = sim.mark()
+        subprocess.run([sys.executable, "-m", "android_simulator.host.allow", "usb", "05E3:0761"],
+                       env=dict(os.environ, **self.env), check=True, capture_output=True)
         mounted = sim.wait_event("storage", since=mark, state="mounted", timeout=20)
         self.assertEqual((DRIVE_UUID, "SWIM PRO"), (mounted["uuid"], mounted["label"]))
         devices = sim.cmd("usb")["devices"]

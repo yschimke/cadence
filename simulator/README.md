@@ -15,7 +15,7 @@ Pro over Bluetooth audio and its RFCOMM control channel, and its SWIM PRO drive 
 | `test_pool.py` | The fixture's headphones and drive are shown; adding a folder opens the picker on the drive and grants it; unplugging unmounts it. One known bug is an expected failure: the headphone battery level does not follow the headset. |
 | `hosted/openswim.fixture.json`, `hosted/openswim.responders.json` | The pool as sim.coo.ee plays it, written by `hosted/generate.py` from `peers/openswim.py`: the headset connected and answering its control channel as declarative responders (no peer process runs there). See [Hosted sessions](#hosted-sessions-simcooee). |
 | `fixtures/host.yaml` | The real OpenSwim Pro and SWIM PRO drive on a Linux host, passed through by android-simulator's host bridges. See [The real headset and drive](#the-real-headset-and-drive). |
-| `test_host_passthrough.py` | The same bridges with the hardware stood in for: the headset's control channel is a TCP socket answering as `peers/openswim.py` does, and the drive is a directory in a fake sysfs. Probe, MP3 and Vocal EQ go through the bridge, which records each exchange both ways; the drive is the headphones' storage at `/storage/1A2B-3C4D`, the picker grants it whole, and unplugging on the host unplugs the phone. Skipped on an android-simulator without `android_simulator.host`. |
+| `test_host_passthrough.py` | The same bridges with the hardware stood in for: the headset's control channel is a TCP socket answering as `peers/openswim.py` does, and the drive is a directory in a fake sysfs. Probe, MP3 and Vocal EQ go through the bridge, which records each exchange both ways; the drive stays on the host until allowed, then is the headphones' storage at `/storage/1A2B-3C4D`, the picker grants it whole, and unplugging on the host unplugs the phone. Skipped on an android-simulator without `android_simulator.host`. |
 | `test_integrations.py` | Each home-screen widget renders with the headset's state, episode preparation waits for charging, and the first launch asks for no permission. |
 
 ## Run
@@ -59,6 +59,17 @@ phone instead of playing them:
   removable volume with the drive's FAT serial as its UUID. It is mounted at `/storage/<UUID>`, as
   on a phone, and backed by the host's mount point, so what Cadence copies lands on the real
   drive. Unmounting it on the host unplugs it from the phone.
+
+Nothing on your machine reaches the simulator until you allow it, once, on that machine. A
+fixture, this one included, can only ask:
+
+```bash
+python3 -m android_simulator.host.allow bluetooth A4:C1:38:00:5A:02
+python3 -m android_simulator.host.allow usb 05E3:0761            # --serial <n>: only your pair's drive
+```
+
+`--list` shows what is allowed and `--revoke` takes a device off. A device the fixture asks for that
+is not allowed stays on the host, and the simulator's log says how to allow it.
 
 ```bash
 OPENSWIM_CHANNEL=<n> android-simulator composeApp/build/outputs/apk/debug/composeApp-debug.apk \

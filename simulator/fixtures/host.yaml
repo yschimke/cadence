@@ -4,6 +4,8 @@
 # build/simulator/openswim.jsonl, and the drive is plugged into the phone while it is mounted here.
 #
 #   bluetoothctl pair A4:C1:38:00:5A:02           # once; then: sdptool browse <address> for 0xFEF0's channel
+#   python3 -m android_simulator.host.allow bluetooth A4:C1:38:00:5A:02    # once: you opt each device in,
+#   python3 -m android_simulator.host.allow usb 05E3:0761                  # this fixture can't
 #   OPENSWIM_CHANNEL=<n> android-simulator composeApp-debug.apk --state simulator/fixtures/host.yaml --launcher
 #
 # Another headset: change its address here, in both places. The bridges import android_simulator:
