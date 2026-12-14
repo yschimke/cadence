@@ -15,9 +15,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.remote.creation.compose.layout.RemoteComposable
 import androidx.compose.remote.player.view.RemoteComposePlayer
 import androidx.compose.ui.unit.dp
 import ee.schimke.cadence.settings.LocalAppSettings
+import ee.schimke.cadence.swim.androidx.SwimClockAt
 import ee.schimke.cadence.widgets.WidgetColors
 import ee.schimke.composeai.rcwidget.creation.androidx.RcWidgetCaptureSize
 import ee.schimke.composeai.rcwidget.launcher.RcAdaptiveRemoteDocumentPlayer
@@ -169,6 +172,12 @@ actual fun PodcastSyncHomeCard(
 }
 
 /**
+ * The moment a preview's pool is frozen at, so wall-clock swimming never creates spurious
+ * screenshot diffs; the widget previews freeze at the same one.
+ */
+private const val PREVIEW_SWIM_SECONDS = 3.2f
+
+/**
  * The card drawn on the device from [PodcastSyncWidgetContent], for when no Livery design can be
  * played: the pool is named values written into the playing card, so the swimmer keeps pace with a
  * task without a new capture.
@@ -192,6 +201,7 @@ private fun CapturedStatusCard(
   onAction: (String) -> Unit,
 ) {
   val context = LocalContext.current
+  val inspecting = LocalInspectionMode.current
   val currentOnAction by rememberUpdatedState(onAction)
   val pool = StatusCardPool.values(showSwimming, ready, working, progress)
   val currentPool by rememberUpdatedState(pool)
@@ -211,28 +221,32 @@ private fun CapturedStatusCard(
       attention,
       extras,
       colors,
+      inspecting,
     ) {
       value =
         try {
           captureLauncherWidget(context, RcWidgetCaptureSize(width, height)) {
-            PodcastSyncWidgetContent(
-              ready,
-              copied,
-              available,
-              battery,
-              showSwimming,
-              height,
-              widthDp = width,
-              colors = colors,
-              headline = headline,
-              source = source,
-              attention = attention,
-              extras = extras,
-              fixedScale = 1f,
-              working = working,
-              progress = progress,
-              namedPool = true,
-            )
+            val content: @Composable @RemoteComposable () -> Unit = {
+              PodcastSyncWidgetContent(
+                ready,
+                copied,
+                available,
+                battery,
+                showSwimming,
+                height,
+                widthDp = width,
+                colors = colors,
+                headline = headline,
+                source = source,
+                attention = attention,
+                extras = extras,
+                fixedScale = 1f,
+                working = working,
+                progress = progress,
+                namedPool = true,
+              )
+            }
+            if (inspecting) SwimClockAt(PREVIEW_SWIM_SECONDS, content) else content()
           }
         } catch (cancelled: CancellationException) {
           throw cancelled
