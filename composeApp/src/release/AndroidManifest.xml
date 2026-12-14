@@ -14,16 +14,19 @@
         dataSync foreground service, SyncForegroundService. Anonymous memory stays at 40-61 MB; the
         rest is the episodes the job writes and reads back. At 96 MB the job re-reads 1,600-10,800
         file pages, at 64 MB 14,600-19,300; at 128 MB it matches the unbudgeted runs.
-      - background 80 MB: cached after Home, workers, widget broadcasts, and the preparation job's
-        tail once its foreground service stops. At 48 and 64 MB that tail swapped 7-16 MB of
-        anonymous memory in two of three runs; at 80 MB one of six runs swapped 2 MB.
+      - background 96 MB: cached after Home, workers, widget broadcasts, the preparation job's
+        tail once its foreground service stops, and OvernightPodcastWorker, which runs at 2:00
+        without a foreground service. That job refreshes the feed and prepares in a fresh process,
+        with up to 78 MB anonymous. At 80 MB every run swapped some of it back in (228-657 anon
+        refaults); at 96 MB none did, with the same CPU. At 48 and 64 MB the download job's tail
+        swapped 7-16 MB in two of three runs.
     -->
     <application>
         <memory-budget
             android:maxMb="128"
             android:state="perceptible" />
         <memory-budget
-            android:maxMb="80"
+            android:maxMb="96"
             android:state="background" />
         <processes>
             <!-- A process budget for the lean notification-listener process (not calibrated). -->
