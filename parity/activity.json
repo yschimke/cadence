@@ -1,11 +1,35 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-14T06:52:36.393Z",
+  "generatedAt": "2026-12-14T09:57:46.690Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "614ecbd2baf79f65addcdd3438467431f22f8be8",
+        "subject": "fix(rcsp): match OpenSwim replies to their request (#829)",
+        "at": "2026-12-14T09:46:37Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "eb9231efb169dd9d30e25939c2f3b6688338d9d4",
+        "subject": "test(simulator): describe the SWIM PRO drive as the real headset reports it (#827)",
+        "at": "2026-12-14T08:47:54Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "436fade6f68036dc21eb23225047f1ac83741816",
+        "subject": "ci(simulator): test against android-simulator 1.5.0 (#826)",
+        "at": "2026-12-14T08:29:56Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "ee4c36637f46b800c038542e99533f3c4569f4d5",
         "subject": "chore(main): release 0.1.45 (#806)",
@@ -458,30 +482,6 @@
         "sha": "738b46088ef6986b814ae0c85fe95296ff4a0e85",
         "subject": "ci: trigger sim-publish from sticky PR comment checkbox (#763)",
         "at": "2026-12-01T19:08:55Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "954ce57c9817e3b121cb3d6c0250bd0e08fc944c",
-        "subject": "chore(deps): update yschimke/android-simulator action to v0.14.0 (#765)",
-        "at": "2026-12-01T18:20:26Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "eb38e22380322cb7e624eff36a4fdde7ebbe22b9",
-        "subject": "fix(deps): update compose-multiplatform to v1.13.0 (#764)",
-        "at": "2026-12-01T18:13:04Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "f0e7ea82d995b315833fbba4e30652cadea193f9",
-        "subject": "ci: add sim-publish workflow for PR simulator builds (#762)",
-        "at": "2026-12-01T11:10:04Z",
         "author": "Yuri Schimke",
         "previewIds": [],
         "components": []
