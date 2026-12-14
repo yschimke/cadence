@@ -17,6 +17,7 @@ import android.os.SystemClock
 import android.util.Log
 import androidx.annotation.RequiresApi
 import coil3.SingletonImageLoader
+import coil3.memory.MemoryCache
 import ee.schimke.cadence.platform.Analytics
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
@@ -416,13 +417,18 @@ object CadenceMemory {
    */
   fun applyTrim(context: Context, trim: MemoryTrim) {
     if (trim == MemoryTrim.None || !uiHasStarted.get()) return
-    runCatching {
-      val cache = SingletonImageLoader.get(context).memoryCache ?: return
-      when (trim) {
-        MemoryTrim.Shrink -> cache.trimToSize(cache.maxSize / 2)
-        MemoryTrim.Release -> cache.clear()
-        MemoryTrim.None -> Unit
-      }
+    runCatching { SingletonImageLoader.get(context).memoryCache?.let { trimCache(it, trim) } }
+  }
+
+  /**
+   * [MemoryTrim.Shrink] keeps about half of what [cache] holds now (not half its capacity, which
+   * frees nothing while the cache is less than half full); [MemoryTrim.Release] empties it.
+   */
+  fun trimCache(cache: MemoryCache, trim: MemoryTrim) {
+    when (trim) {
+      MemoryTrim.Shrink -> cache.trimToSize(cache.size / 2)
+      MemoryTrim.Release -> cache.clear()
+      MemoryTrim.None -> Unit
     }
   }
 

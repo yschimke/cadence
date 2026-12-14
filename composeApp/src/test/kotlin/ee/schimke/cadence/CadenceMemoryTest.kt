@@ -2,6 +2,9 @@ package ee.schimke.cadence
 
 import android.app.ApplicationExitInfo
 import android.content.ComponentCallbacks2
+import android.graphics.Canvas
+import coil3.Image
+import coil3.memory.MemoryCache
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -35,6 +38,32 @@ class CadenceMemoryTest {
       MemoryTrim.Release,
       CadenceMemory.trimFor(ComponentCallbacks2.TRIM_MEMORY_COMPLETE),
     )
+  }
+
+  @Test
+  fun shrinkHalvesWhatAPartlyFilledCacheHoldsAndReleaseEmptiesIt() {
+    val cache = MemoryCache.Builder().maxSizeBytes(1_000L).strongReferencesEnabled(true).build()
+    // A quarter full: trimming to half the capacity (500) would evict nothing.
+    repeat(5) { cache[MemoryCache.Key("art$it")] = MemoryCache.Value(FakeImage(50L)) }
+    assertEquals(250L, cache.size)
+
+    CadenceMemory.trimCache(cache, MemoryTrim.None)
+    assertEquals(250L, cache.size)
+
+    CadenceMemory.trimCache(cache, MemoryTrim.Shrink)
+    assertTrue(cache.size <= 125L, "size after shrink: ${cache.size}")
+    assertTrue(cache.size > 0L, "shrink should keep the most recent artwork")
+
+    CadenceMemory.trimCache(cache, MemoryTrim.Release)
+    assertEquals(0L, cache.size)
+  }
+
+  private class FakeImage(override val size: Long) : Image {
+    override val width: Int = 1
+    override val height: Int = 1
+    override val shareable: Boolean = true
+
+    override fun draw(canvas: Canvas) = Unit
   }
 
   @Test
