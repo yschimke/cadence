@@ -10,6 +10,7 @@ identifiers are omitted.
 | ---------------- | ----------------------------------------------- |
 | VID:PID          | `05e3:0761` — Genesys Logic, Inc. USB-to-storage bridge |
 | `bcdUSB`         | 2.01                                            |
+| `iManufacturer`  | none (index 0)                                  |
 | `iProduct`       | `USB Storage`                                   |
 | `iSerial`        | Mirrors `bcdDevice` — firmware build tag, not a per-unit serial |
 | Negotiated speed | High-Speed (480 Mbps)                           |
@@ -42,13 +43,27 @@ alternate settings. Plain UMS.
 | Field      | Value                                  |
 | ---------- | -------------------------------------- |
 | Capacity   | ~29 GiB usable (advertised 32 GB)      |
-| Partition  | single, FAT32                          |
+| Partition  | single, MBR type `0x0c`, FAT32         |
+| Label      | `SWIM PRO`                             |
 | SCSI INQ   | Vendor `Generic`, Model `MassStorageClass` |
 
 The exposed FAT32 volume is content-only — there is no firmware
 image, no config file, no log surfaced via the mass-storage path on
 the firmware revision observed. There is therefore no control /
 tuning / firmware-update channel reachable from the USB side.
+
+At the root the firmware keeps an empty `SYSTEM/` directory (dated
+2048) and `LOST.DIR/`; everything else is what the host wrote.
+
+## Bluetooth while plugged in
+
+With the drive mounted on a Linux host, the headset did not appear in
+a BR/EDR scan and a connect from the paired host failed with *Host is
+down* (page timeout). Its Bluetooth appears to be off while it is a
+USB drive, so the phone should not expect A2DP, HFP or the `0xFEF0`
+control channel until it is unplugged. Not yet checked against a phone
+or for how long reconnecting takes after unplugging
+([#824](https://github.com/yschimke/cadence/issues/824)).
 
 ## Implications for a library
 
