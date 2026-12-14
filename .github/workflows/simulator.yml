@@ -57,7 +57,14 @@ jobs:
     uses: yschimke/android-simulator/.github/workflows/simulator-tests.yml@v1.5.0
     with:
       version: 1.5.0
-      build: ./gradlew :composeApp:assembleDebug --stacktrace
+      # Maven Central answers runners with HTTP 429 under load; Google's mirror doesn't. A reusable
+      # workflow takes no extra steps, so this installs what the gradle-central-mirror action does.
+      build: |
+        mkdir -p "$HOME/.gradle/init.d"
+        curl -fsSL --retry 5 --retry-all-errors \
+          -o "$HOME/.gradle/init.d/maven-central-mirror.init.gradle" \
+          https://raw.githubusercontent.com/yschimke/renovate-config/main/gradle-repos/maven-central-mirror.init.gradle
+        ./gradlew :composeApp:assembleDebug --stacktrace
       test: python3 -m unittest discover -s simulator -p 'test_*.py' -v
       common-checks: true
       apk: composeApp/build/outputs/apk/debug/composeApp-debug.apk
