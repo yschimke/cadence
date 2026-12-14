@@ -1,6 +1,6 @@
 {
     "formatVersion": "compose-preview-history/v1",
-    "generatedFrom": "1b1a1c37750c6c1360e7758ca818bda34733a071",
+    "generatedFrom": "a2aad3c4788c6ce00e46d3135c15ac432c100468",
     "previews": {
         "composeApp/activity__MainActivity": {
             "path": "renders/composeApp/activity__MainActivity.png",
@@ -4803,6 +4803,13 @@
             "path": "renders/composeApp/BluetoothPermissionMissingPreview_BT_controls_permission_missing-a7ac699a.png",
             "versions": [
                 {
+                    "blob": "3098a37093c68a7488b8f5cf3a79462882a48544",
+                    "commit": "a2aad3c4788c6ce00e46d3135c15ac432c100468",
+                    "date": "2026-12-14T10:19:43Z",
+                    "sourceSha": "06ccfd26",
+                    "commits": 1
+                },
+                {
                     "blob": "b67021f45bf97dc70e1d45ca73a777df2d5dfbdd",
                     "commit": "1b94188a7e082cc8421c31987092e2f69d30a086",
                     "date": "2026-11-13T10:10:18Z",
@@ -4838,7 +4845,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 5,
+            "observations": 6,
             "unstable": false,
             "flapCount": 0
         },
