@@ -14,6 +14,7 @@ import android.os.Handler
 import android.os.HandlerThread
 import android.os.Looper
 import android.os.SystemClock
+import android.util.Log
 import androidx.annotation.RequiresApi
 import coil3.SingletonImageLoader
 import ee.schimke.cadence.platform.Analytics
@@ -232,6 +233,7 @@ object CadenceMemory {
   private const val PREFS_NAME = "cadence_exit_diagnostics"
   private const val KEY_LAST_TIMESTAMP = "last_reported_timestamp"
   private const val MAX_EXITS = 5
+  private const val TAG = "CadenceMemory"
 
   /** How long after the last Activity stops to wait for `UI_HIDDEN` before releasing anyway. */
   const val HIDDEN_FALLBACK_MS: Long = 10_000L
@@ -376,6 +378,13 @@ object CadenceMemory {
   }
 
   private fun logOverBudget(report: OverBudgetReport) {
+    // One line per reported window (already backed off), so a local build without Firebase still
+    // shows the callback reached the app: `adb logcat -s CadenceMemory`.
+    Log.i(
+      TAG,
+      "over ${report.scope.key} budget: ${report.count}x, usage ${report.usageMb} MB " +
+        "(peak ${report.peakUsageMb}) of ${report.budgetMb} MB over ${report.windowSeconds} s",
+    )
     runCatching {
       Analytics.current.event(
         "memory_over_budget",
