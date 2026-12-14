@@ -104,6 +104,19 @@ class OpenSwimHeadset:
         sim.on("rfcomm", self._on_rfcomm)
         return self
 
+    # The real headset's power button (research/bluetooth.md). Switching between Bluetooth and MP3
+    # mode has no method here: it leaves the phone's connection as it is. On hardware Android
+    # connects HFP, and so learns the battery level, about 6 s after A2DP; the simulator connects
+    # both profiles at once.
+
+    def power_off(self) -> None:
+        self.sim.cmd("bluetooth", op="disconnect", address=self.address)
+
+    def power_on(self, name: str = "OpenSwim Pro", battery: int = 70) -> None:
+        """The headset reconnects to the phone by itself. Unplugging its USB cable does not do this."""
+        self.sim.cmd("bluetooth", op="connect", address=self.address, name=name, battery=battery,
+                     uuids=[SERVICE_UUID])
+
     def _on_rfcomm(self, event: dict) -> None:
         socket = event.get("socket")
         op = event.get("op")

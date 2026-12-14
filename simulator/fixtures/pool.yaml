@@ -1,9 +1,8 @@
 # At the pool: the OpenSwim Pro headphones are connected over Bluetooth audio (A2DP/HFP) and
-# offer their RFCOMM control service (0xFEF0), and their SWIM PRO drive is plugged in over USB.
-# The phone is offline, on 40% battery.
+# offer their RFCOMM control service (0xFEF0). The phone is offline, on 40% battery.
 #   android-simulator composeApp-debug.apk --state simulator/fixtures/pool.yaml --launcher
-# The real headset did not answer Bluetooth while its drive was mounted on a host (#824), so both
-# at once may not happen on hardware; the fixture keeps both to show both of Cadence's surfaces.
+# The SWIM PRO drive is not here: the real headset has no Bluetooth while it is plugged in by USB
+# (research/usb.md). drive.yaml is the same phone with the drive instead.
 name: at the pool
 battery: { level: 40, plugged: none }
 network: { mode: offline }
@@ -13,13 +12,3 @@ bluetooth:
     name: "OpenSwim Pro"
     battery: 70
     uuids: ["0000fef0-0000-1000-8000-00805f9b34fb"]
-usb:
-  - op: attach
-    vendorId: "05E3"
-    productId: "0761"
-    # As the real headset reports them (research/usb.md): a Genesys bridge with no manufacturer
-    # string, product "USB Storage", and a serial that is the firmware build tag, not per unit.
-    product: "USB Storage"
-    version: "24.02"
-    serial: "000000002402"
-    storage: { label: "SWIM PRO", uuid: "1A2B-3C4D" }

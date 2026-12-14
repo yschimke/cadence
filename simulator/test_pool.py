@@ -1,9 +1,11 @@
-"""At the pool (fixtures/pool.yaml): the OpenSwim Pro connected over Bluetooth audio, its SWIM PRO
-drive plugged in by USB, the phone offline. Cadence shows both, grants the drive's folder and
-lets it go when it is unplugged."""
+"""The OpenSwim Pro with the phone offline, first at the pool (fixtures/pool.yaml): connected over
+Bluetooth audio, then turned off and on. Then plugged in by USB (fixtures/drive.yaml), where its
+Bluetooth is off: Cadence grants the SWIM PRO drive's folder and lets it go when it is unplugged."""
 import unittest
 
-from support import HEADSET, POOL, SimulatorTestCase
+# support first: it puts peers/ on the path that openswim is imported from.
+from support import DRIVE, HEADSET, POOL, SimulatorTestCase
+from openswim import OpenSwimHeadset
 
 TREE = "content://com.android.externalstorage.documents/tree/1A2B-3C4D%3A"
 
@@ -21,8 +23,8 @@ class PoolTest(SimulatorTestCase):
 
     def test_1_fixture_is_applied(self):
         events = [(e["event"], e.get("state")) for e in self.sim.events]
-        for want in (("bluetooth", "connected"), ("usb", "attached"), ("storage", "mounted")):
-            self.assertIn(want, events)
+        self.assertIn(("bluetooth", "connected"), events)
+        self.assertNotIn(("usb", "attached"), events)
         network = self.sim.cmd("network")
         self.assertEqual(("offline", False), (network["mode"], network["internet"]))
 
@@ -43,6 +45,39 @@ class PoolTest(SimulatorTestCase):
             sim.wait_for(textContains="55%", timeout=10)
         finally:
             sim.back()
+
+    def test_2_turning_the_headphones_off_and_on_reconnects_them(self):
+        sim = self.sim
+        headset = OpenSwimHeadset(HEADSET).attach(sim)
+        sim.tap("Bluetooth controls")
+        sim.wait_for("OpenSwim Pro")
+        headset.power_off()
+        sim.wait_for("No Shokz headphones connected")
+        self.shot("headphones-off")
+        headset.power_on()
+        sim.wait_for("OpenSwim Pro")
+        self.shot("headphones-on-again")
+        sim.back()
+        # With no sources and the headset connected, Home still has the way back in.
+        sim.wait_for("Bluetooth controls")
+        self.assertNoAppErrors()
+
+
+class DriveTest(SimulatorTestCase):
+    scenario = "drive"
+    state = [DRIVE]
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        super().setUpClass()
+        cls.sim.permissions(policy="grant", grant=["android.permission.BLUETOOTH_CONNECT"])
+        cls.sim.wait_still()
+
+    def test_1_fixture_is_applied(self):
+        events = [(e["event"], e.get("state")) for e in self.sim.events]
+        for want in (("usb", "attached"), ("storage", "mounted")):
+            self.assertIn(want, events)
+        self.assertNotIn(("bluetooth", "connected"), events)
 
     def test_2_storage_offers_the_headphones_drive(self):
         sim = self.sim

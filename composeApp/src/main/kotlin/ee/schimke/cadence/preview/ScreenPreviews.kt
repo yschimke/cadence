@@ -53,6 +53,33 @@ internal fun HomeEmptyPreview() {
   }
 }
 
+/** No sources yet, with a headset already connected: its controls are in the top bar. */
+@Preview(
+  name = "Home — empty, headphones connected",
+  showBackground = true,
+  device = "spec:width=411dp,height=900dp,dpi=420",
+)
+@Composable
+internal fun HomeEmptyHeadphonesPreview() {
+  AndroidMaterialTheme {
+    CompositionLocalProvider(
+      LocalAppSettings provides AppSettings(headphoneControls = true, setHeadphoneControls = {}),
+    ) {
+      HomeContent(
+        state =
+          HomeViewModel.UiState(
+            bluetoothSupported = true,
+            bluetooth = PreviewFixtures.btConnectedPlaying,
+          ),
+        podcasts = LocalPodcastState(),
+        actions = HomeActions(),
+        suggestions = PreviewFixtures.suggestions,
+        modifier = themedModifier,
+      )
+    }
+  }
+}
+
 @Preview(name = "Home — library", showBackground = true, heightDp = 1400)
 @Composable
 internal fun HomeLibraryPreview() {
