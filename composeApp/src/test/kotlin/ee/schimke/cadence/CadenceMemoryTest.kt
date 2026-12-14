@@ -10,13 +10,63 @@ import kotlin.test.assertTrue
 
 class CadenceMemoryTest {
   @Test
-  fun shouldTrimMemoryRespondsToRunningLowCriticalUiHiddenAndBackground() {
-    assertFalse(CadenceMemory.shouldTrimMemory(ComponentCallbacks2.TRIM_MEMORY_RUNNING_MODERATE))
-    assertTrue(CadenceMemory.shouldTrimMemory(ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW))
-    assertTrue(CadenceMemory.shouldTrimMemory(ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL))
-    assertTrue(CadenceMemory.shouldTrimMemory(ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN))
-    assertTrue(CadenceMemory.shouldTrimMemory(ComponentCallbacks2.TRIM_MEMORY_BACKGROUND))
-    assertTrue(CadenceMemory.shouldTrimMemory(ComponentCallbacks2.TRIM_MEMORY_COMPLETE))
+  fun trimLevelsShrinkWhenHiddenAndReleaseInBackgroundOrCritical() {
+    assertEquals(
+      MemoryTrim.None,
+      CadenceMemory.trimFor(ComponentCallbacks2.TRIM_MEMORY_RUNNING_MODERATE),
+    )
+    assertEquals(
+      MemoryTrim.Shrink,
+      CadenceMemory.trimFor(ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW),
+    )
+    assertEquals(
+      MemoryTrim.Shrink,
+      CadenceMemory.trimFor(ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN),
+    )
+    assertEquals(
+      MemoryTrim.Release,
+      CadenceMemory.trimFor(ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL),
+    )
+    assertEquals(
+      MemoryTrim.Release,
+      CadenceMemory.trimFor(ComponentCallbacks2.TRIM_MEMORY_BACKGROUND),
+    )
+    assertEquals(
+      MemoryTrim.Release,
+      CadenceMemory.trimFor(ComponentCallbacks2.TRIM_MEMORY_COMPLETE),
+    )
+  }
+
+  @Test
+  fun releaseGateAllowsOneReleasePerIntervalAcrossCallbacks() {
+    val gate = OverBudgetReleaseGate(minIntervalMs = 30_000L)
+    // The first callback of a breach releases at once, even at time zero.
+    assertTrue(gate.tryRelease(0L))
+    // Android calls back about once a second while over budget: those are reported, not released.
+    for (now in 1_000L..29_000L step 1_000L) assertFalse(gate.tryRelease(now), "at $now")
+    assertTrue(gate.tryRelease(30_000L))
+    assertFalse(gate.tryRelease(59_999L))
+    // A breach long after the last release releases straight away.
+    assertTrue(gate.tryRelease(600_000L))
+  }
+
+  @Test
+  fun releaseGateDefaultsToThirtySeconds() {
+    val gate = OverBudgetReleaseGate()
+    assertTrue(gate.tryRelease(5_000L))
+    assertFalse(gate.tryRelease(5_000L + OverBudgetReleaseGate.DEFAULT_MIN_INTERVAL_MS - 1))
+    assertTrue(gate.tryRelease(5_000L + OverBudgetReleaseGate.DEFAULT_MIN_INTERVAL_MS))
+  }
+
+  @Test
+  fun overBudgetBackoffKeepsItsScopeOnEveryReport() {
+    val mb = 1024L * 1024L
+    val backoff = OverBudgetBackoff(BudgetScope.Package, initialBackoffMs = 60_000L)
+    assertEquals(BudgetScope.Package, backoff.onHit(0L, 130 * mb, 128 * mb).single().scope)
+    assertEquals(emptyList(), backoff.onHit(1_000L, 131 * mb, 128 * mb))
+    assertEquals(BudgetScope.Package, backoff.flush(60_000L)?.scope)
+    assertEquals("package", BudgetScope.Package.key)
+    assertEquals("process", BudgetScope.Process.key)
   }
 
   @Test
@@ -64,6 +114,7 @@ class CadenceMemoryTest {
     assertEquals(
       listOf(
         OverBudgetReport(
+          scope = BudgetScope.Process,
           count = 1,
           usageBytes = 130 * mb,
           peakUsageBytes = 130 * mb,
@@ -92,6 +143,7 @@ class CadenceMemoryTest {
     val flushed = backoff.flush(nowMs = 61_000L)
     assertEquals(
       OverBudgetReport(
+        scope = BudgetScope.Process,
         count = 3,
         usageBytes = 135 * mb,
         peakUsageBytes = 155 * mb,
@@ -151,6 +203,7 @@ class CadenceMemoryTest {
     assertEquals(
       listOf(
         OverBudgetReport(
+          scope = BudgetScope.Process,
           count = 1,
           usageBytes = 150 * mb,
           peakUsageBytes = 150 * mb,
@@ -158,6 +211,7 @@ class CadenceMemoryTest {
           windowSeconds = 610L,
         ),
         OverBudgetReport(
+          scope = BudgetScope.Process,
           count = 1,
           usageBytes = 135 * mb,
           peakUsageBytes = 135 * mb,
