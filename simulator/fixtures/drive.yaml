@@ -1,0 +1,17 @@
+# The OpenSwim Pro plugged into the phone by USB: its SWIM PRO drive is mounted, and its Bluetooth
+# is off, as the real headset's is while it is a USB drive (research/usb.md). The phone is
+# offline, on 40% battery.
+#   android-simulator composeApp-debug.apk --state simulator/fixtures/drive.yaml --launcher
+name: headphones plugged in
+battery: { level: 40, plugged: none }
+network: { mode: offline }
+usb:
+  - op: attach
+    vendorId: "05E3"
+    productId: "0761"
+    # As the real headset reports them (research/usb.md): a Genesys bridge with no manufacturer
+    # string, product "USB Storage", and a serial that is the firmware build tag, not per unit.
+    product: "USB Storage"
+    version: "24.02"
+    serial: "000000002402"
+    storage: { label: "SWIM PRO", uuid: "1A2B-3C4D" }

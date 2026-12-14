@@ -17,6 +17,7 @@ APK = os.environ.get(
 )
 OUT = os.environ.get("CADENCE_SIMULATOR_OUT", os.path.join(ROOT, "build/simulator"))
 POOL = os.path.join(HERE, "fixtures/pool.yaml")
+DRIVE = os.path.join(HERE, "fixtures/drive.yaml")
 HEADSET = "A4:C1:38:00:5A:02"
 FEF0 = "0000fef0-0000-1000-8000-00805f9b34fb"
 

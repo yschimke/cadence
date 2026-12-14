@@ -61,8 +61,15 @@ With the drive mounted on a Linux host, the headset did not appear in
 a BR/EDR scan and a connect from the paired host failed with *Host is
 down* (page timeout). Its Bluetooth appears to be off while it is a
 USB drive, so the phone should not expect A2DP, HFP or the `0xFEF0`
-control channel until it is unplugged. Not yet checked against a phone
-or for how long reconnecting takes after unplugging
+control channel until it is unplugged.
+
+A paired phone agrees: with the headset plugged into a Mac, it had no link
+to it. Unplugging did not turn the headset on. It stayed off until its
+power button was pressed, then reconnected as it does from any power-on
+([bluetooth.md](bluetooth.md#connecting-and-disconnecting)).
+
+Not yet recorded: the drive plugged into the phone itself, and whether
+charging without a data connection differs
 ([#824](https://github.com/yschimke/cadence/issues/824)).
 
 ## Implications for a library

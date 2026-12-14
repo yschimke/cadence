@@ -7,12 +7,13 @@ Pro over Bluetooth audio and its RFCOMM control channel, and its SWIM PRO drive 
 
 | File | What it is |
 | --- | --- |
-| `fixtures/pool.yaml` | A `--state` fixture: the OpenSwim Pro connected (A2DP/HFP, 70%, offering `0xFEF0`), the SWIM PRO drive plugged in and mounted, the phone offline on 40% battery. |
+| `fixtures/pool.yaml` | A `--state` fixture: the OpenSwim Pro connected (A2DP/HFP, 70%, offering `0xFEF0`), the phone offline on 40% battery. |
+| `fixtures/drive.yaml` | The same phone with the headphones plugged in by USB instead: the SWIM PRO drive mounted and no Bluetooth, as the real headset does it ([research/usb.md](../research/usb.md)). |
 | `fixtures/pool-headset.yaml` | The pool, with `peers/openswim.py` answering the headset's control channel, for manual runs. |
-| `peers/openswim.py` | The OpenSwim Pro's side of the `A5 5A` RFCOMM protocol: decodes what the app writes (checking each request's CRC-16/Modbus seed), acknowledges it, and records it. Used in-process by the tests, or as a simulator peer. |
+| `peers/openswim.py` | The OpenSwim Pro's side of the `A5 5A` RFCOMM protocol: decodes what the app writes (checking each request's CRC-16/Modbus seed), acknowledges it, and records it; and the headset's power button, off and on. Used in-process by the tests, or as a simulator peer. |
 | `support.py` | The shared launch: one simulator per test class, screenshots and the simulator log under `build/simulator/<scenario>/`. |
 | `test_rfcomm.py` | A renamed headset is probed (a state query) and verified; switching to MP3 and choosing the Vocal EQ each round-trip; every socket opens, writes once and closes. |
-| `test_pool.py` | The fixture's headphones and drive are shown; adding a folder opens the picker on the drive and grants it; unplugging unmounts it. One known bug is an expected failure: the headphone battery level does not follow the headset. |
+| `test_pool.py` | At the pool, the headphones are shown, and go and come back as they are turned off and on. Plugged in, the drive is shown; adding a folder opens the picker on the drive and grants it; unplugging unmounts it. One known bug is an expected failure: the headphone battery level does not follow the headset. |
 | `hosted/openswim.fixture.json`, `hosted/openswim.responders.json` | The pool as sim.coo.ee plays it, written by `hosted/generate.py` from `peers/openswim.py`: the headset connected and answering its control channel as declarative responders (no peer process runs there). See [Hosted sessions](#hosted-sessions-simcooee). |
 | `fixtures/host.yaml` | The real OpenSwim Pro and SWIM PRO drive on a Linux host, passed through by android-simulator's host bridges. See [The real headset and drive](#the-real-headset-and-drive). |
 | `test_host_passthrough.py` | The same bridges with the hardware stood in for: the headset's control channel is a TCP socket answering as `peers/openswim.py` does, and the drive is a directory in a fake sysfs. Probe, MP3 and Vocal EQ go through the bridge, which records each exchange both ways; the drive stays on the host until allowed, then is the headphones' storage at `/storage/1A2B-3C4D`, the picker grants it whole, and unplugging on the host unplugs the phone. Skipped on an android-simulator without `android_simulator.host`. |
@@ -59,9 +60,9 @@ phone instead of playing them:
   is mounted, the phone has it as a USB device (Genesys Logic `05E3:0761`, the real serial) and a
   removable volume with the drive's FAT serial as its UUID. It is mounted at `/storage/<UUID>`, as
   on a phone, and backed by the host's mount point, so what Cadence copies lands on the real
-  drive. Unmounting it on the host unplugs it from the phone. The real headset seems to drop
-  Bluetooth while it is plugged in ([research/usb.md](../research/usb.md)), so expect the headset
-  and the drive one at a time rather than together.
+  drive. Unmounting it on the host unplugs it from the phone. The real headset has no
+  Bluetooth while it is plugged in, and stays off when unplugged until its power button is pressed
+  ([research/usb.md](../research/usb.md)), so expect the headset and the drive one at a time.
 
 Nothing on your machine reaches the simulator until you allow it, once, on that machine. A
 fixture, this one included, can only ask:
