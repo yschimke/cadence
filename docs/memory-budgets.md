@@ -6,8 +6,8 @@ without budgets. `benchmarkRelease` merges the release source set and does have 
 
 | App | Perceptible | Background | Foreground | Calibrated |
 | --- | --- | --- | --- | --- |
-| Phone (`composeApp`) | 128 MB | 80 MB | none | Yes, below |
-| Phone `:notification_listener` process | 32 MB (process budget) | | | No |
+| Phone (`composeApp`) | 128 MB | 96 MB | none | Yes, below |
+| Phone `:notification_listener` process | 32 MB (process budget) | | | Checked: it uses about 3 MB |
 | Watch (`wearApp`) | 64 MB | 48 MB | none | No: the Wear OS 7.1 image runs with the memory limiter off |
 
 What the platform does with them:
@@ -24,8 +24,9 @@ What the platform does with them:
   declares both.
 - Process states: the visible UI is foreground. `PodcastPlaybackService` (`mediaPlayback`),
   `SyncForegroundService` (`dataSync`) and WorkManager's foreground service for
-  `PodcastPreparationWorker` are perceptible. Workers without a foreground service, widget
-  broadcasts, `PhoneWearCommandService` and the cached app are background.
+  `PodcastPreparationWorker` are perceptible. Workers without a foreground service (including
+  `OvernightPodcastWorker`, which Android doesn't allow one at 2:00), widget broadcasts,
+  `PhoneWearCommandService` and the cached app are background.
 
 ## What CadenceMemory does
 
@@ -100,20 +101,72 @@ What it shows:
 - **Background.** When the job's foreground service stops, the process becomes background with
   90–125 MB charged, mostly page cache. At 48 and 64 MB two of three runs swapped 7–16 MB of anon
   memory. At 80 MB, one of six runs (the three above and three more with the final build) swapped
-  2 MB. The background knee sits between 64 and 80 MB, so the budget goes
-  from 64 to **80 MB**.
+  2 MB. On these flows the knee sits between 64 and 80 MB. The overnight job, below, moved the
+  budget on to 96 MB.
 - With the final build, each job's first package callback reached the app (`CadenceMemory: over
   package budget: 1x, usage 127 MB of 128 MB`) in the same millisecond as the platform's
   `onLimitExceeded`.
 - CPU stayed within run-to-run noise (download job 2.5–3.3 s) for every candidate, and warm
   resume stayed at 31–52 ms. No run was killed.
 
-Caveats. This is one emulator and one feed. A library of many feeds decodes more artwork, but
-`BACKGROUND` clears it. The copy to the headphones over USB (`SyncForegroundService`) and
-`OvernightPodcastWorker` weren't run: the emulator has no SWIM PRO drive, and the overnight job
-needs charging and idle. Both are file I/O like the download job, so measure them on a device
-before changing the budgets again. The 32 MB `:notification_listener` budget and the watch's
-budgets are still starting points.
+### The overnight job
+
+`OvernightPodcastWorker` runs at 2:00 while charging. It called `setForeground` from there, which
+Android 12+ refuses from the background (`ForegroundServiceStartNotAllowedException`), so the job
+failed every night. It no longer asks for one, and runs as an ordinary job. (Catching the refusal
+isn't enough: WorkManager has already moved the worker to its foreground set by then, and ignores
+JobScheduler's stop requests for it.) JobScheduler gives it about ten minutes, and a stopped
+preparation resumes on the retry. It therefore runs under the
+**background** budget, in a fresh process: it refreshes the feed (2 MB of XML for Up First), then
+downloads and prepares.
+
+Three interleaved runs each: WorkManager's database cleared, the clock moved to the next 02:05, the
+job forced in a fresh process, measured for 75 s. Every run prepared all three episodes.
+
+| Background budget | Peak | Anonymous peak | `high` events | Anon refaults | File refaults | CPU |
+| --- | --- | --- | --- | --- | --- | --- |
+| none | 135–136 MB | 51–78 MB | 0 | 0–1 | 0–59 | 2.5–8.3 s |
+| 80 MB | 79 MB | 76 MB | 199–207 | 228–657 | 561–1,828 | 2.2–2.5 s |
+| **96 MB** | 93–95 MB | 25–78 MB | 111–122 | **0–1** | 793–1,962 | 2.1–5.8 s |
+
+The job holds up to 78 MB of anonymous memory, so at 80 MB the kernel had to swap some of it out
+and read it back on every run. At 96 MB it only drops file pages, as at 128 MB. CPU didn't change.
+The guide's 10–20 % headroom over 78 MB gives 86–94 MB, so the background budget goes from 80 to
+**96 MB**.
+
+### A bigger library
+
+Planet Money at ten episodes: ten covers, 4 hours, 227 MB of MP3. Two interleaved runs each, with
+the same flows as above.
+
+| Budget | Home: anonymous in the foreground | Home: after 15 s | Download: peak | Download: time | Download: CPU | Download: file refaults |
+| --- | --- | --- | --- | --- | --- | --- |
+| none | 68–73 MB | 57–63 MB | 526–542 MB | 25–62 s | 9.9–31.7 s | 1,387–6,512 |
+| 128 / 96 | 69–74 MB | 61–67 MB | 127 MB | 25–35 s | 9.4–9.9 s | 61,328–62,301 |
+
+- Ten covers take Home from about 45 to 70 MB of anonymous memory. After Home it settles at
+  57–67 MB, which 80 MB would barely cover and 96 MB does.
+- Without a budget, the 227 MB job keeps every episode in page cache: 540 MB. At 128 MB it reads
+  each episode back from storage after writing it (62,000 file refaults, about 240 MB), but it
+  took no more time or CPU than the unbudgeted runs. Network speed decides how long it takes.
+
+### `:notification_listener`
+
+With notification access granted, `NowPlayingNotificationListener`'s process cgroup has
+`memory.high` 32 MB (the process budget applies) and about 2.6 MB charged to it, all anonymous. Its
+28 MB RSS is mostly shared zygote pages, which aren't charged to it. It never came near its
+budget. Its memory also counts towards the package budget.
+
+### Tried and dropped: hard links
+
+Preparing an untouched episode copies it from `source/` to `audio/`, so the job writes it twice,
+and both copies are charged as page cache. A hard link would avoid the copy, but Android doesn't
+allow apps to create them (`avc: denied { link } ... untrusted_app ... app_data_file`). The copy
+stays.
+
+Caveats. One emulator and two feeds. The copy to the headphones over USB (`SyncForegroundService`)
+wasn't run: the emulator has no SWIM PRO drive. It's file I/O like the download job, so measure it
+on a device with the headset. The watch's budgets are still starting points.
 
 ## Repeating it
 
@@ -137,6 +190,13 @@ adb logcat -s CadenceMemory MemoryLimiter
   `CadenceMemory: over package budget ...` is the app hearing about it.
 - There is no shell getter for an app's budget, and `am memory-limiter manual` also sets
   `memory.max`, which can kill. Build one APK per candidate instead.
-- WorkManager won't force-run periodic work before it is due. To run `OvernightPodcastWorker` or
-  `CatalogRefreshWorker` on demand, turn automatic time off and move the clock with
-  `adb shell cmd alarm set-time`, then put it back.
+- WorkManager won't force-run periodic work before it is due. To run `OvernightPodcastWorker` on
+  demand: stop the app and delete `no_backup/androidx.work.workdb*` (WorkManager's state, not the
+  library), launch the app so it schedules the job, kill the process, turn automatic time off and
+  move the clock to the next 02:05 with `adb shell cmd alarm set-time`. Wait 15 s for the network,
+  then `adb shell cmd jobscheduler run -f -n androidx.work.systemjobscheduler ee.schimke.cadence
+  <job id>` (the id is in `dumpsys jobscheduler ee.schimke.cadence`). Put the clock back after.
+  Don't move it far ahead: with the clock 17 days ahead, the feed's TLS connection failed ("the
+  secure connection failed").
+- Don't `am force-stop` before forcing a job: it cancels the app's jobs.
+- The app's last status line is in `shared_prefs/podcast-widget.xml` (`status`), readable as root.

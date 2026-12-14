@@ -4,8 +4,6 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
-import android.content.pm.ServiceInfo
-import android.os.Build
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -63,27 +61,11 @@ class OvernightPodcastWorker(
         NotificationManager.IMPORTANCE_LOW,
       ),
     )
-    // Plain: WorkManager parcels this into its foreground service's Intent, and Android 17 crashes
-    // on a Remote Compose body nested there.
-    val notification =
-      CadenceNotifications.buildPlain(
-        applicationContext,
-        "podcast-preparation",
-        NotificationBody(
-          "Preparing podcasts",
-          "Cadence is preparing your podcasts while charging",
-          NotificationIcon.Process,
-          indeterminate = true,
-          contentIntent = CadenceNotifications.openApp(applicationContext),
-        ),
-      ) {
-        setOngoing(true)
-      }
-    setForeground(
-      if (Build.VERSION.SDK_INT >= 29)
-        ForegroundInfo(9012, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
-      else ForegroundInfo(9012, notification),
-    )
+    // No foreground service. At 2:00 the app is in the background, where Android 12+ refuses to
+    // start one. Don't ask and catch the refusal either: WorkManager has already moved the worker
+    // to its foreground set and taken a wake lock by then, and it then ignores JobScheduler's stop
+    // requests for it. As an ordinary job, JobScheduler can stop it (it gets about ten minutes, or
+    // until charging or the unmetered network goes), and a stopped preparation resumes on the retry.
     val controller = podcastPlatform.controller()
     val ok = controller.run {
       if (!loaded.value) load()
