@@ -113,8 +113,10 @@ What it shows:
 
 `OvernightPodcastWorker` runs at 2:00 while charging. It called `setForeground` from there, which
 Android 12+ refuses from the background (`ForegroundServiceStartNotAllowedException`), so the job
-failed every night. It now carries on as an ordinary job when that happens. JobScheduler gives it
-about ten minutes, and a stopped preparation resumes on the retry. It therefore runs under the
+failed every night. It no longer asks for one, and runs as an ordinary job. (Catching the refusal
+isn't enough: WorkManager has already moved the worker to its foreground set by then, and ignores
+JobScheduler's stop requests for it.) JobScheduler gives it about ten minutes, and a stopped
+preparation resumes on the retry. It therefore runs under the
 **background** budget, in a fresh process: it refreshes the feed (2 MB of XML for Up First), then
 downloads and prepares.
 
