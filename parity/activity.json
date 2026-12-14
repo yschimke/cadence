@@ -1,11 +1,19 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-14T10:16:20.754Z",
+  "generatedAt": "2026-12-14T10:30:39.557Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "06ccfd26da514e2520a97619703cf32d5afdd373",
+        "subject": "fix(bluetooth): follow the headset battery and ask for Bluetooth access (#832)",
+        "at": "2026-12-14T10:09:42Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "c39f39b7e4771fcec7c4fdf059e7a4f28bda4cc4",
         "subject": "fix(preview): freeze the Home status card's swimmer in previews (#831)",
@@ -475,14 +483,6 @@
         "subject": "chore(deps): update yschimke/livery action to v0.28.0 (#769)",
         "at": "2026-12-01T20:53:34Z",
         "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "6076247d6fddfe561293e61bfd5ce8ac5e65761f",
-        "subject": "ci: bump sim-publish workflow to v0.15.0 (#767)",
-        "at": "2026-12-01T20:44:38Z",
-        "author": "Yuri Schimke",
         "previewIds": [],
         "components": []
       }
