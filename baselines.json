@@ -468,7 +468,7 @@
     "functionName": "BluetoothPermissionMissingPreview",
     "module": "composeApp",
     "renderBasename": "BluetoothPermissionMissingPreview_BT_controls_permission_missing-a7ac699a.png",
-    "sha256": "272e7b74226cd7334f51c2afe3df8aa3f110fa8919c2f2fe3179df32ecfe34bc",
+    "sha256": "940c47f1c2a4508d6d45d6f670a2c236881d193786c0585155266ca3cda0d173",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt"
   },
   "composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.DeviceFilesLoadingPreview_Device files - loading": {
