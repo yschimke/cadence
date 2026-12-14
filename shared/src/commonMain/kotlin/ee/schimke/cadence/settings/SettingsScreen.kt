@@ -40,6 +40,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import ee.schimke.cadence.bluetooth.rememberBluetoothConnectPermissionLauncher
 import ee.schimke.cadence.developer.LocalDeveloperMode
 import ee.schimke.cadence.platform.CardDesign
 import ee.schimke.cadence.platform.DEFAULT_CARD_DESIGN
@@ -65,6 +66,9 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
   val developer = LocalDeveloperMode.current
   val playUpdates = LocalPlayUpdateSettings.current
   val widgetDesigns = LocalWidgetDesigns.current
+  // Nothing to do with the answer: the controls re-read the permission when the app resumes, and
+  // their screen offers it again if it was refused.
+  val requestBluetoothPermission = rememberBluetoothConnectPermissionLauncher(onResult = {})
   Surface(modifier = modifier, color = MaterialTheme.colorScheme.background) {
     LazyColumn(
       modifier =
@@ -101,7 +105,10 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
             "Play, pause and switch modes on Bluetooth headphones from Home, for headphones " +
               "that support it.",
           checked = settings.headphoneControls,
-          onCheckedChange = settings.setHeadphoneControls,
+          onCheckedChange = { enabled ->
+            settings.setHeadphoneControls(enabled)
+            if (enabled) requestBluetoothPermission()
+          },
         )
       }
       if (developer.enabled) {

@@ -269,7 +269,7 @@ private fun PermissionWarningCard(
   ) {
     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
       Text("Bluetooth permission required", fontWeight = FontWeight.SemiBold)
-      Text("Grant the BLUETOOTH_CONNECT permission to read connected device state.")
+      Text("Cadence needs Bluetooth access to find and control your headphones.")
       OutlinedButton(onClick = onRequestBluetoothPermission) { Text("Allow Bluetooth access") }
       TextButton(onClick = onOpenAppPermissionSettings) { Text("Open app permission settings") }
     }

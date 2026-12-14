@@ -4,18 +4,28 @@ import android.bluetooth.BluetoothSocket
 import java.io.EOFException
 import java.io.InputStream
 
-/** RFCOMM transport for the captured OpenSwim Pro vendor envelope. */
+/**
+ * RFCOMM transport for the captured OpenSwim Pro vendor envelope.
+ *
+ * Call [exchange] from a dispatcher appropriate for blocking I/O. If no reply arrives in time it
+ * throws and closes the socket, because that is the only way to end a blocked read.
+ */
 class AndroidShokzOpenSwimTransport(
   private val socket: BluetoothSocket,
   override val profile: RcspDeviceProfile = OpenSwimProProfile,
 ) : ShokzOpenSwimTransport {
-  override suspend fun exchange(request: ShokzOpenSwimEnvelope): ShokzOpenSwimEnvelope {
-    socket.outputStream.run {
-      write(ShokzOpenSwimCodec.encode(request))
-      flush()
-    }
-    return ShokzOpenSwimCodec.decode(readFrame(socket.inputStream))
-  }
+  override suspend fun exchange(request: ShokzOpenSwimEnvelope): ShokzOpenSwimEnvelope =
+    exchangeShokzOpenSwim(
+      request = request,
+      writeFrame = { frame ->
+        socket.outputStream.run {
+          write(frame)
+          flush()
+        }
+      },
+      readFrame = { readFrame(socket.inputStream) },
+      close = socket::close,
+    )
 
   private fun readFrame(input: InputStream): ByteArray {
     var previous = -1

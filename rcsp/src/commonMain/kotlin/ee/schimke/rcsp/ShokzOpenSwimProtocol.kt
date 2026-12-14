@@ -5,24 +5,19 @@ data class ShokzOpenSwimEnvelope(
   /** `1` for captured app requests and `0x101` for headset responses. */
   val type: UInt,
   val payload: ByteArray,
-  internal val checksumSeed: Int,
 )
 
 /**
  * Codec for the OpenSwim Pro `A5 5A` RFCOMM envelope.
  *
  * This is deliberately distinct from [RcspCodec]. Captures on firmware R_24_202520250815 show a
- * four-byte type, and a payload CRC-16/Modbus. Captured media-control requests use seed `0x86F7`;
- * Local Audio state queries use `0x7649`. Their response classes currently use `0x7649` and
- * `0xA492`, respectively.
+ * four-byte type and a payload CRC-16/MAXIM (initial value 0, inverted result). Every captured
+ * request, reply and notification fits it, at each payload length seen (40, 44, 48 and 60 bytes).
  */
 object ShokzOpenSwimCodec {
   private const val requestType = 1u
   private const val responseType = 0x101u
-  private const val requestChecksumSeed = 0x86F7
-  private const val equalizerRequestChecksumSeed = 0x742D
-  private const val mediaResponseChecksumSeed = 0x7649
-  private const val localAudioStateResponseChecksumSeed = 0xA492
+  private const val simulatorAcknowledgementSeed = 0x7649
   private const val headerSize = 12
 
   fun isRequest(envelope: ShokzOpenSwimEnvelope): Boolean = envelope.type == requestType
@@ -40,7 +35,7 @@ object ShokzOpenSwimCodec {
       frame.writeUShort(2, payloadLength + 4)
       frame.writeUInt(4, envelope.type)
       frame.writeUShort(8, payloadLength)
-      frame.writeUShort(10, crc16Modbus(envelope.payload, envelope.checksumSeed))
+      frame.writeUShort(10, checksum(envelope.payload))
       envelope.payload.copyInto(frame, destinationOffset = headerSize)
     }
   }
@@ -54,27 +49,24 @@ object ShokzOpenSwimCodec {
     require(frame.size == headerSize + payloadLength) { "OpenSwim frame is truncated" }
     val payload = frame.copyOfRange(headerSize, frame.size)
     val type = frame.readUInt(4)
-    val checksumSeed = seedFor(type, payload, frame.readUShort(10))
-    require(checksumSeed != null) { "OpenSwim payload checksum failed" }
-    return ShokzOpenSwimEnvelope(type = type, payload = payload, checksumSeed = checksumSeed)
+    require(type == requestType || type == responseType) { "Unknown OpenSwim frame type" }
+    require(isChecksumValid(type, payload, frame.readUShort(10))) {
+      "OpenSwim payload checksum failed"
+    }
+    return ShokzOpenSwimEnvelope(type = type, payload = payload)
   }
 
-  private fun seedFor(type: UInt, payload: ByteArray, checksum: Int): Int? =
-    when (type) {
-      requestType ->
-        listOf(requestChecksumSeed, equalizerRequestChecksumSeed, mediaResponseChecksumSeed)
-          .firstOrNull { crc16Modbus(payload, it) == checksum }
-      responseType ->
-        listOf(
-            mediaResponseChecksumSeed,
-            localAudioStateResponseChecksumSeed,
-            equalizerRequestChecksumSeed,
-          )
-          .firstOrNull { crc16Modbus(payload, it) == checksum }
-      else -> null
-    }
+  /**
+   * The simulator's `openswim.py` acknowledges with a 40-byte payload but the checksum seed that is
+   * only right for 44 bytes, so that form is accepted too until the simulator is corrected.
+   */
+  private fun isChecksumValid(type: UInt, payload: ByteArray, checksum: Int): Boolean =
+    checksum == checksum(payload) ||
+      (type == responseType && checksum == crc16(payload, simulatorAcknowledgementSeed))
 
-  private fun crc16Modbus(bytes: ByteArray, seed: Int): Int {
+  private fun checksum(payload: ByteArray): Int = crc16(payload, seed = 0) xor 0xFFFF
+
+  private fun crc16(bytes: ByteArray, seed: Int): Int {
     var crc = seed
     for (byte in bytes) {
       crc = crc xor byte.toInt().and(0xFF)
@@ -131,7 +123,6 @@ object ShokzOpenSwimCommandEncoder {
     return ShokzOpenSwimEnvelope(
       type = requestType,
       payload = values.toLittleEndianPayload(),
-      checksumSeed = 0x7649,
     )
   }
 
@@ -140,7 +131,6 @@ object ShokzOpenSwimCommandEncoder {
     return ShokzOpenSwimEnvelope(
       type = requestType,
       payload = values.toLittleEndianPayload(),
-      checksumSeed = 0x86F7,
     )
   }
 
@@ -150,7 +140,6 @@ object ShokzOpenSwimCommandEncoder {
     return ShokzOpenSwimEnvelope(
       type = requestType,
       payload = values.toLittleEndianPayload(),
-      checksumSeed = 0x7649,
     )
   }
 
@@ -160,7 +149,6 @@ object ShokzOpenSwimCommandEncoder {
     return ShokzOpenSwimEnvelope(
       type = requestType,
       payload = values.toLittleEndianPayload(),
-      checksumSeed = 0x742D,
     )
   }
 
