@@ -1,6 +1,25 @@
 {
   "entries": [
     {
+      "annotatedBasename": "BluetoothPermissionMissingPreview_BT_controls_permission_missing-a7ac699a.a11y.png",
+      "cleanBasename": "BluetoothPermissionMissingPreview_BT_controls_permission_missing-a7ac699a.png",
+      "findings": [
+        {
+          "boundsInScreen": "84,1953,526,1995",
+          "level": "INFO",
+          "message": "This non-clickable item's speakable text: \"Saltwater Daily \u00b7 Pocket Casts\" is identical to that of 1 other item(s).",
+          "type": "DuplicateSpeakableTextCheck",
+          "viewDescription": "android.widget.TextView"
+        }
+      ],
+      "functionName": "BluetoothPermissionMissingPreview",
+      "module": "composeApp",
+      "previewId": "ee.schimke.cadence.preview.ScreenPreviewsKt.BluetoothPermissionMissingPreview_BT controls - permission missing",
+      "rendersDir": "composeApp",
+      "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt",
+      "variant": ""
+    },
+    {
       "annotatedBasename": "HomeDownloadingPreview_Home_downloading-1b5958c7.a11y.png",
       "cleanBasename": "HomeDownloadingPreview_Home_downloading-1b5958c7.png",
       "findings": [
@@ -225,10 +244,6 @@
     {
       "module": "composeApp",
       "previewId": "ee.schimke.cadence.preview.ScreenPreviewsKt.BluetoothMp3ModePreview_BT controls - MP3 mode"
-    },
-    {
-      "module": "composeApp",
-      "previewId": "ee.schimke.cadence.preview.ScreenPreviewsKt.BluetoothPermissionMissingPreview_BT controls - permission missing"
     },
     {
       "module": "composeApp",
