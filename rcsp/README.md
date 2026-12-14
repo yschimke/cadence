@@ -41,10 +41,19 @@ The envelope is deterministic and has no observed session-authentication field:
 A5 5A | outerLength:u16le | type:u32le | payloadLength:u16le | payloadCrc:u16le | payload
 ```
 
-App requests use `type = 1`; headset replies use `type = 0x101`. Both payload checksums are
-CRC-16/Modbus, but the seed is operation-class-specific: captured media-control requests use
-`0x86F7`, simple setters and the Local Audio state query use `0x7649`, EQ writes use `0x742D`,
-media acknowledgements use `0x7649`, and Local Audio state replies use `0xA492`.
+App requests use `type = 1`; headset replies and notifications use `type = 0x101`. The payload
+checksum is CRC-16/MAXIM: the Modbus polynomial with initial value 0 and the result inverted. It
+fits every captured frame. Earlier notes describe it as CRC-16/Modbus with a seed per operation
+(`0x86F7`, `0x7649`, `0x742D`, `0xA492`), but those values depend only on the payload length (40,
+44, 48 and 60 bytes).
+
+The headset also sends notifications nobody asked for, for example each time the local track
+changes, so the first frame after a request need not be its reply. The payload's eighth word names
+the operation. A reply repeats the request's word with the high bit set (`0x40` is answered by
+`0x8040`); captured notifications leave that bit clear (`0x06`, `0x09`, `0x11`).
+`AndroidShokzOpenSwimTransport` skips other frames until the matching reply, and fails after five
+seconds. The state query is the only exchange with a captured reply checked in: that media and
+setter replies follow the same rule is still an assumption to confirm on the headset.
 
 The four verified media requests have a 40-byte, little-endian word payload:
 

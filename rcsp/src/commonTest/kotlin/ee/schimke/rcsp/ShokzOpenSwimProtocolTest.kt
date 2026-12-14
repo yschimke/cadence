@@ -89,7 +89,7 @@ class ShokzOpenSwimProtocolTest {
   }
 
   @Test
-  fun `decodes a captured headset response with its response checksum seed`() {
+  fun `decodes a captured headset notification`() {
     val response =
       "a55a3000010100002c00ec4f0100000024000000020000000400000003000000030000000400000006000000040000000400000000000000"
         .hex()
@@ -98,7 +98,7 @@ class ShokzOpenSwimProtocolTest {
   }
 
   @Test
-  fun `decodes a captured Local Audio state response with its query checksum seed`() {
+  fun `decodes a captured Local Audio state response`() {
     val response =
       "a55a4000010100003c00d211010000003400000002000000040000000200000003000000040000004080000004000000140000000100000002000000010000000400000001000000"
         .hex()
@@ -107,7 +107,7 @@ class ShokzOpenSwimProtocolTest {
   }
 
   @Test
-  fun `decodes a captured swimming equalizer response`() {
+  fun `decodes a captured swimming equalizer notification`() {
     val response =
       "a55a3400010100003000f69d010000002800000002000000040000000300000003000000040000000900000004000000080000000700000000000000"
         .hex()
