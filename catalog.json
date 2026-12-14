@@ -745,7 +745,7 @@
       "wireframe": "wireframes/devices-loaded.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 296,
+      "bodyLine": 323,
       "sourceDirectory": "composeApp",
       "sourceFunction": "DevicesScreenLoadedPreview"
     },
@@ -774,7 +774,7 @@
       "wireframe": "wireframes/devices-loading.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 315,
+      "bodyLine": 342,
       "sourceDirectory": "composeApp",
       "sourceFunction": "DevicesScreenLoadingPreview"
     },
@@ -835,7 +835,7 @@
       "wireframe": "wireframes/devices-empty.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 328,
+      "bodyLine": 355,
       "sourceDirectory": "composeApp",
       "sourceFunction": "DevicesScreenEmptyPreview"
     },
@@ -864,7 +864,7 @@
       "wireframe": "wireframes/devicefiles-loading.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 341,
+      "bodyLine": 368,
       "sourceDirectory": "composeApp",
       "sourceFunction": "DeviceFilesLoadingPreview"
     },
@@ -893,7 +893,7 @@
       "wireframe": "wireframes/devicefiles-notavailable.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 352,
+      "bodyLine": 379,
       "sourceDirectory": "composeApp",
       "sourceFunction": "DeviceFilesNotAvailablePreview"
     },
@@ -1480,7 +1480,7 @@
       "wireframe": "wireframes/bluetooth-disconnected.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 366,
+      "bodyLine": 393,
       "sourceDirectory": "composeApp",
       "sourceFunction": "BluetoothDisconnectedPreview"
     },
@@ -2030,7 +2030,7 @@
       "wireframe": "wireframes/bluetooth-connectedplaying.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 394,
+      "bodyLine": 421,
       "sourceDirectory": "composeApp",
       "sourceFunction": "BluetoothConnectedPlayingPreview"
     },
@@ -2686,7 +2686,7 @@
       "wireframe": "wireframes/bluetooth-permissionmissing.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 422,
+      "bodyLine": 449,
       "sourceDirectory": "composeApp",
       "sourceFunction": "BluetoothPermissionMissingPreview"
     },
@@ -3093,7 +3093,7 @@
       "wireframe": "wireframes/bluetooth-mp3mode.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 450,
+      "bodyLine": 477,
       "sourceDirectory": "composeApp",
       "sourceFunction": "BluetoothMp3ModePreview"
     },
@@ -3742,7 +3742,7 @@
       "wireframe": "wireframes/bluetooth-developer.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 478,
+      "bodyLine": 505,
       "sourceDirectory": "composeApp",
       "sourceFunction": "BluetoothDeveloperPreview"
     },
@@ -3872,7 +3872,7 @@
       "wireframe": "wireframes/manage-empty.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 528,
+      "bodyLine": 555,
       "sourceDirectory": "composeApp",
       "sourceFunction": "ManageEmptyPreview"
     },
@@ -4119,7 +4119,7 @@
       "wireframe": "wireframes/manage-populated.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 550,
+      "bodyLine": 577,
       "sourceDirectory": "composeApp",
       "sourceFunction": "ManagePopulatedPreview"
     },
@@ -4906,7 +4906,7 @@
       "wireframe": "wireframes/manage-refreshing.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 572,
+      "bodyLine": 599,
       "sourceDirectory": "composeApp",
       "sourceFunction": "ManageRefreshingPreview"
     },
@@ -8735,6 +8735,249 @@
       ]
     },
     {
+      "componentId": "composeApp/HomeEmptyHeadphonesPreview",
+      "images": [
+        {
+          "variant": "ideal",
+          "path": "images/composeapp-homeemptyheadphonespreview/ideal__default__compact.png",
+          "state": "default",
+          "width": 1078,
+          "height": 2362,
+          "size": "compact",
+          "livePreview": "https://preview.coo.ee/cadence/p/composeapp-homeemptyheadphonespreview__ideal__default__compact",
+          "previewId": "ee.schimke.cadence.preview.ScreenPreviewsKt.HomeEmptyHeadphonesPreview_Home___empty__headphones_connected",
+          "previewParams": {
+            "showBackground": true,
+            "device": "spec:width=411dp,height=900dp,dpi=420",
+            "widthDp": 411,
+            "heightDp": 900
+          },
+          "density": 2.625,
+          "figmaSvg": "https://preview.coo.ee/cadence/render/composeapp-homeemptyheadphonespreview__ideal__default__compact.svg"
+        }
+      ],
+      "greenlines": [
+        {
+          "kind": "a11y",
+          "severity": "info",
+          "message": "button",
+          "detail": {
+            "role": "button",
+            "bounds": {
+              "x": 572,
+              "y": 32,
+              "width": 105,
+              "height": 105
+            }
+          },
+          "bounds": {
+            "x": 572,
+            "y": 32,
+            "width": 105,
+            "height": 105
+          }
+        },
+        {
+          "kind": "a11y",
+          "severity": "info",
+          "message": "button",
+          "detail": {
+            "role": "button",
+            "bounds": {
+              "x": 698,
+              "y": 32,
+              "width": 105,
+              "height": 105
+            }
+          },
+          "bounds": {
+            "x": 698,
+            "y": 32,
+            "width": 105,
+            "height": 105
+          }
+        },
+        {
+          "kind": "a11y",
+          "severity": "info",
+          "message": "button",
+          "detail": {
+            "role": "button",
+            "bounds": {
+              "x": 824,
+              "y": 32,
+              "width": 105,
+              "height": 105
+            }
+          },
+          "bounds": {
+            "x": 824,
+            "y": 32,
+            "width": 105,
+            "height": 105
+          }
+        },
+        {
+          "kind": "a11y",
+          "severity": "info",
+          "message": "button",
+          "detail": {
+            "role": "button",
+            "bounds": {
+              "x": 950,
+              "y": 32,
+              "width": 105,
+              "height": 105
+            }
+          },
+          "bounds": {
+            "x": 950,
+            "y": 32,
+            "width": 105,
+            "height": 105
+          }
+        }
+      ],
+      "redlines": [
+        {
+          "bounds": {
+            "x": 42,
+            "y": 189,
+            "width": 992,
+            "height": 929
+          },
+          "cornerRadius": 28
+        },
+        {
+          "bounds": {
+            "x": 105,
+            "y": 252,
+            "width": 147,
+            "height": 147
+          },
+          "cornerRadius": 28
+        },
+        {
+          "bounds": {
+            "x": 53,
+            "y": 1171,
+            "width": 183,
+            "height": 63
+          },
+          "label": "Start with",
+          "padding": {
+            "start": 4,
+            "top": 0,
+            "end": 4,
+            "bottom": 0
+          }
+        },
+        {
+          "bounds": {
+            "x": 42,
+            "y": 1287,
+            "width": 992,
+            "height": 232
+          },
+          "cornerRadius": 20
+        },
+        {
+          "bounds": {
+            "x": 84,
+            "y": 1319,
+            "width": 105,
+            "height": 105
+          },
+          "cornerRadius": 20
+        },
+        {
+          "bounds": {
+            "x": 42,
+            "y": 1540,
+            "width": 992,
+            "height": 232
+          },
+          "cornerRadius": 20
+        },
+        {
+          "bounds": {
+            "x": 84,
+            "y": 1572,
+            "width": 105,
+            "height": 105
+          },
+          "cornerRadius": 20
+        },
+        {
+          "bounds": {
+            "x": 42,
+            "y": 1793,
+            "width": 992,
+            "height": 232
+          },
+          "cornerRadius": 20
+        },
+        {
+          "bounds": {
+            "x": 84,
+            "y": 1825,
+            "width": 105,
+            "height": 105
+          },
+          "cornerRadius": 20
+        },
+        {
+          "bounds": {
+            "x": 572,
+            "y": 32,
+            "width": 105,
+            "height": 105
+          },
+          "role": "Button",
+          "cornerRadius": 20
+        },
+        {
+          "bounds": {
+            "x": 698,
+            "y": 32,
+            "width": 105,
+            "height": 105
+          },
+          "role": "Button",
+          "cornerRadius": 20
+        },
+        {
+          "bounds": {
+            "x": 824,
+            "y": 32,
+            "width": 105,
+            "height": 105
+          },
+          "role": "Button",
+          "cornerRadius": 20
+        },
+        {
+          "bounds": {
+            "x": 950,
+            "y": 32,
+            "width": 105,
+            "height": 105
+          },
+          "role": "Button",
+          "cornerRadius": 20
+        }
+      ],
+      "section": ":composeApp",
+      "group": "Previews",
+      "caption": "Home — empty, headphones connected",
+      "wireframe": "wireframes/composeapp-homeemptyheadphonespreview.svg",
+      "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt",
+      "sourceModule": ":composeApp",
+      "bodyLine": 63,
+      "sourceDirectory": "composeApp",
+      "sourceFunction": "HomeEmptyHeadphonesPreview"
+    },
+    {
       "componentId": "composeApp/HomeLibraryPreview",
       "images": [
         {
@@ -9094,7 +9337,7 @@
       "wireframe": "wireframes/composeapp-homelibrarypreview.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 58,
+      "bodyLine": 85,
       "sourceDirectory": "composeApp",
       "sourceFunction": "HomeLibraryPreview"
     },
@@ -9387,7 +9630,7 @@
       "wireframe": "wireframes/composeapp-homeheadphonecontrolspreview.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 79,
+      "bodyLine": 106,
       "sourceDirectory": "composeApp",
       "sourceFunction": "HomeHeadphoneControlsPreview"
     },
@@ -9676,7 +9919,7 @@
       "wireframe": "wireframes/composeapp-homeheadphonespreview.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 96,
+      "bodyLine": 123,
       "sourceDirectory": "composeApp",
       "sourceFunction": "HomeHeadphonesPreview"
     },
@@ -9969,7 +10212,7 @@
       "wireframe": "wireframes/composeapp-homereadytocopypreview.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 114,
+      "bodyLine": 141,
       "sourceDirectory": "composeApp",
       "sourceFunction": "HomeReadyToCopyPreview"
     },
@@ -10262,7 +10505,7 @@
       "wireframe": "wireframes/composeapp-homeuptodatepreview.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 132,
+      "bodyLine": 159,
       "sourceDirectory": "composeApp",
       "sourceFunction": "HomeUpToDatePreview"
     },
@@ -10630,7 +10873,7 @@
       "wireframe": "wireframes/composeapp-homeconnectedcontrolspreview.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 150,
+      "bodyLine": 177,
       "sourceDirectory": "composeApp",
       "sourceFunction": "HomeConnectedControlsPreview"
     },
@@ -10923,7 +11166,7 @@
       "wireframe": "wireframes/composeapp-homesetupdownloadpreview.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 172,
+      "bodyLine": 199,
       "sourceDirectory": "composeApp",
       "sourceFunction": "HomeSetupDownloadPreview"
     },
@@ -11216,7 +11459,7 @@
       "wireframe": "wireframes/composeapp-homesetupprocesspreview.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 191,
+      "bodyLine": 218,
       "sourceDirectory": "composeApp",
       "sourceFunction": "HomeSetupProcessPreview"
     },
@@ -11509,7 +11752,7 @@
       "wireframe": "wireframes/composeapp-homechoosedriveprocesspreview.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 210,
+      "bodyLine": 237,
       "sourceDirectory": "composeApp",
       "sourceFunction": "HomeChooseDriveProcessPreview"
     },
@@ -11877,7 +12120,7 @@
       "wireframe": "wireframes/composeapp-homedownloadingpreview.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 230,
+      "bodyLine": 257,
       "sourceDirectory": "composeApp",
       "sourceFunction": "HomeDownloadingPreview"
     },
@@ -12314,7 +12557,7 @@
       "wireframe": "wireframes/composeapp-homedownloadfailedpreview.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 255,
+      "bodyLine": 282,
       "sourceDirectory": "composeApp",
       "sourceFunction": "HomeDownloadFailedPreview"
     },
@@ -12767,7 +13010,7 @@
       "wireframe": "wireframes/composeapp-homefreshpreview.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 281,
+      "bodyLine": 308,
       "sourceDirectory": "composeApp",
       "sourceFunction": "HomeFreshPreview"
     },
@@ -12901,7 +13144,7 @@
       "wireframe": "wireframes/composeapp-settingspreview.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 597,
+      "bodyLine": 624,
       "sourceDirectory": "composeApp",
       "sourceFunction": "SettingsPreview"
     },
@@ -13083,7 +13326,7 @@
       "wireframe": "wireframes/composeapp-settingsdeveloperpreview.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 615,
+      "bodyLine": 642,
       "sourceDirectory": "composeApp",
       "sourceFunction": "SettingsDeveloperPreview"
     },
@@ -17853,7 +18096,7 @@
     "ee.schimke.cadence (CadenceTheme)"
   ],
   "renderer": "compose-preview 2.79.0",
-  "generatedAt": "2026-12-14T10:30:34.668Z",
+  "generatedAt": "2026-12-14T10:45:54.972Z",
   "failures": [
     {
       "id": "render-failed--googleoauthactivity--activity-googleoauthactivity",
@@ -17925,7 +18168,7 @@
   "componentsFile": "components.json",
   "source": {
     "repo": "yschimke/cadence",
-    "ref": "06ccfd26da514e2520a97619703cf32d5afdd373",
+    "ref": "a12d40dd808903639d9ee3a2d61a66188032e913",
     "module": ""
   }
 }

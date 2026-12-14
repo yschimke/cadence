@@ -208,6 +208,11 @@
                     "group": null
                 },
                 {
+                    "previewId": "ee.schimke.cadence.preview.ScreenPreviewsKt.HomeEmptyHeadphonesPreview_Home___empty__headphones_connected",
+                    "componentId": null,
+                    "group": null
+                },
+                {
                     "previewId": "ee.schimke.cadence.preview.ScreenPreviewsKt.HomeEmptyPreview_Home___empty",
                     "componentId": null,
                     "group": null

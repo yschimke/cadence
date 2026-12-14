@@ -38,11 +38,11 @@ customising the live render are two ends of one workflow.
 
 | | |
 | --- | --- |
-| Components | **107** |
-| Rendered images (PNG) | **119** |
-| Editable wireframes (SVG) | **81** |
-| Editable design vectors (figma-svg) | **81** |
-| Components with a11y greenlines | **48** |
+| Components | **108** |
+| Rendered images (PNG) | **120** |
+| Editable wireframes (SVG) | **82** |
+| Editable design vectors (figma-svg) | **82** |
+| Components with a11y greenlines | **49** |
 | Library | `androidx.compose.material3:material3`<br>`ee.schimke.cadence (CadenceTheme)` |
 | Renderer | compose-preview 2.79.0 |
 | Schema | `design-parity-catalog/v1` |
@@ -52,7 +52,7 @@ customising the live render are two ends of one workflow.
 
 | Group | Count |
 | --- | ---: |
-| Previews | 76 |
+| Previews | 77 |
 | Play Store | 9 |
 | Bluetooth | 5 |
 | Launcher widgets | 4 |
