@@ -21,7 +21,7 @@ Pro over Bluetooth audio and its RFCOMM control channel, and its SWIM PRO drive 
 ## Run
 
 ```bash
-pip install "git+https://github.com/yschimke/android-simulator@v1.4.0#subdirectory=clients/python"
+pip install "git+https://github.com/yschimke/android-simulator@v1.5.0#subdirectory=clients/python"
 ./gradlew :composeApp:assembleDebug
 export ANDROID_HOME=...                      # an SDK with platforms/android-36
 export COMPOSE_PREVIEW_SIMULATOR_JAVA=...    # a JDK 21+
@@ -33,7 +33,7 @@ python3 -m unittest discover -s simulator -p 'test_*.py' -v
 `build/simulator`. They need android-simulator 0.7.0 or newer: Bluetooth audio, USB storage,
 RFCOMM and the Python client came in 0.6.0, the failure capture (`android_simulator.testing`)
 in 0.7.0, and the host bridges `test_host_passthrough.py` uses (`android_simulator.host`) in 1.4.0;
-CI runs 1.4.0.
+CI runs 1.5.0.
 
 A manual run with the headphones answering:
 
