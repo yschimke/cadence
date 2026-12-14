@@ -58,7 +58,9 @@ phone instead of playing them:
   is mounted, the phone has it as a USB device (Genesys Logic `05E3:0761`, the real serial) and a
   removable volume with the drive's FAT serial as its UUID. It is mounted at `/storage/<UUID>`, as
   on a phone, and backed by the host's mount point, so what Cadence copies lands on the real
-  drive. Unmounting it on the host unplugs it from the phone.
+  drive. Unmounting it on the host unplugs it from the phone. The real headset seems to drop
+  Bluetooth while it is plugged in ([research/usb.md](../research/usb.md)), so expect the headset
+  and the drive one at a time rather than together.
 
 Nothing on your machine reaches the simulator until you allow it, once, on that machine. A
 fixture, this one included, can only ask:
