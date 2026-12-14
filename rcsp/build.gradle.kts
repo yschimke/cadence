@@ -19,5 +19,8 @@ kotlin {
 
   jvm("desktop")
 
-  sourceSets { commonTest.dependencies { implementation(libs.kotlin.test) } }
+  sourceSets {
+    commonMain.dependencies { implementation(libs.kotlinx.coroutines.core) }
+    commonTest.dependencies { implementation(libs.kotlin.test) }
+  }
 }
