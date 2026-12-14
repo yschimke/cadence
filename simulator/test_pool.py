@@ -36,10 +36,7 @@ class PoolTest(SimulatorTestCase):
         self.assertIn(HEADSET, texts)
         self.assertTrue(any(t.startswith("70%") for t in texts), texts)
 
-    @unittest.expectedFailure
     def test_1c_headphone_battery_level_follows_the_headset(self):
-        # Known bug: Cadence has no BATTERY_LEVEL_CHANGED receiver, so the level stays at 70%.
-        # Drop expectedFailure once it updates.
         sim = self.sim
         sim.cmd("bluetooth", op="battery", address=HEADSET, level=55)
         try:

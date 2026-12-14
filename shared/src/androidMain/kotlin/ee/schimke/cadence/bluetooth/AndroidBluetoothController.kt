@@ -933,6 +933,8 @@ class AndroidBluetoothController(
         addAction(BluetoothA2dp.ACTION_CONNECTION_STATE_CHANGED)
         addAction(BluetoothHeadset.ACTION_CONNECTION_STATE_CHANGED)
         addAction(BluetoothLeAudio.ACTION_LE_AUDIO_CONNECTION_STATE_CHANGED)
+        // The level arrives after the headset connects, so the connection events miss it.
+        addAction(BatteryLevelChangedAction)
       }
     ContextCompat.registerReceiver(
       applicationContext,
@@ -1143,6 +1145,11 @@ internal fun BluetoothDevice.toBluetoothCandidate(
 }
 
 private const val HeadsetModePrefsName = "headset-mode"
+
+/** `BluetoothDevice.ACTION_BATTERY_LEVEL_CHANGED`, which the SDK hides as it does the level. */
+private const val BatteryLevelChangedAction =
+  "android.bluetooth.device.action.BATTERY_LEVEL_CHANGED"
+
 private const val DeviceFilterPrefKey = "device_filter"
 private const val VerifiedOpenSwimPrefKey = "verified_openswim"
 private const val OpenSwimProbeTimeoutMs = 2_500L
