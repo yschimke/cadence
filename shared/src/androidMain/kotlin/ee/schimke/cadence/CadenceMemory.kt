@@ -12,12 +12,31 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.HandlerThread
+import android.os.Looper
 import android.os.SystemClock
+import android.util.Log
 import androidx.annotation.RequiresApi
 import coil3.SingletonImageLoader
+import coil3.memory.MemoryCache
 import ee.schimke.cadence.platform.Analytics
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
+
+/**
+ * Which [MemoryBudgetManager] budget a callback came from. Manifest `<memory-budget>` clauses under
+ * `<application>` set the **package** budget (the UID cgroup's `memory.high`); a clause under
+ * `<processes>`, a runtime `setProcessBudgetBytes` or `am memory-limiter manual -p` sets a
+ * **process** budget. Each has its own listener, so [CadenceMemory] registers both: with only the
+ * process listener, the release manifest's budgets never reach the caches.
+ */
+enum class BudgetScope {
+  Package,
+  Process;
+
+  /** Analytics value: `package` or `process`. */
+  val key: String
+    get() = name.lowercase()
+}
 
 /**
  * One reported window of [MemoryBudgetManager] over-budget callbacks: the first hit in a burst
@@ -26,6 +45,7 @@ import java.util.concurrent.atomic.AtomicInteger
  * analytics.
  */
 data class OverBudgetReport(
+  val scope: BudgetScope,
   val count: Int,
   val usageBytes: Long,
   val peakUsageBytes: Long,
@@ -46,10 +66,11 @@ data class OverBudgetReport(
 
 /**
  * Exponential-backoff aggregator for repeated over-budget callbacks (which Android may fire up to
- * once per second while over budget). Callers own threading (invoked on the dedicated budget
- * `HandlerThread`).
+ * once per second while over budget), one per [BudgetScope]. Callers own threading (invoked on the
+ * dedicated budget `HandlerThread`).
  */
 class OverBudgetBackoff(
+  private val scope: BudgetScope = BudgetScope.Process,
   private val initialBackoffMs: Long = DEFAULT_INITIAL_BACKOFF_MS,
   private val maxBackoffMs: Long = DEFAULT_MAX_BACKOFF_MS,
   private val resetAfterMs: Long = DEFAULT_RESET_AFTER_MS,
@@ -68,6 +89,7 @@ class OverBudgetBackoff(
       if (pendingCount > 0 && lastEmitMs != UNSET) {
         reports +=
           OverBudgetReport(
+            scope = scope,
             count = pendingCount,
             usageBytes = lastUsageBytes,
             peakUsageBytes = pendingPeakUsageBytes,
@@ -82,6 +104,7 @@ class OverBudgetBackoff(
       pendingPeakUsageBytes = -1L
       reports +=
         OverBudgetReport(
+          scope = scope,
           count = 1,
           usageBytes = usageBytes,
           peakUsageBytes = usageBytes,
@@ -103,6 +126,7 @@ class OverBudgetBackoff(
 
     val report =
       OverBudgetReport(
+        scope = scope,
         count = pendingCount + 1,
         usageBytes = usageBytes,
         peakUsageBytes = maxOf(pendingPeakUsageBytes, usageBytes),
@@ -127,6 +151,7 @@ class OverBudgetBackoff(
     val elapsedSinceEmit = (nowMs - lastEmitMs).coerceAtLeast(0L)
     val report =
       OverBudgetReport(
+        scope = scope,
         count = pendingCount,
         usageBytes = lastUsageBytes,
         peakUsageBytes = pendingPeakUsageBytes,
@@ -151,19 +176,68 @@ class OverBudgetBackoff(
 }
 
 /**
- * Releases rebuildable UI caches (decoded podcast artwork in Coil's memory cache) when the UI
- * leaves the screen, when the system sends trim callbacks (including Android 18's app-scoped
+ * Gates the release an over-budget callback triggers. Android calls back up to once a second while
+ * the app stays over budget (the 37.2 Canary and Android 18 Beta 1 hold the budget and keep calling
+ * rather than raising it); once the caches are empty, releasing again only throws away what the
+ * next frames decoded. A release runs at most once per [minIntervalMs], across both
+ * [BudgetScope]s; the callbacks in between are still reported. Callers own threading (the budget
+ * `HandlerThread`).
+ */
+class OverBudgetReleaseGate(private val minIntervalMs: Long = DEFAULT_MIN_INTERVAL_MS) {
+  private var lastReleaseMs: Long = UNSET
+
+  /** True when a release should run at [nowMs], recording it. */
+  fun tryRelease(nowMs: Long): Boolean {
+    if (lastReleaseMs != UNSET && nowMs - lastReleaseMs < minIntervalMs) return false
+    lastReleaseMs = nowMs
+    return true
+  }
+
+  companion object {
+    const val DEFAULT_MIN_INTERVAL_MS: Long = 30_000L
+    private const val UNSET: Long = Long.MIN_VALUE
+  }
+}
+
+/** What [CadenceMemory] does with its rebuildable caches for a trim level. */
+enum class MemoryTrim {
+  /** Keep everything. */
+  None,
+
+  /** Keep about half: the UI is out of view, or the running process is under soft pressure. */
+  Shrink,
+
+  /** Drop everything: the process is in the background LRU list, critical, or over budget. */
+  Release,
+}
+
+/**
+ * Gives back rebuildable UI caches (decoded podcast artwork in Coil's memory cache) when the system
+ * asks: trim callbacks (including Android 18's app-scoped
  * [ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW] / [ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL]),
- * or when [MemoryBudgetManager] reports the process is over budget on Android 17 QPR2+.
+ * or [MemoryBudgetManager] reporting the package or the process over budget on Android 17 QPR2+.
  *
- * Clearing on the last Activity's `onStop` is essential because Android does not dispatch
- * `TRIM_MEMORY_UI_HIDDEN` while `PodcastPlaybackService` (`mediaPlayback`), `SyncForegroundService`
- * (`dataSync`), or WorkManager's foreground worker keeps the main process elevated.
+ * - [ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN] or [ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW]:
+ *   [MemoryTrim.Shrink], so a brief app switch comes back to the artwork it left without
+ *   re-decoding all of it.
+ * - [ComponentCallbacks2.TRIM_MEMORY_BACKGROUND] and above,
+ *   [ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL], `onLowMemory`, or an over-budget callback:
+ *   [MemoryTrim.Release]. Over-budget releases go through [OverBudgetReleaseGate].
+ *
+ * Android does not send `TRIM_MEMORY_UI_HIDDEN` while `PodcastPlaybackService` (`mediaPlayback`),
+ * `SyncForegroundService` (`dataSync`) or WorkManager's foreground worker keeps the process
+ * elevated. So when the last Activity stops and no `UI_HIDDEN` (or stronger) trim has followed
+ * within [HIDDEN_FALLBACK_MS], the caches are released anyway. Waiting rather than releasing on
+ * every stop keeps brief switches warm.
  */
 object CadenceMemory {
   private const val PREFS_NAME = "cadence_exit_diagnostics"
   private const val KEY_LAST_TIMESTAMP = "last_reported_timestamp"
   private const val MAX_EXITS = 5
+  private const val TAG = "CadenceMemory"
+
+  /** How long after the last Activity stops to wait for `UI_HIDDEN` before releasing anyway. */
+  const val HIDDEN_FALLBACK_MS: Long = 10_000L
 
   // Stable integer values from Android 17 QPR2 (SDK 37.2) ApplicationExitInfo.
   const val REASON_MEMORY_LIMITER: Int = 17
@@ -172,22 +246,32 @@ object CadenceMemory {
   private val installed = AtomicBoolean()
   private val startedActivities = AtomicInteger()
   private val uiHasStarted = AtomicBoolean()
+  private val hiddenTrimSinceStop = AtomicBoolean()
 
   fun install(application: Application) {
     if (!installed.compareAndSet(false, true)) return
     val app = application.applicationContext
+    val mainHandler = Handler(Looper.getMainLooper())
+    val hiddenFallback = Runnable {
+      if (startedActivities.get() == 0 && !hiddenTrimSinceStop.get()) {
+        applyTrim(app, MemoryTrim.Release)
+      }
+    }
 
     application.registerActivityLifecycleCallbacks(
       object : Application.ActivityLifecycleCallbacks {
         override fun onActivityStarted(activity: Activity) {
           uiHasStarted.set(true)
           startedActivities.incrementAndGet()
+          mainHandler.removeCallbacks(hiddenFallback)
         }
 
         override fun onActivityStopped(activity: Activity) {
           val remaining = startedActivities.decrementAndGet().coerceAtLeast(0)
           if (remaining == 0 && !activity.isChangingConfigurations) {
-            clearUiCaches(app)
+            hiddenTrimSinceStop.set(false)
+            mainHandler.removeCallbacks(hiddenFallback)
+            mainHandler.postDelayed(hiddenFallback, HIDDEN_FALLBACK_MS)
           }
         }
 
@@ -206,14 +290,15 @@ object CadenceMemory {
     app.registerComponentCallbacks(
       object : ComponentCallbacks2 {
         override fun onTrimMemory(level: Int) {
-          if (shouldTrimMemory(level)) clearUiCaches(app)
+          if (level >= ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) hiddenTrimSinceStop.set(true)
+          applyTrim(app, trimFor(level))
         }
 
         override fun onConfigurationChanged(newConfig: Configuration) = Unit
 
         @Deprecated("Deprecated in Java")
         override fun onLowMemory() {
-          clearUiCaches(app)
+          applyTrim(app, MemoryTrim.Release)
         }
       },
     )
@@ -222,47 +307,90 @@ object CadenceMemory {
       Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA &&
         Build.VERSION.SDK_INT_FULL >= Build.VERSION_CODES_FULL.CINNAMON_BUN_2
     ) {
-      runCatching { installMemoryBudgetListener(app) }
+      runCatching { installMemoryBudgetListeners(app) }
     }
   }
 
   @RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN_2)
-  private fun installMemoryBudgetListener(context: Context) {
+  private fun installMemoryBudgetListeners(context: Context) {
     val manager = context.getSystemService(MemoryBudgetManager::class.java) ?: return
     val thread = HandlerThread("CadenceMemoryBudget").apply { start() }
     val handler = Handler(thread.looper)
-    val backoff = OverBudgetBackoff()
+    val gate = OverBudgetReleaseGate()
+    val onBreach = {
+      if (gate.tryRelease(SystemClock.elapsedRealtime())) applyTrim(context, MemoryTrim.Release)
+    }
+    // The release manifest's <application> clauses: the package budget.
+    listenForBudget(
+      handler,
+      OverBudgetBackoff(BudgetScope.Package),
+      register = manager::registerPackageOverBudgetListener,
+      usageBytes = { manager.packageCurrentUsageBytes },
+      onBreach = onBreach,
+    )
+    // Runtime and `am memory-limiter manual -p` budgets: this process's.
+    listenForBudget(
+      handler,
+      OverBudgetBackoff(BudgetScope.Process),
+      register = manager::registerProcessOverBudgetListener,
+      usageBytes = { manager.processCurrentUsageBytes },
+      onBreach = onBreach,
+    )
+  }
+
+  @RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN_2)
+  private fun listenForBudget(
+    handler: Handler,
+    backoff: OverBudgetBackoff,
+    register: (Looper, MemoryBudgetManager.OnOverBudgetListener) -> Unit,
+    usageBytes: () -> Long,
+    onBreach: () -> Unit,
+  ) {
     var flushScheduled = false
     val flushRunnable = Runnable {
       flushScheduled = false
       backoff.flush(SystemClock.elapsedRealtime())?.let(::logOverBudget)
     }
-    manager.registerProcessOverBudgetListener(thread.looper) { budgetBytes ->
-      clearUiCaches(context)
-      val usageBytes = runCatching { manager.processCurrentUsageBytes }.getOrDefault(-1L)
-      val nowMs = SystemClock.elapsedRealtime()
-      val reports = backoff.onHit(nowMs, usageBytes, budgetBytes)
-      if (reports.isNotEmpty()) {
-        if (flushScheduled) {
-          handler.removeCallbacks(flushRunnable)
-          flushScheduled = false
-        }
-        reports.forEach(::logOverBudget)
-      } else if (!flushScheduled) {
-        val delayMs = backoff.flushDelayMs(nowMs)
-        if (delayMs > 0L) {
-          flushScheduled = true
-          handler.postDelayed(flushRunnable, delayMs)
+    // Register from the listener's own thread, inside runCatching: a failure there (no per-app
+    // memory cgroup, say) leaves the app without the listener instead of killing the budget thread.
+    handler.post {
+      runCatching {
+        register(handler.looper) { budgetBytes ->
+          onBreach()
+          val usage = runCatching(usageBytes).getOrDefault(-1L)
+          val nowMs = SystemClock.elapsedRealtime()
+          val reports = backoff.onHit(nowMs, usage, budgetBytes)
+          if (reports.isNotEmpty()) {
+            if (flushScheduled) {
+              handler.removeCallbacks(flushRunnable)
+              flushScheduled = false
+            }
+            reports.forEach(::logOverBudget)
+          } else if (!flushScheduled) {
+            val delayMs = backoff.flushDelayMs(nowMs)
+            if (delayMs > 0L) {
+              flushScheduled = true
+              handler.postDelayed(flushRunnable, delayMs)
+            }
+          }
         }
       }
     }
   }
 
   private fun logOverBudget(report: OverBudgetReport) {
+    // One line per reported window (already backed off), so a local build without Firebase still
+    // shows the callback reached the app: `adb logcat -s CadenceMemory`.
+    Log.i(
+      TAG,
+      "over ${report.scope.key} budget: ${report.count}x, usage ${report.usageMb} MB " +
+        "(peak ${report.peakUsageMb}) of ${report.budgetMb} MB over ${report.windowSeconds} s",
+    )
     runCatching {
       Analytics.current.event(
         "memory_over_budget",
         mapOf(
+          "scope" to report.scope.key,
           "count" to report.count.toLong(),
           "usage_mb" to report.usageMb,
           "peak_usage_mb" to report.peakUsageMb,
@@ -273,15 +401,36 @@ object CadenceMemory {
     }
   }
 
-  fun clearUiCaches(context: Context) {
-    if (!uiHasStarted.get()) return
-    runCatching { SingletonImageLoader.get(context).memoryCache?.clear() }
+  /** What to do with the caches for an `onTrimMemory` [level]. */
+  fun trimFor(level: Int): MemoryTrim =
+    when {
+      level >= ComponentCallbacks2.TRIM_MEMORY_BACKGROUND ||
+        level == ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL -> MemoryTrim.Release
+      level >= ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN ||
+        level == ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW -> MemoryTrim.Shrink
+      else -> MemoryTrim.None
+    }
+
+  /**
+   * Applies [trim] to Coil's memory cache. A process whose UI never started (widgets, workers,
+   * services) has decoded no artwork, so it isn't made to create the image loader just to empty it.
+   */
+  fun applyTrim(context: Context, trim: MemoryTrim) {
+    if (trim == MemoryTrim.None || !uiHasStarted.get()) return
+    runCatching { SingletonImageLoader.get(context).memoryCache?.let { trimCache(it, trim) } }
   }
 
-  fun shouldTrimMemory(level: Int): Boolean =
-    level >= ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN ||
-      level == ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW ||
-      level == ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL
+  /**
+   * [MemoryTrim.Shrink] keeps about half of what [cache] holds now (not half its capacity, which
+   * frees nothing while the cache is less than half full); [MemoryTrim.Release] empties it.
+   */
+  fun trimCache(cache: MemoryCache, trim: MemoryTrim) {
+    when (trim) {
+      MemoryTrim.Shrink -> cache.trimToSize(cache.size / 2)
+      MemoryTrim.Release -> cache.clear()
+      MemoryTrim.None -> Unit
+    }
+  }
 
   /**
    * Reads [ActivityManager.getHistoricalProcessExitReasons] on a background thread and logs each

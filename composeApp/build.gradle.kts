@@ -166,6 +166,7 @@ dependencies {
   // Multiplatform creation API (livery-capture-cmp), as documents the launcher's player reads,
   // and checks the committed ones. Robolectric is for the icons' paths and the platform's player.
   testImplementation(libs.robolectric)
+  testImplementation(libs.coil.compose)
   testImplementation(libs.livery.instantiate)
   // Captures the widget's templates and keeps their catalog files current.
   testImplementation(libs.livery.capture.cmp)
