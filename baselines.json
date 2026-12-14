@@ -543,6 +543,14 @@
     "sha256": "aadcf692ef7db79d789bb6b61604914967019b212b5e9d5c0b03ed16f353c438",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt"
   },
+  "composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeEmptyHeadphonesPreview_Home \u2014 empty, headphones connected": {
+    "captureLabel": "",
+    "functionName": "HomeEmptyHeadphonesPreview",
+    "module": "composeApp",
+    "renderBasename": "HomeEmptyHeadphonesPreview_Home_empty_headphones_connected-c32f4e68.png",
+    "sha256": "ba4d7152ca4fafd376d58d4e1a5c3d4eb0b8f129a6b5fade7ab070ed2c6f4660",
+    "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt"
+  },
   "composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeEmptyPreview_Home \u2014 empty": {
     "captureLabel": "",
     "functionName": "HomeEmptyPreview",

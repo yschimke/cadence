@@ -74,6 +74,7 @@ Auto-generated from `main`. Browse inline or compare against PR branches.
 | `HomeConnectedControlsPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/HomeConnectedControlsPreview_Home_headphones_and_controls-d527acc7.png" width="150" /> |
 | `HomeDownloadFailedPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/HomeDownloadFailedPreview_Home_download_failed-c8141de9.png" width="150" /> |
 | `HomeDownloadingPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/HomeDownloadingPreview_Home_downloading-1b5958c7.png" width="150" /> |
+| `HomeEmptyHeadphonesPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/HomeEmptyHeadphonesPreview_Home_empty_headphones_connected-c32f4e68.png" width="150" /> |
 | `HomeEmptyPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/HomeEmptyPreview_Home_empty-571e68af.png" width="150" /> |
 | `HomeFreshPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/HomeFreshPreview_Home_new_releases-638a4962.png" width="150" /> |
 | `HomeHeadphoneControlsPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/HomeHeadphoneControlsPreview_Home_headphone_controls-dc41f7aa.png" width="150" /> |
