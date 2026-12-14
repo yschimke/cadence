@@ -503,7 +503,9 @@ private fun LibraryTopBar(
       TopBarAction(Icons.Filled.Source, "Manage sources", actions.onManageSources)
       TopBarAction(Icons.Filled.SdStorage, "Storage", actions.onFileExplorer)
       TopBarAction(Icons.Filled.Settings, "Settings", actions.onSettings)
-      if (empty && headphoneControls(state) && state.bluetooth.connectedDevice == null)
+      // The welcome screen has no status card to carry these, whether or not a headset is
+      // connected.
+      if (empty && headphoneControls(state))
         TopBarAction(Icons.Filled.Bluetooth, "Bluetooth controls", actions.onBluetoothControls)
     }
   }

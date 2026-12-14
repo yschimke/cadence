@@ -61,6 +61,8 @@ class PoolTest(SimulatorTestCase):
         sim.wait_for("OpenSwim Pro")
         self.shot("headphones-on-again")
         sim.back()
+        # With no sources and the headset connected, Home still has the way back in.
+        sim.wait_for("Bluetooth controls")
         self.assertNoAppErrors()
 
 
