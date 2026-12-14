@@ -2,18 +2,31 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!--
       Release-only soft memory budgets (Android 17 QPR2 / SDK 37.2+, ignored on older versions).
-      Foreground stays unconstrained so visible UI never hits synchronous reclaim; perceptible and
-      background states cover PodcastPlaybackService, SyncForegroundService, and WorkManager jobs
-      and activate CadenceMemory's MemoryBudgetManager listener.
+      Clauses under <application> are the package budget: the UID cgroup's memory.high, shared by
+      every process of the app. Going over makes the system reclaim and swap; it never kills.
+      CadenceMemory's package over-budget listener releases Coil's artwork cache.
+
+      Foreground stays unconstrained so visible UI never hits synchronous reclaim.
+
+      Calibrated on the Android 18 Beta 1 emulator (docs/memory-budgets.md) with a real podcast
+      feed: return from Home, a three-episode download-and-prepare job, and playback.
+      - perceptible 128 MB: PodcastPlaybackService (mediaPlayback), the preparation worker's
+        dataSync foreground service, SyncForegroundService. Anonymous memory stays at 40-61 MB; the
+        rest is the episodes the job writes and reads back. At 96 MB the job re-reads 1,600-10,800
+        file pages, at 64 MB 14,600-19,300; at 128 MB it matches the unbudgeted runs.
+      - background 80 MB: cached after Home, workers, widget broadcasts, and the preparation job's
+        tail once its foreground service stops. At 48 and 64 MB that tail swapped 7-16 MB of
+        anonymous memory in two of three runs; at 80 MB one of six runs swapped 2 MB.
     -->
     <application>
         <memory-budget
             android:maxMb="128"
             android:state="perceptible" />
         <memory-budget
-            android:maxMb="64"
+            android:maxMb="80"
             android:state="background" />
         <processes>
+            <!-- A process budget for the lean notification-listener process (not calibrated). -->
             <process android:process=":notification_listener">
                 <memory-budget android:maxMb="32" />
             </process>
