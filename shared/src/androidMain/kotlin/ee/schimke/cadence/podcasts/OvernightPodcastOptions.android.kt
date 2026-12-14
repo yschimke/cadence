@@ -1,5 +1,6 @@
 package ee.schimke.cadence.podcasts
 
+import android.app.ForegroundServiceStartNotAllowedException
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -79,11 +80,16 @@ class OvernightPodcastWorker(
       ) {
         setOngoing(true)
       }
-    setForeground(
-      if (Build.VERSION.SDK_INT >= 29)
-        ForegroundInfo(9012, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
-      else ForegroundInfo(9012, notification),
-    )
+    // At 2:00 the app is in the background, and Android 12+ refuses to start a foreground service
+    // from there, which used to fail the whole run. Carry on as an ordinary job instead:
+    // JobScheduler gives it about ten minutes, and a stopped preparation resumes on the retry.
+    try {
+      setForeground(
+        if (Build.VERSION.SDK_INT >= 29)
+          ForegroundInfo(9012, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
+        else ForegroundInfo(9012, notification),
+      )
+    } catch (_: ForegroundServiceStartNotAllowedException) {}
     val controller = podcastPlatform.controller()
     val ok = controller.run {
       if (!loaded.value) load()
