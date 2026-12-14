@@ -1,11 +1,19 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-14T09:57:46.690Z",
+  "generatedAt": "2026-12-14T10:16:20.754Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "c39f39b7e4771fcec7c4fdf059e7a4f28bda4cc4",
+        "subject": "fix(preview): freeze the Home status card's swimmer in previews (#831)",
+        "at": "2026-12-14T10:03:19Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "614ecbd2baf79f65addcdd3438467431f22f8be8",
         "subject": "fix(rcsp): match OpenSwim replies to their request (#829)",
@@ -474,14 +482,6 @@
         "sha": "6076247d6fddfe561293e61bfd5ce8ac5e65761f",
         "subject": "ci: bump sim-publish workflow to v0.15.0 (#767)",
         "at": "2026-12-01T20:44:38Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "738b46088ef6986b814ae0c85fe95296ff4a0e85",
-        "subject": "ci: trigger sim-publish from sticky PR comment checkbox (#763)",
-        "at": "2026-12-01T19:08:55Z",
         "author": "Yuri Schimke",
         "previewIds": [],
         "components": []
