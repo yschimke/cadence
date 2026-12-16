@@ -14,7 +14,8 @@ data class NewEpisodesNotice(
 /** Lines the notification body shows (Android's custom body keeps three). */
 private const val MAX_LINES = 3
 
-private const val MAX_LINE = 48
+/** About one 13sp line at 1.3× font scale on a phone, so an entry never wraps into the footer. */
+private const val MAX_LINE = 34
 
 /**
  * The note for [state], or null when there is nothing to say: no episode is waiting to be added to
