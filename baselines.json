@@ -180,7 +180,7 @@
     "functionName": "NotificationReadyPreview",
     "module": "composeApp",
     "renderBasename": "NotificationReadyPreview_Notification_ready-5114e7a0.png",
-    "sha256": "b9abbdc1ec270e5bac3bc392cccd901a7ecdc70258fdb73229a776467dfdf7bf",
+    "sha256": "9d20c478b1d839b9dd5d48920f1c84010cc18747f2399ad45b9c8f9e16ca4fba",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/NotificationPreviews.kt"
   },
   "composeApp/ee.schimke.cadence.preview.NotificationPreviewsKt.NotificationSyncingPreview_Notification \u00b7 syncing \u00b7 light": {
