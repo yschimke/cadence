@@ -66,13 +66,13 @@ internal fun NotificationSyncingPreview() {
   )
 }
 
-@Preview(name = "Notification · ready", widthDp = 360, heightDp = 48)
+@Preview(name = "Notification · ready", widthDp = 360, heightDp = 88)
 @Composable
 internal fun NotificationReadyPreview() {
   NotificationBodyPreview(
     NotificationBody(
-      "3 episodes ready",
-      "Plug in your headphones to copy them",
+      "4 new episodes ready · 2h 15m",
+      "The Daily: The week in review\nHard Fork: AI agents at work\nand 2 more",
       NotificationIcon.Done,
     ),
   )

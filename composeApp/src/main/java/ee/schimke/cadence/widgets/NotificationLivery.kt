@@ -144,8 +144,14 @@ internal fun notificationBodyHeightDp(
   // character per 6.5sp.
   val textWidthDp = (screenWidthDp - 120).coerceAtLeast(NotificationTemplate.MIN_WIDTH_DP - 40)
   val perLine = (textWidthDp / (6.5f * scale)).toInt().coerceAtLeast(12)
+  // Each explicit line wraps on its own (the morning note lists one episode per line).
   val textLines =
-    if (body.text.isBlank()) 0 else ((body.text.length + perLine - 1) / perLine).coerceIn(1, 3)
+    if (body.text.isBlank()) 0
+    else
+      body.text
+        .lines()
+        .sumOf { ((it.length + perLine - 1) / perLine).coerceAtLeast(1) }
+        .coerceIn(1, 3)
   // Padding, a 15sp title, the 2dp gap, the 13sp lines, and a little slack for descenders.
   val textHeight = 8 + 21 * scale + 2 + textLines * 18 * scale + 4
   val progressHeight = if (body.progress != null) 8 + NotificationTemplate.LANE_HEIGHT_DP else 0
