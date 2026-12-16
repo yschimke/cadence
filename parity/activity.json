@@ -1,11 +1,35 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-14T10:46:00.133Z",
+  "generatedAt": "2026-12-16T19:36:43.470Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "690ac063a6f2f4bd4cf57fcb60e6c91ce7ebacf0",
+        "subject": "feat: list new episodes in the morning notification (#835)",
+        "at": "2026-12-16T19:20:50Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "2726ce55fd0072f040e07c28bd0250ee7972ead8",
+        "subject": "fix: prepare overnight without a foreground service, and size the background budget for it (#834)",
+        "at": "2026-12-14T23:07:55Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "e294cd220db2aa376128812bde868941766dc61e",
+        "subject": "fix: listen for the package memory budget and calibrate the phone's budgets (#833)",
+        "at": "2026-12-14T20:51:14Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "a12d40dd808903639d9ee3a2d61a66188032e913",
         "subject": "fix: reach Bluetooth controls with a headset connected, and match the simulator to the real OpenSwim Pro (#828)",
@@ -458,30 +482,6 @@
         "sha": "2e43b2492f5f11d4a438f8a3fc8b558e5a3a836f",
         "subject": "chore(deps): update github-actions (#771)",
         "at": "2026-12-02T01:55:37Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "9d5eb1d620d28bd2643bd438466deaca7625909d",
-        "subject": "chore(deps): update yschimke/compose-ai-tools action to v2.108.0 (#772)",
-        "at": "2026-12-02T01:45:47Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "d014644d5a62c471f6c09494b40725b577b8ded5",
-        "subject": "ci: bump sim-publish workflow to v0.15.1 (#770)",
-        "at": "2026-12-01T21:02:21Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "d7ee185db36f7a32bb08a06ee6ead240ded15c92",
-        "subject": "chore(deps): update yschimke/android-simulator action to v0.15.0 (#768)",
-        "at": "2026-12-01T20:55:46Z",
         "author": "renovate[bot]",
         "previewIds": [],
         "components": []

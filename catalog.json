@@ -5846,7 +5846,7 @@
           "path": "images/composeapp-notificationreadypreview/ideal__default__compact.png",
           "state": "default",
           "width": 945,
-          "height": 126,
+          "height": 231,
           "size": "compact",
           "livePreview": "https://preview.coo.ee/cadence/p/composeapp-notificationreadypreview__ideal__default__compact",
           "previewId": "ee.schimke.cadence.preview.NotificationPreviewsKt.NotificationReadyPreview_Notification___ready",
@@ -18096,7 +18096,7 @@
     "ee.schimke.cadence (CadenceTheme)"
   ],
   "renderer": "compose-preview 2.79.0",
-  "generatedAt": "2026-12-14T10:45:54.972Z",
+  "generatedAt": "2026-12-16T19:36:38.372Z",
   "failures": [
     {
       "id": "render-failed--googleoauthactivity--activity-googleoauthactivity",
@@ -18168,7 +18168,7 @@
   "componentsFile": "components.json",
   "source": {
     "repo": "yschimke/cadence",
-    "ref": "a12d40dd808903639d9ee3a2d61a66188032e913",
+    "ref": "690ac063a6f2f4bd4cf57fcb60e6c91ce7ebacf0",
     "module": ""
   }
 }
