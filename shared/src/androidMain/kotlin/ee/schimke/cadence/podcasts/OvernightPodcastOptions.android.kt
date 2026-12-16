@@ -89,26 +89,28 @@ class OvernightPodcastWorker(
 internal const val READY_NOTIFICATION = 9014
 
 /**
- * A silent morning note that episodes are waiting, so the routine is just "plug in". Cleared by
- * [AndroidPodcastPlatform.publishStatus] once the headphones hold them.
+ * A silent morning note listing the episodes the next copy adds, so the routine is just "plug in"
+ * and you know what you'll be listening to. Only posted when the night brought something new: no
+ * note for updates or removals alone, nor again for episodes an earlier note already listed.
+ * Cleared by [AndroidPodcastPlatform.publishStatus] once the headphones hold them.
  */
 private suspend fun notifyReady(context: Context, state: LocalPodcastState) {
-  if (!state.readyForDevice() || state.upToDateOnDevice()) return
+  val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+  val announced = prefs.getStringSet(ANNOUNCED, null).orEmpty()
+  val notice = newEpisodesNotice(state, announced) ?: return
   val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
   if (!manager.areNotificationsEnabled()) return
   manager.createNotificationChannel(
     NotificationChannel("podcast-ready", "Podcasts ready", NotificationManager.IMPORTANCE_LOW),
   )
-  val episodes = state.library.manifests.size
   val notification =
     CadenceNotifications.build(
       context,
       "podcast-ready",
       READY_NOTIFICATION,
       NotificationBody(
-        "$episodes ${if (episodes == 1) "episode" else "episodes"} ready",
-        if (state.target.isBlank()) "Plug in your headphones to finish setup"
-        else "Plug in your headphones to copy them",
+        notice.title,
+        notice.text,
         NotificationIcon.Done,
         contentIntent = CadenceNotifications.openApp(context),
       ),
@@ -116,7 +118,10 @@ private suspend fun notifyReady(context: Context, state: LocalPodcastState) {
       setAutoCancel(true)
     }
   manager.notify(READY_NOTIFICATION, notification)
+  prefs.edit().putStringSet(ANNOUNCED, notice.episodeKeys).apply()
 }
+
+private const val ANNOUNCED = "announced"
 
 @Composable
 actual fun OvernightPodcastOptions() {
