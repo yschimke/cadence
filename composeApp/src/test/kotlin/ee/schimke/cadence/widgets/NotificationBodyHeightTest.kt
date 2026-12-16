@@ -39,4 +39,15 @@ class NotificationBodyHeightTest {
     assertTrue(large > normal, "$normal → $large")
     assertTrue(large < 200, "${large}dp")
   }
+
+  @Test
+  fun eachListedLineGetsRoom() {
+    val list =
+      NotificationBody("3 new episodes ready", "Show: A\nShow: B\nShow: C", NotificationIcon.Done)
+    val oneLine =
+      NotificationBody("3 new episodes ready", "Show: A Show: B Show: C", NotificationIcon.Done)
+    assertTrue(
+      notificationBodyHeightDp(list, 411, 1f) >= notificationBodyHeightDp(oneLine, 411, 1f) + 36,
+    )
+  }
 }
