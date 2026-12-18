@@ -420,7 +420,7 @@
     "functionName": "StatusCardPreparingPreview",
     "module": "composeApp",
     "renderBasename": "StatusCardPreparingPreview_Status_card_preparing-f64cb6f5.png",
-    "sha256": "34d4c5b5794b391697991fc371872d68cf6950e33f3755fc31c617d43a534600",
+    "sha256": "0d1b9c606ec631a01e6ffee9aa66e107fba2ade0fa04a768756c37b8dccbca8c",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/PodcastWidgetPreviews.kt"
   },
   "composeApp/ee.schimke.cadence.preview.PodcastWidgetPreviewsKt.StatusCardSyncingAnimatedPreview_Status card \u00b7 syncing \u00b7 animated": {
@@ -788,7 +788,7 @@
     "functionName": "SwimmingPoolAnimatedPreview",
     "module": "swimUi",
     "renderBasename": "SwimmingPoolAnimatedPreview_Swimming_pool_animated-d70a85a6.gif",
-    "sha256": "08698c95caa25a31845d7f5fa075742274d6c1952958286340cdb2f7f9a7f9f3",
+    "sha256": "7241270c4d40ac975a486b53206a6ed3d509a6ee35b8daa24b2f23b3df060eee",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/swim/SwimAnimatedPreviews.kt"
   },
   "swimUi/ee.schimke.cadence.swim.SwimAnimatedPreviewsKt.WaterButtonAnimatedPreview_Water button \u00b7 animated": {
@@ -844,7 +844,7 @@
     "functionName": "SwimmingPoolPreview",
     "module": "swimUi",
     "renderBasename": "SwimmingPoolPreview_Swimming_pool-28ed1567.png",
-    "sha256": "c6f9fa5c65a59119213c8c2feb6250d5411306be6cf5f80c31f1c835d9acd2de",
+    "sha256": "fc0782de8d490136401f627138bea58deb7d197f2bf3d77bd537c2c3f51ac2e0",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/swim/SwimPreviews.kt"
   },
   "swimUi/ee.schimke.cadence.swim.SwimPreviewsKt.WaterButtonsLauncherPreview_Water buttons \u00b7 launcher": {
@@ -884,7 +884,7 @@
     "functionName": "ConnectedWearCompanionPreview",
     "module": "wearApp",
     "renderBasename": "ConnectedWearCompanionPreview_Fonts_Large-e0a1ac42.png",
-    "sha256": "c4b35519281b6c0c5caaa03f88fb9692644f3ab1ae10e166c6dea736b8db1202",
+    "sha256": "6a40a136e065959be49f8ed1558333ea5952ca2074e989931be8d7e53ac0f42e",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/WearCompanionApp.kt"
   },
   "wearApp/ee.schimke.cadence.wear.WearCompanionAppKt.ConnectedWearCompanionPreview_Fonts - Larger": {
@@ -948,7 +948,7 @@
     "functionName": "LocalAudioPlaylistPreview",
     "module": "wearApp",
     "renderBasename": "LocalAudioPlaylistPreview_Fonts_Large-c9cbad9f.png",
-    "sha256": "1a5f02013fa87e926c435e4c2181ffc725374a33c2ba33056f11c90d44bd89a3",
+    "sha256": "ccd81e86549d476998698a734d2ee8a3b73309fb14973463ff307e46bf6d4e6a",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/WearCompanionApp.kt"
   },
   "wearApp/ee.schimke.cadence.wear.WearCompanionAppKt.LocalAudioPlaylistPreview_Fonts - Larger": {
