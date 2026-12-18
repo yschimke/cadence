@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.1.46](https://github.com/yschimke/cadence/compare/v0.1.45...v0.1.46) (2026-12-18)
+
+
+### Features
+
+* list new episodes in the morning notification ([#835](https://github.com/yschimke/cadence/issues/835)) ([690ac06](https://github.com/yschimke/cadence/commit/690ac063a6f2f4bd4cf57fcb60e6c91ce7ebacf0))
+
+
+### Bug Fixes
+
+* **bluetooth:** follow the headset battery and ask for Bluetooth access ([#832](https://github.com/yschimke/cadence/issues/832)) ([06ccfd2](https://github.com/yschimke/cadence/commit/06ccfd26da514e2520a97619703cf32d5afdd373))
+* **deps:** update Remote Compose to 1.0.0-alpha26 and Glance Wear to 1.0.0-alpha25 ([#836](https://github.com/yschimke/cadence/issues/836)) ([0a938c7](https://github.com/yschimke/cadence/commit/0a938c736951e518bb8d8d0053af4bf116c74137))
+* listen for the package memory budget and calibrate the phone's budgets ([#833](https://github.com/yschimke/cadence/issues/833)) ([e294cd2](https://github.com/yschimke/cadence/commit/e294cd220db2aa376128812bde868941766dc61e))
+* prepare overnight without a foreground service, and size the background budget for it ([#834](https://github.com/yschimke/cadence/issues/834)) ([2726ce5](https://github.com/yschimke/cadence/commit/2726ce55fd0072f040e07c28bd0250ee7972ead8))
+* **preview:** freeze the Home status card's swimmer in previews ([#831](https://github.com/yschimke/cadence/issues/831)) ([c39f39b](https://github.com/yschimke/cadence/commit/c39f39b7e4771fcec7c4fdf059e7a4f28bda4cc4))
+* **rcsp:** match OpenSwim replies to their request ([#829](https://github.com/yschimke/cadence/issues/829)) ([614ecbd](https://github.com/yschimke/cadence/commit/614ecbd2baf79f65addcdd3438467431f22f8be8))
+* reach Bluetooth controls with a headset connected, and match the simulator to the real OpenSwim Pro ([#828](https://github.com/yschimke/cadence/issues/828)) ([a12d40d](https://github.com/yschimke/cadence/commit/a12d40dd808903639d9ee3a2d61a66188032e913))
+
 ## [0.1.45](https://github.com/yschimke/cadence/compare/v0.1.44...v0.1.45) (2026-12-13)
 
 
