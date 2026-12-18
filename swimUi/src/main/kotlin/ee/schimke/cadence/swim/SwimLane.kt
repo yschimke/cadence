@@ -269,7 +269,7 @@ private fun RemoteDrawScope.drawStandingSwimmer(colors: SwimmerColors) {
     fill(colors.suit),
     offset(-0.16f, -0.02f),
     RemoteSize(0.32f.rf, 0.48f.rf),
-    offset(0.12f, 0.12f),
+    cornerRadius(0.12f, 0.12f),
   )
   drawCircle(fill(colors.skin), 0.17f.rf, offset(0f, -0.20f))
   drawArc(
@@ -369,7 +369,7 @@ private fun RemoteDrawScope.drawLane(
       },
       RemoteOffset(wakeLeft, mid - h * 0.15f),
       RemoteSize(clampZero(wakeWidth), h * 0.3f),
-      RemoteOffset(h * 0.15f, h * 0.15f),
+      cornerRadius(h * 0.15f, h * 0.15f),
     )
     // The black line on the pool floor, with its T a little short of each wall.
     val floor = fill(colors.floorLine.copy(alpha = 0.7f))
@@ -519,7 +519,7 @@ private fun RemoteDrawScope.drawSwimmerFigure(
     fill(colors.suit),
     offset(-0.36f, -0.14f),
     RemoteSize(0.58f.rf, 0.28f.rf),
-    offset(0.14f, 0.14f),
+    cornerRadius(0.14f, 0.14f),
   )
   // Head, cap (top half) and goggles.
   drawCircle(fill(colors.skin), 0.16f.rf, offset(0.34f, -0.04f))
@@ -557,7 +557,7 @@ private fun RemoteDrawScope.drawCapTrim(
       fill(it),
       offset(hx - 0.18f, hy - 0.05f),
       RemoteSize(0.36f.rf, 0.07f.rf),
-      offset(0.035f, 0.035f),
+      cornerRadius(0.035f, 0.035f),
     )
   }
   colors.pompom?.let { drawCircle(fill(it), 0.07f.rf, offset(hx + 0.16f * trailing, hy - 0.19f)) }

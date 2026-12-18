@@ -18,5 +18,9 @@ internal val RoundCap = RemoteStrokeCap.Round
 
 internal fun offset(x: Float, y: Float) = RemoteOffset(x.rf, y.rf)
 
+internal fun cornerRadius(x: Float, y: Float = x) = RemoteOffset(x.rf, y.rf)
+
+internal fun cornerRadius(x: RemoteFloat, y: RemoteFloat = x) = RemoteOffset(x, y)
+
 internal fun animateLinear(value: RemoteFloat, durationSeconds: Float): RemoteFloat =
   animateRemoteFloat(value, duration = durationSeconds, type = CUBIC_LINEAR)

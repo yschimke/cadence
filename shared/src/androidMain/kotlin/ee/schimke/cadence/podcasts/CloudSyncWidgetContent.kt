@@ -39,7 +39,7 @@ import androidx.compose.remote.creation.compose.state.rs
 import androidx.compose.remote.creation.compose.state.rsp
 import androidx.compose.remote.creation.compose.text.RemoteFontWeight
 import androidx.compose.remote.creation.compose.text.RemoteTextOverflow
-import androidx.compose.remote.creation.compose.vector.painterRemoteVector
+import androidx.compose.remote.creation.compose.vector.RemoteVectorPainter
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -321,7 +321,7 @@ private fun CloudMetric(
 @Composable
 @RemoteComposable
 internal fun SyncStatusIcon(icon: ImageVector, color: Color, size: Int) {
-  val painter = painterRemoteVector(icon.toRemoteImageVector(), color.rc)
+  val painter = RemoteVectorPainter(icon.toRemoteImageVector(), color.rc)
   RemoteCanvas(RemoteModifier.size(size.rdp)) { with(painter) { draw() } }
 }
 
