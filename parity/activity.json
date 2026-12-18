@@ -1,11 +1,19 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-18T07:14:52.938Z",
+  "generatedAt": "2026-12-18T07:44:20.008Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "fe404f7e2cee48b36e9fb5fd45207380b9b08ca6",
+        "subject": "chore(main): release 0.1.46 (#830)",
+        "at": "2026-12-18T07:30:08Z",
+        "author": "github-actions[bot]",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "0a938c736951e518bb8d8d0053af4bf116c74137",
         "subject": "fix(deps): update Remote Compose to 1.0.0-alpha26 and Glance Wear to 1.0.0-alpha25 (#836)",
@@ -474,14 +482,6 @@
         "sha": "c5d3bd99c84dc87cc52104fb62dd1fe71773d375",
         "subject": "chore(deps): update yschimke/compose-ai-tools action to v2.108.1 (#774)",
         "at": "2026-12-02T17:02:25Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "39812d4f6192323aead4334a1917bcd6e9b67947",
-        "subject": "fix(deps): update dependency ee.schimke.composeai:compose-preview-daemon-bom to v3.30.0 (#773)",
-        "at": "2026-12-02T01:56:38Z",
         "author": "renovate[bot]",
         "previewIds": [],
         "components": []
