@@ -7748,7 +7748,7 @@
       "caption": "Podcast widget · Bluetooth",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/PodcastWidgetPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 86,
+      "bodyLine": 90,
       "sourceDirectory": "composeApp",
       "sourceFunction": "PodcastWidgetBluetoothPreview",
       "parameters": [
@@ -7810,7 +7810,7 @@
       "caption": "Podcast widget · MP3",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/PodcastWidgetPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 93,
+      "bodyLine": 97,
       "sourceDirectory": "composeApp",
       "sourceFunction": "PodcastWidgetMp3Preview",
       "parameters": [
@@ -7872,7 +7872,7 @@
       "caption": "Podcast widget · MP3 · tall",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/PodcastWidgetPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 100,
+      "bodyLine": 104,
       "sourceDirectory": "composeApp",
       "sourceFunction": "PodcastWidgetTallPreview",
       "parameters": [
@@ -7938,7 +7938,7 @@
       "caption": "Podcast widget · MP3 · light",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/PodcastWidgetPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 112,
+      "bodyLine": 116,
       "sourceDirectory": "composeApp",
       "sourceFunction": "PodcastWidgetMp3LightPreview",
       "parameters": [
@@ -8000,7 +8000,7 @@
       "caption": "Podcast widget · Bluetooth pool",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/PodcastWidgetPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 119,
+      "bodyLine": 123,
       "sourceDirectory": "composeApp",
       "sourceFunction": "PodcastWidgetBluetoothPoolPreview",
       "parameters": [
@@ -8062,7 +8062,7 @@
       "caption": "Podcast widget · MP3 small",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/PodcastWidgetPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 126,
+      "bodyLine": 130,
       "sourceDirectory": "composeApp",
       "sourceFunction": "PodcastWidgetMp3SmallPreview",
       "parameters": [
@@ -8124,7 +8124,7 @@
       "caption": "Podcast widget · disconnected",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/PodcastWidgetPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 133,
+      "bodyLine": 137,
       "sourceDirectory": "composeApp",
       "sourceFunction": "PodcastWidgetDisconnectedPreview",
       "parameters": [
@@ -8190,7 +8190,7 @@
       "caption": "Cloud sync widget",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/PodcastWidgetPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 173,
+      "bodyLine": 180,
       "sourceDirectory": "composeApp",
       "sourceFunction": "CloudSyncWidgetPreview",
       "parameters": [
@@ -8226,7 +8226,7 @@
       "caption": "Cloud sync widget · light",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/PodcastWidgetPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 185,
+      "bodyLine": 192,
       "sourceDirectory": "composeApp",
       "sourceFunction": "CloudSyncWidgetLightPreview",
       "parameters": [
@@ -8258,7 +8258,7 @@
       "caption": "Cloud sync widget · small",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/PodcastWidgetPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 192,
+      "bodyLine": 199,
       "sourceDirectory": "composeApp",
       "sourceFunction": "CloudSyncWidgetSmallPreview",
       "parameters": [
@@ -8290,7 +8290,7 @@
       "caption": "Cloud sync widget · large",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/PodcastWidgetPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 199,
+      "bodyLine": 206,
       "sourceDirectory": "composeApp",
       "sourceFunction": "CloudSyncWidgetLargePreview",
       "parameters": [
@@ -8322,7 +8322,7 @@
       "caption": "Podcast widget · MP3 large",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/PodcastWidgetPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 206,
+      "bodyLine": 213,
       "sourceDirectory": "composeApp",
       "sourceFunction": "PodcastWidgetMp3LargePreview",
       "parameters": [
@@ -8384,7 +8384,7 @@
       "caption": "Podcast widget · winter",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/PodcastWidgetPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 215,
+      "bodyLine": 222,
       "sourceDirectory": "composeApp",
       "sourceFunction": "PodcastWidgetWinterPreview",
       "parameters": [
@@ -8446,7 +8446,7 @@
       "caption": "Podcast widget · Christmas",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/PodcastWidgetPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 222,
+      "bodyLine": 229,
       "sourceDirectory": "composeApp",
       "sourceFunction": "PodcastWidgetChristmasPreview",
       "parameters": [
@@ -8508,7 +8508,7 @@
       "caption": "Podcast widget · New Year",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/PodcastWidgetPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 229,
+      "bodyLine": 236,
       "sourceDirectory": "composeApp",
       "sourceFunction": "PodcastWidgetNewYearPreview",
       "parameters": [
@@ -8570,7 +8570,7 @@
       "caption": "Podcast widget · Halloween",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/PodcastWidgetPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 236,
+      "bodyLine": 243,
       "sourceDirectory": "composeApp",
       "sourceFunction": "PodcastWidgetHalloweenPreview",
       "parameters": [
@@ -8632,7 +8632,7 @@
       "caption": "Podcast widget · Christmas · Bluetooth",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/PodcastWidgetPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 243,
+      "bodyLine": 250,
       "sourceDirectory": "composeApp",
       "sourceFunction": "PodcastWidgetChristmasStandingPreview",
       "parameters": [
@@ -8694,7 +8694,7 @@
       "caption": "Status card · preparing",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/PodcastWidgetPreviews.kt",
       "sourceModule": ":composeApp",
-      "bodyLine": 258,
+      "bodyLine": 265,
       "sourceDirectory": "composeApp",
       "sourceFunction": "StatusCardPreparingPreview",
       "parameters": [
@@ -17014,13 +17014,13 @@
       "caption": "Water buttons · launcher",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/swim/SwimPreviews.kt",
       "sourceModule": ":swimUi",
-      "bodyLine": 56,
+      "bodyLine": 57,
       "sourceDirectory": "swimUi",
       "sourceFunction": "WaterButtonsLauncherPreview",
       "parameters": [
         {
           "name": "profile",
-          "type": "Profile"
+          "type": "RemoteProfile"
         }
       ]
     },
@@ -17046,13 +17046,13 @@
       "caption": "Swim lane · odd and even laps",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/swim/SwimPreviews.kt",
       "sourceModule": ":swimUi",
-      "bodyLine": 113,
+      "bodyLine": 114,
       "sourceDirectory": "swimUi",
       "sourceFunction": "SwimLaneLapsPreview",
       "parameters": [
         {
           "name": "profile",
-          "type": "Profile"
+          "type": "RemoteProfile"
         },
         {
           "name": "width",
@@ -17091,13 +17091,13 @@
       "caption": "Swim lane · flip turn",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/swim/SwimPreviews.kt",
       "sourceModule": ":swimUi",
-      "bodyLine": 129,
+      "bodyLine": 130,
       "sourceDirectory": "swimUi",
       "sourceFunction": "SwimLaneFlipTurnPreview",
       "parameters": [
         {
           "name": "profile",
-          "type": "Profile"
+          "type": "RemoteProfile"
         },
         {
           "name": "colors",
@@ -17127,13 +17127,13 @@
       "caption": "Swim lane · flip turn · launcher",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/swim/SwimPreviews.kt",
       "sourceModule": ":swimUi",
-      "bodyLine": 135,
+      "bodyLine": 136,
       "sourceDirectory": "swimUi",
       "sourceFunction": "SwimLaneFlipTurnLauncherPreview",
       "parameters": [
         {
           "name": "profile",
-          "type": "Profile"
+          "type": "RemoteProfile"
         },
         {
           "name": "colors",
@@ -17163,13 +17163,13 @@
       "caption": "Swim lane · endless laps",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/swim/SwimPreviews.kt",
       "sourceModule": ":swimUi",
-      "bodyLine": 163,
+      "bodyLine": 164,
       "sourceDirectory": "swimUi",
       "sourceFunction": "SwimLaneEndlessPreview",
       "parameters": [
         {
           "name": "profile",
-          "type": "Profile"
+          "type": "RemoteProfile"
         },
         {
           "name": "width",
@@ -17208,13 +17208,13 @@
       "caption": "Swimming pool",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/swim/SwimPreviews.kt",
       "sourceModule": ":swimUi",
-      "bodyLine": 179,
+      "bodyLine": 180,
       "sourceDirectory": "swimUi",
       "sourceFunction": "SwimmingPoolPreview",
       "parameters": [
         {
           "name": "profile",
-          "type": "Profile"
+          "type": "RemoteProfile"
         },
         {
           "name": "width",
@@ -17272,6 +17272,30 @@
         },
         {
           "variant": "ideal",
+          "path": "images/wearapp-connectedwearcompanionpreview/ideal__default__smallround__fontscale-0.94.png",
+          "state": "default",
+          "width": 384,
+          "height": 384,
+          "size": "smallRound",
+          "props": {
+            "fontScale": "0.94"
+          },
+          "livePreview": "https://preview.coo.ee/cadence/p/wearapp-connectedwearcompanionpreview__ideal__default__smallround__fontscale-0.94"
+        },
+        {
+          "variant": "ideal",
+          "path": "images/wearapp-connectedwearcompanionpreview/ideal__default__smallround__fontscale-1.06.png",
+          "state": "default",
+          "width": 384,
+          "height": 384,
+          "size": "smallRound",
+          "props": {
+            "fontScale": "1.06"
+          },
+          "livePreview": "https://preview.coo.ee/cadence/p/wearapp-connectedwearcompanionpreview__ideal__default__smallround__fontscale-1.06"
+        },
+        {
+          "variant": "ideal",
           "path": "images/wearapp-connectedwearcompanionpreview/ideal__default__smallround__fontscale-1.12.png",
           "state": "default",
           "width": 384,
@@ -17305,30 +17329,6 @@
             "fontScale": "1.24"
           },
           "livePreview": "https://preview.coo.ee/cadence/p/wearapp-connectedwearcompanionpreview__ideal__default__smallround__fontscale-1.24"
-        },
-        {
-          "variant": "ideal",
-          "path": "images/wearapp-connectedwearcompanionpreview/ideal__default__smallround__fontscale-1.06.png",
-          "state": "default",
-          "width": 384,
-          "height": 384,
-          "size": "smallRound",
-          "props": {
-            "fontScale": "1.06"
-          },
-          "livePreview": "https://preview.coo.ee/cadence/p/wearapp-connectedwearcompanionpreview__ideal__default__smallround__fontscale-1.06"
-        },
-        {
-          "variant": "ideal",
-          "path": "images/wearapp-connectedwearcompanionpreview/ideal__default__smallround__fontscale-0.94.png",
-          "state": "default",
-          "width": 384,
-          "height": 384,
-          "size": "smallRound",
-          "props": {
-            "fontScale": "0.94"
-          },
-          "livePreview": "https://preview.coo.ee/cadence/p/wearapp-connectedwearcompanionpreview__ideal__default__smallround__fontscale-0.94"
         }
       ],
       "greenlines": [
@@ -17454,7 +17454,28 @@
       "sourceModule": ":wearApp",
       "bodyLine": 384,
       "sourceDirectory": "wearApp",
-      "sourceFunction": "ConnectedWearCompanionPreview"
+      "sourceFunction": "ConnectedWearCompanionPreview",
+      "parameters": [
+        {
+          "name": "snapshot",
+          "type": "HeadsetSnapshot"
+        },
+        {
+          "name": "startPage",
+          "type": "Int",
+          "hasDefault": true
+        },
+        {
+          "name": "modifier",
+          "type": "Modifier",
+          "hasDefault": true
+        },
+        {
+          "name": "onAction",
+          "type": "(HeadsetAction) -> Unit",
+          "hasDefault": true
+        }
+      ]
     },
     {
       "componentId": "wearApp/LocalAudioPlaylistPreview",
@@ -17497,6 +17518,30 @@
         },
         {
           "variant": "ideal",
+          "path": "images/wearapp-localaudioplaylistpreview/ideal__default__smallround__fontscale-0.94.png",
+          "state": "default",
+          "width": 384,
+          "height": 384,
+          "size": "smallRound",
+          "props": {
+            "fontScale": "0.94"
+          },
+          "livePreview": "https://preview.coo.ee/cadence/p/wearapp-localaudioplaylistpreview__ideal__default__smallround__fontscale-0.94"
+        },
+        {
+          "variant": "ideal",
+          "path": "images/wearapp-localaudioplaylistpreview/ideal__default__smallround__fontscale-1.06.png",
+          "state": "default",
+          "width": 384,
+          "height": 384,
+          "size": "smallRound",
+          "props": {
+            "fontScale": "1.06"
+          },
+          "livePreview": "https://preview.coo.ee/cadence/p/wearapp-localaudioplaylistpreview__ideal__default__smallround__fontscale-1.06"
+        },
+        {
+          "variant": "ideal",
           "path": "images/wearapp-localaudioplaylistpreview/ideal__default__smallround__fontscale-1.12.png",
           "state": "default",
           "width": 384,
@@ -17530,30 +17575,6 @@
             "fontScale": "1.24"
           },
           "livePreview": "https://preview.coo.ee/cadence/p/wearapp-localaudioplaylistpreview__ideal__default__smallround__fontscale-1.24"
-        },
-        {
-          "variant": "ideal",
-          "path": "images/wearapp-localaudioplaylistpreview/ideal__default__smallround__fontscale-1.06.png",
-          "state": "default",
-          "width": 384,
-          "height": 384,
-          "size": "smallRound",
-          "props": {
-            "fontScale": "1.06"
-          },
-          "livePreview": "https://preview.coo.ee/cadence/p/wearapp-localaudioplaylistpreview__ideal__default__smallround__fontscale-1.06"
-        },
-        {
-          "variant": "ideal",
-          "path": "images/wearapp-localaudioplaylistpreview/ideal__default__smallround__fontscale-0.94.png",
-          "state": "default",
-          "width": 384,
-          "height": 384,
-          "size": "smallRound",
-          "props": {
-            "fontScale": "0.94"
-          },
-          "livePreview": "https://preview.coo.ee/cadence/p/wearapp-localaudioplaylistpreview__ideal__default__smallround__fontscale-0.94"
         }
       ],
       "greenlines": [
@@ -17653,7 +17674,28 @@
       "sourceModule": ":wearApp",
       "bodyLine": 425,
       "sourceDirectory": "wearApp",
-      "sourceFunction": "LocalAudioPlaylistPreview"
+      "sourceFunction": "LocalAudioPlaylistPreview",
+      "parameters": [
+        {
+          "name": "snapshot",
+          "type": "HeadsetSnapshot"
+        },
+        {
+          "name": "startPage",
+          "type": "Int",
+          "hasDefault": true
+        },
+        {
+          "name": "modifier",
+          "type": "Modifier",
+          "hasDefault": true
+        },
+        {
+          "name": "onAction",
+          "type": "(HeadsetAction) -> Unit",
+          "hasDefault": true
+        }
+      ]
     },
     {
       "componentId": "wearApp/ModeAndControlsWearWidgetRectangularPreview",
@@ -18095,8 +18137,8 @@
     "androidx.compose.material3:material3",
     "ee.schimke.cadence (CadenceTheme)"
   ],
-  "renderer": "compose-preview 2.79.0",
-  "generatedAt": "2026-12-16T19:36:38.372Z",
+  "renderer": "compose-preview 2.113.1",
+  "generatedAt": "2026-12-18T07:14:48.281Z",
   "failures": [
     {
       "id": "render-failed--googleoauthactivity--activity-googleoauthactivity",
@@ -18168,7 +18210,7 @@
   "componentsFile": "components.json",
   "source": {
     "repo": "yschimke/cadence",
-    "ref": "690ac063a6f2f4bd4cf57fcb60e6c91ce7ebacf0",
+    "ref": "0a938c736951e518bb8d8d0053af4bf116c74137",
     "module": ""
   }
 }

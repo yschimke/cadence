@@ -3,12 +3,12 @@
 <g transform="translate(0, 0)">
   <g id="Root">
     <g id="Box">
-      <image href="composeapp-headphonewidgetwinterpreview.figma-raster/358.png" x="0" y="0" width="819" height="399"/>
+      <image href="composeapp-headphonewidgetwinterpreview.figma-raster/294.png" x="0" y="0" width="819" height="399"/>
       <g id="Spacer">
-        <image href="composeapp-headphonewidgetwinterpreview.figma-raster/360.png" x="0" y="0" width="819" height="399"/>
+        <image href="composeapp-headphonewidgetwinterpreview.figma-raster/296.png" x="0" y="0" width="819" height="399"/>
       </g>
-      <g id="Column">
-        <g id="Column">
+      <g id="RcComposePlayerKt">
+        <g id="RcComposePlayerKt">
           <g id="Empty">
             <text x="32" y="115.5" font-size="44.63" font-family="Roboto, sans-serif" font-weight="500" fill="#EFF6FF">Episode 412 — Tides of the Pacific</text>
           </g>
@@ -16,29 +16,29 @@
             <text x="32" y="162.77" font-size="34.13" font-family="Roboto, sans-serif" font-weight="400" fill="#EFF6FF">Saltwater Daily</text>
           </g>
         </g>
-        <g id="Row">
+        <g id="RcComposePlayerKt">
           <g id="Box">
-            <image href="composeapp-headphonewidgetwinterpreview.figma-raster/366.png" x="82" y="200" width="126" height="126"/>
+            <image href="composeapp-headphonewidgetwinterpreview.figma-raster/302.png" x="82" y="200" width="126" height="126"/>
             <g id="Spacer">
-              <image href="composeapp-headphonewidgetwinterpreview.figma-raster/368.png" x="114" y="232" width="63" height="63"/>
+              <image href="composeapp-headphonewidgetwinterpreview.figma-raster/304.png" x="114" y="232" width="63" height="63"/>
             </g>
           </g>
           <g id="Box">
-            <image href="composeapp-headphonewidgetwinterpreview.figma-raster/369.png" x="259" y="200" width="126" height="126"/>
+            <image href="composeapp-headphonewidgetwinterpreview.figma-raster/305.png" x="259" y="200" width="126" height="126"/>
             <g id="Spacer">
-              <image href="composeapp-headphonewidgetwinterpreview.figma-raster/371.png" x="291" y="232" width="63" height="63"/>
+              <image href="composeapp-headphonewidgetwinterpreview.figma-raster/307.png" x="291" y="232" width="63" height="63"/>
             </g>
           </g>
           <g id="Box">
-            <image href="composeapp-headphonewidgetwinterpreview.figma-raster/372.png" x="435" y="200" width="126" height="126"/>
+            <image href="composeapp-headphonewidgetwinterpreview.figma-raster/308.png" x="435" y="200" width="126" height="126"/>
             <g id="Spacer">
-              <image href="composeapp-headphonewidgetwinterpreview.figma-raster/374.png" x="467" y="232" width="63" height="63"/>
+              <image href="composeapp-headphonewidgetwinterpreview.figma-raster/310.png" x="467" y="232" width="63" height="63"/>
             </g>
           </g>
           <g id="Box">
-            <image href="composeapp-headphonewidgetwinterpreview.figma-raster/375.png" x="612" y="200" width="126" height="126"/>
+            <image href="composeapp-headphonewidgetwinterpreview.figma-raster/311.png" x="612" y="200" width="126" height="126"/>
             <g id="Spacer">
-              <image href="composeapp-headphonewidgetwinterpreview.figma-raster/377.png" x="644" y="232" width="63" height="63"/>
+              <image href="composeapp-headphonewidgetwinterpreview.figma-raster/313.png" x="644" y="232" width="63" height="63"/>
             </g>
           </g>
         </g>

@@ -4,7 +4,7 @@
   <g id="Root">
     <g id="SubcomposeLayout">
         <rect x="0" y="0" width="945" height="210" fill="#1F1F23"/>
-      <g id="Column">
+      <g id="RcComposePlayerKt">
         <g id="Empty">
           <text x="0" y="48.08" font-size="39.38" font-family="Roboto, sans-serif" font-weight="500" fill="#E6E0E9">Downloading podcasts</text>
         </g>
@@ -17,7 +17,7 @@
         <g id="Box">
           <g clip-path="url(#clip-0)">
             <g id="Spacer">
-              <image href="composeapp-notificationdownloadingpreview.figma-raster/1120.png" x="0" y="124" width="945" height="63"/>
+              <image href="composeapp-notificationdownloadingpreview.figma-raster/1056.png" x="0" y="124" width="945" height="63"/>
             </g>
           </g>
         </g>

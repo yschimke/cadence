@@ -1,11 +1,19 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-16T19:36:43.470Z",
+  "generatedAt": "2026-12-18T07:14:52.938Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "0a938c736951e518bb8d8d0053af4bf116c74137",
+        "subject": "fix(deps): update Remote Compose to 1.0.0-alpha26 and Glance Wear to 1.0.0-alpha25 (#836)",
+        "at": "2026-12-18T07:01:09Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "690ac063a6f2f4bd4cf57fcb60e6c91ce7ebacf0",
         "subject": "feat: list new episodes in the morning notification (#835)",
@@ -474,14 +482,6 @@
         "sha": "39812d4f6192323aead4334a1917bcd6e9b67947",
         "subject": "fix(deps): update dependency ee.schimke.composeai:compose-preview-daemon-bom to v3.30.0 (#773)",
         "at": "2026-12-02T01:56:38Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "2e43b2492f5f11d4a438f8a3fc8b558e5a3a836f",
-        "subject": "chore(deps): update github-actions (#771)",
-        "at": "2026-12-02T01:55:37Z",
         "author": "renovate[bot]",
         "previewIds": [],
         "components": []
