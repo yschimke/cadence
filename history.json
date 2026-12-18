@@ -1,6 +1,6 @@
 {
     "formatVersion": "compose-preview-history/v1",
-    "generatedFrom": "acc0ceec82322536ab3e6381eccc34313b31ae90",
+    "generatedFrom": "6219cd16486d4f947f7a63642193e273d3b6ba51",
     "previews": {
         "composeApp/activity__MainActivity": {
             "path": "renders/composeApp/activity__MainActivity.png",
@@ -4587,6 +4587,13 @@
             "path": "renders/composeApp/StatusCardPreparingPreview_Status_card_preparing-f64cb6f5.png",
             "versions": [
                 {
+                    "blob": "f8f0adb780c649a3260e7e582b6abba2c3147546",
+                    "commit": "6219cd16486d4f947f7a63642193e273d3b6ba51",
+                    "date": "2026-12-18T07:39:23Z",
+                    "sourceSha": "fe404f7e",
+                    "commits": 1
+                },
+                {
                     "blob": "18291d49d216c0f913543dc0c85e9f7ef1cded67",
                     "commit": "9c872ee6027530dcb45869b0e83f30939fcc472d",
                     "date": "2026-11-30T08:18:39Z",
@@ -4608,7 +4615,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
@@ -8215,6 +8222,13 @@
             "path": "renders/swimUi/SwimLaneFlipTurnAnimatedPreview_Swim_lane_flip_turn_animated-db9e413a.gif",
             "versions": [
                 {
+                    "blob": "c06b938e4ccaa6b92eb9f481bf1e03c08a9b472d",
+                    "commit": "6219cd16486d4f947f7a63642193e273d3b6ba51",
+                    "date": "2026-12-18T07:39:23Z",
+                    "sourceSha": "fe404f7e",
+                    "commits": 1
+                },
+                {
                     "blob": "8ac07e60cbc9d52c1a637d2050746284da445a26",
                     "commit": "02a73444c75f8417b198202aba765051cf3ef157",
                     "date": "2026-11-15T14:04:12Z",
@@ -8236,13 +8250,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
         "swimUi/ee.schimke.cadence.swim.SwimAnimatedPreviewsKt.SwimLaneLapsAnimatedPreview_Swim lane · laps · animated": {
             "path": "renders/swimUi/SwimLaneLapsAnimatedPreview_Swim_lane_laps_animated-726ab47a.gif",
             "versions": [
+                {
+                    "blob": "bdd2aa53a5e7737c4009aa0468162e5f883a08e2",
+                    "commit": "6219cd16486d4f947f7a63642193e273d3b6ba51",
+                    "date": "2026-12-18T07:39:23Z",
+                    "sourceSha": "fe404f7e",
+                    "commits": 1
+                },
                 {
                     "blob": "fb1fd5bf0e6791088ba36cb544c23cbaa8bd73ee",
                     "commit": "02a73444c75f8417b198202aba765051cf3ef157",
@@ -8265,13 +8286,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
         "swimUi/ee.schimke.cadence.swim.SwimAnimatedPreviewsKt.SwimmingPoolAnimatedPreview_Swimming pool · animated": {
             "path": "renders/swimUi/SwimmingPoolAnimatedPreview_Swimming_pool_animated-d70a85a6.gif",
             "versions": [
+                {
+                    "blob": "8fb5746449a85b1e58c249814001d02f790c8572",
+                    "commit": "6219cd16486d4f947f7a63642193e273d3b6ba51",
+                    "date": "2026-12-18T07:39:23Z",
+                    "sourceSha": "fe404f7e",
+                    "commits": 1
+                },
                 {
                     "blob": "6b115217891db1d04e911da0e575b02f5a122799",
                     "commit": "02a73444c75f8417b198202aba765051cf3ef157",
@@ -8294,7 +8322,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
@@ -8331,6 +8359,13 @@
             "path": "renders/swimUi/WaterRoundButtonAnimatedPreview_Water_round_button_animated-56625fee.gif",
             "versions": [
                 {
+                    "blob": "8871cc1ce0133e44d217de9fe4ec244aa5fb2ef2",
+                    "commit": "6219cd16486d4f947f7a63642193e273d3b6ba51",
+                    "date": "2026-12-18T07:39:23Z",
+                    "sourceSha": "fe404f7e",
+                    "commits": 1
+                },
+                {
                     "blob": "49141607f804f633882a474d2f8acee95cef78ab",
                     "commit": "02a73444c75f8417b198202aba765051cf3ef157",
                     "date": "2026-11-15T14:04:12Z",
@@ -8352,7 +8387,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
@@ -8448,6 +8483,13 @@
             "path": "renders/swimUi/SwimmingPoolPreview_Swimming_pool-28ed1567.png",
             "versions": [
                 {
+                    "blob": "680f07102c883334155f6305a1f94d03fdea4efb",
+                    "commit": "6219cd16486d4f947f7a63642193e273d3b6ba51",
+                    "date": "2026-12-18T07:39:23Z",
+                    "sourceSha": "fe404f7e",
+                    "commits": 1
+                },
+                {
                     "blob": "da615aa06854b1e5a43dfd315a8324955413b2a6",
                     "commit": "7ae997328b2ed68ea4238366ae6673e68a1df72b",
                     "date": "2026-11-01T12:37:00Z",
@@ -8462,7 +8504,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 2,
+            "observations": 3,
             "unstable": false,
             "flapCount": 0
         },
@@ -8551,6 +8593,13 @@
             "path": "renders/wearApp/ConnectedWearCompanionPreview_Fonts_Large-e0a1ac42.png",
             "versions": [
                 {
+                    "blob": "fafa12c6aff4dfd9307c68a87c105b12eebacda6",
+                    "commit": "6219cd16486d4f947f7a63642193e273d3b6ba51",
+                    "date": "2026-12-18T07:39:23Z",
+                    "sourceSha": "fe404f7e",
+                    "commits": 1
+                },
+                {
                     "blob": "ba7a8aa2a52506a397aaacb92af123a9740662eb",
                     "commit": "7ae997328b2ed68ea4238366ae6673e68a1df72b",
                     "date": "2026-11-01T12:37:00Z",
@@ -8565,7 +8614,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 2,
+            "observations": 3,
             "unstable": false,
             "flapCount": 0
         },
@@ -8720,6 +8769,13 @@
             "path": "renders/wearApp/LocalAudioPlaylistPreview_Fonts_Large-c9cbad9f.png",
             "versions": [
                 {
+                    "blob": "8c214900a210d7898d9f9bc8797f80d5c1986029",
+                    "commit": "6219cd16486d4f947f7a63642193e273d3b6ba51",
+                    "date": "2026-12-18T07:39:23Z",
+                    "sourceSha": "fe404f7e",
+                    "commits": 1
+                },
+                {
                     "blob": "7c23ab1f20ab343fb486ad34bb4d22919058c6bb",
                     "commit": "7ae997328b2ed68ea4238366ae6673e68a1df72b",
                     "date": "2026-11-01T12:37:00Z",
@@ -8734,7 +8790,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 2,
+            "observations": 3,
             "unstable": false,
             "flapCount": 0
         },
@@ -9226,6 +9282,13 @@
             "path": "renders/wearApp/ModeAndControlsWearWidgetAnimatedPreview_Now_playing_animated-da6d1cec_PARAM_0.gif",
             "versions": [
                 {
+                    "blob": "7e4d2326dd3ba505c4852ec66ef54caff88647ae",
+                    "commit": "6219cd16486d4f947f7a63642193e273d3b6ba51",
+                    "date": "2026-12-18T07:39:23Z",
+                    "sourceSha": "fe404f7e",
+                    "commits": 1
+                },
+                {
                     "blob": "d699e7ee208636818d285201e75e0119a935ccdf",
                     "commit": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
                     "date": "2026-12-03T08:56:08Z",
@@ -9268,13 +9331,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 6,
+            "observations": 7,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetAnimatedPreview_Now playing · animated#1": {
             "path": "renders/wearApp/ModeAndControlsWearWidgetAnimatedPreview_Now_playing_animated-da6d1cec_PARAM_1.gif",
             "versions": [
+                {
+                    "blob": "c9401cc5b759c995c6433807a6fdfe92af9f7a05",
+                    "commit": "6219cd16486d4f947f7a63642193e273d3b6ba51",
+                    "date": "2026-12-18T07:39:23Z",
+                    "sourceSha": "fe404f7e",
+                    "commits": 1
+                },
                 {
                     "blob": "3b6528fe898bf6f22c2fd0fc903911d9c9dcf491",
                     "commit": "10cf99e5391f6b2686e6da2d4eac655311854ef9",
@@ -9304,7 +9374,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 4,
+            "observations": 5,
             "unstable": false,
             "flapCount": 0
         },
