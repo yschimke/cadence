@@ -6,6 +6,7 @@ import android.content.res.Configuration.UI_MODE_NIGHT_NO
 import android.content.res.Configuration.UI_MODE_NIGHT_YES
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.remote.creation.compose.capture.toRemoteProfile
 import androidx.compose.remote.creation.compose.layout.RemoteComposable
 import androidx.compose.remote.tooling.preview.RemoteContentPreview
 import androidx.compose.runtime.Composable
@@ -43,7 +44,10 @@ private fun PodcastWidgetPreview(
     val width = maxWidth.value.toInt()
     val height = maxHeight.value.toInt()
     key(width, height, colors, seconds, progress) {
-      RemoteContentPreview(Modifier.fillMaxSize(), RcLauncherWidgets.profileFor()) {
+      RemoteContentPreview(
+        Modifier.fillMaxSize(),
+        RcLauncherWidgets.profileFor().toRemoteProfile(),
+      ) {
         val content: @Composable @RemoteComposable () -> Unit = {
           PodcastSyncWidgetContent(
             true,
@@ -140,7 +144,10 @@ private fun CloudSyncPreviewBody(colors: WidgetColors) {
     val width = maxWidth.value.toInt()
     val height = maxHeight.value.toInt()
     key(width, height, colors) {
-      RemoteContentPreview(Modifier.fillMaxSize(), RcLauncherWidgets.profileFor()) {
+      RemoteContentPreview(
+        Modifier.fillMaxSize(),
+        RcLauncherWidgets.profileFor().toRemoteProfile(),
+      ) {
         CloudSyncWidgetContent(
           CloudSyncStatus(
             "Pocket Casts · Swimming",

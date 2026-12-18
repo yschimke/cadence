@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.remote.creation.compose.capture.RemoteProfile
+import androidx.compose.remote.creation.compose.capture.toRemoteProfile
 import androidx.compose.remote.creation.compose.layout.RemoteAlignment
 import androidx.compose.remote.creation.compose.layout.RemoteBox
 import androidx.compose.remote.creation.compose.layout.RemoteComposable
@@ -29,7 +31,6 @@ import androidx.compose.remote.creation.compose.state.rf
 import androidx.compose.remote.creation.compose.state.rs
 import androidx.compose.remote.creation.compose.state.rsp
 import androidx.compose.remote.creation.compose.text.RemoteFontWeight
-import androidx.compose.remote.creation.profile.Profile
 import androidx.compose.remote.creation.profile.RcPlatformProfiles
 import androidx.compose.remote.tooling.preview.RemoteContentPreview
 import androidx.compose.runtime.Composable
@@ -54,7 +55,7 @@ import ee.schimke.cadence.swim.androidx.WaterBackground
 @Preview(name = "Water buttons · launcher", widthDp = 300, heightDp = 236, showBackground = true)
 @Composable
 fun WaterButtonsLauncherPreview() {
-  WaterButtons(RcPlatformProfiles.WIDGETS_V7)
+  WaterButtons(RcPlatformProfiles.WIDGETS_V7.toRemoteProfile())
 }
 
 // Disabled for now: WaterPill's RemoteText writes CORE_TEXT (operation 239), which Wear widget
@@ -68,7 +69,7 @@ fun WaterButtonsWearPreview() {
 }
 
 @Composable
-private fun WaterButtons(profile: Profile) {
+private fun WaterButtons(profile: RemoteProfile) {
   Column(
     Modifier.background(Color(0xFF0E0E11)).padding(12.dp),
     verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -116,7 +117,7 @@ fun SwimLaneLapsPreview() {
     verticalArrangement = Arrangement.spacedBy(8.dp),
   ) {
     listOf(SwimLap(1, 0.15f), SwimLap(1, 0.62f), SwimLap(2, 0.35f), SwimLap(2, 0.9f)).forEach {
-      Slot(RcPlatformProfiles.WIDGETS_V7, 276.dp, 36.dp) {
+      Slot(RcPlatformProfiles.WIDGETS_V7.toRemoteProfile(), 276.dp, 36.dp) {
         SwimClockAt(0.4f) { SwimLaneProgress(it, RemoteModifier.fillMaxSize()) }
       }
     }
@@ -133,11 +134,11 @@ fun SwimLaneFlipTurnPreview() {
 @Preview(name = "Swim lane · flip turn · launcher", widthDp = 300, heightDp = 330)
 @Composable
 fun SwimLaneFlipTurnLauncherPreview() {
-  FlipTurnStrip(RcPlatformProfiles.WIDGETS_V7, LaneColors.Pool)
+  FlipTurnStrip(RcPlatformProfiles.WIDGETS_V7.toRemoteProfile(), LaneColors.Pool)
 }
 
 @Composable
-private fun FlipTurnStrip(profile: Profile, colors: LaneColors) {
+private fun FlipTurnStrip(profile: RemoteProfile, colors: LaneColors) {
   Column(
     Modifier.background(Color(0xFF0E0E11)).padding(12.dp),
     verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -183,7 +184,7 @@ fun SwimmingPoolPreview() {
   ) {
     listOf(true to 3.2f, false to 0.6f).forEach { (swimming, t) ->
       // V6: the strictest launcher profile (Android 16).
-      Slot(RcPlatformProfiles.WIDGETS_V6, 276.dp, 130.dp) {
+      Slot(RcPlatformProfiles.WIDGETS_V6.toRemoteProfile(), 276.dp, 130.dp) {
         RemoteBox(
           RemoteModifier.fillMaxSize()
             .clip(RemoteRoundedCornerShape(16.rdp))
@@ -198,7 +199,7 @@ fun SwimmingPoolPreview() {
 
 @Composable
 private fun Slot(
-  profile: Profile,
+  profile: RemoteProfile,
   width: Dp,
   height: Dp,
   content: @Composable @RemoteComposable () -> Unit,

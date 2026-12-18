@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.remote.creation.compose.capture.RemoteProfile
+import androidx.compose.remote.creation.compose.capture.toRemoteProfile
 import androidx.compose.remote.creation.compose.layout.RemoteAlignment
 import androidx.compose.remote.creation.compose.layout.RemoteBox
 import androidx.compose.remote.creation.compose.layout.RemoteComposable
@@ -23,7 +25,6 @@ import androidx.compose.remote.creation.compose.state.rf
 import androidx.compose.remote.creation.compose.state.rs
 import androidx.compose.remote.creation.compose.state.rsp
 import androidx.compose.remote.creation.compose.text.RemoteFontWeight
-import androidx.compose.remote.creation.profile.Profile
 import androidx.compose.remote.creation.profile.RcPlatformProfiles
 import androidx.compose.remote.tooling.preview.RemoteContentPreview
 import androidx.compose.runtime.Composable
@@ -69,7 +70,7 @@ fun rememberPreviewSeconds(): Float {
 @AnimatedPreview(durationMs = 3000, frameIntervalMs = 80, showCurves = false)
 @Composable
 fun WaterButtonAnimatedPreview() {
-  AnimatedSlot(RcPlatformProfiles.WIDGETS_V7, 200.dp, 64.dp) {
+  AnimatedSlot(RcPlatformProfiles.WIDGETS_V7.toRemoteProfile(), 200.dp, 64.dp) {
     RemoteBox(
       RemoteModifier.fillMaxSize().background(Color(0xFF0E0E11).rc),
       contentAlignment = RemoteAlignment.Center,
@@ -107,7 +108,7 @@ fun WaterRoundButtonAnimatedPreview() {
 @AnimatedPreview(durationMs = 4000, frameIntervalMs = 80, showCurves = false)
 @Composable
 fun SwimLaneFlipTurnAnimatedPreview() {
-  AnimatedSlot(RcPlatformProfiles.WIDGETS_V7, 280.dp, 40.dp) {
+  AnimatedSlot(RcPlatformProfiles.WIDGETS_V7.toRemoteProfile(), 280.dp, 40.dp) {
     SwimLaneProgress(
       SwimLap(3, 0.01f),
       RemoteModifier.fillMaxSize().clip(RemoteRoundedCornerShape(12.rdp)),
@@ -134,7 +135,7 @@ fun SwimLaneLapsAnimatedPreview() {
 @AnimatedPreview(durationMs = 10000, frameIntervalMs = 100, showCurves = false)
 @Composable
 fun SwimmingPoolAnimatedPreview() {
-  AnimatedSlot(RcPlatformProfiles.WIDGETS_V6, 280.dp, 130.dp) {
+  AnimatedSlot(RcPlatformProfiles.WIDGETS_V6.toRemoteProfile(), 280.dp, 130.dp) {
     RemoteBox(
       RemoteModifier.fillMaxSize()
         .clip(RemoteRoundedCornerShape(16.rdp))
@@ -147,7 +148,7 @@ fun SwimmingPoolAnimatedPreview() {
 
 @Composable
 private fun AnimatedSlot(
-  profile: Profile,
+  profile: RemoteProfile,
   width: Dp,
   height: Dp,
   content: @Composable @RemoteComposable () -> Unit,
