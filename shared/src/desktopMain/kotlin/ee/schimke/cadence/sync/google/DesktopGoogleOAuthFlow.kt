@@ -11,6 +11,9 @@ import java.net.InetSocketAddress
 import java.net.URI
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
+import java.security.MessageDigest
+import java.security.SecureRandom
+import java.util.Base64
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import kotlin.time.Duration
@@ -39,15 +42,16 @@ class DesktopGoogleOAuthFlow(
   override suspend fun authorize(): GoogleAccount =
     withContext(Dispatchers.IO) {
       val pkce = generatePkce()
+      val state = generateState()
       val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
       try {
         val port = server.address.port
         val redirectUri = "http://127.0.0.1:$port/callback"
         // Start the server before opening the browser; otherwise Google's redirect races the
         // local listener and lands on connection refused.
-        val awaitCode = installCallbackHandler(server, redirectUri)
+        val awaitCode = installCallbackHandler(server, redirectUri, state)
         server.start()
-        openBrowser(authorizationUrl(redirectUri, pkce.challenge))
+        openBrowser(authorizationUrl(redirectUri, pkce.challenge, state))
         val code = withTimeout(timeout) { awaitCode() }
         val tokens = exchangeCode(code, redirectUri, pkce.verifier)
         val email = fetchGoogleUserEmail(tokens.accessToken)
@@ -65,7 +69,12 @@ class DesktopGoogleOAuthFlow(
   override suspend fun refresh(account: GoogleAccount): GoogleAccount =
     refreshGoogleAccessToken(config, account)
 
-  private fun authorizationUrl(redirectUri: String, challenge: String): String {
+  private fun generateState(): String {
+    val bytes = ByteArray(32).also { SecureRandom().nextBytes(it) }
+    return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes)
+  }
+
+  private fun authorizationUrl(redirectUri: String, challenge: String, state: String): String {
     val params =
       mapOf(
         "client_id" to config.clientId,
@@ -74,6 +83,7 @@ class DesktopGoogleOAuthFlow(
         "scope" to "$GOOGLE_DRIVE_APPDATA_SCOPE $GOOGLE_OPENID_EMAIL_SCOPE",
         "code_challenge" to challenge,
         "code_challenge_method" to "S256",
+        "state" to state,
         "access_type" to "offline",
         "prompt" to "consent",
       )
@@ -89,9 +99,11 @@ class DesktopGoogleOAuthFlow(
   private fun installCallbackHandler(
     server: HttpServer,
     redirectUri: String,
+    expectedState: String,
   ): suspend () -> String {
     val path = URI.create(redirectUri).path
     val slot = java.util.concurrent.CompletableFuture<String>()
+    val expectedStateBytes = expectedState.toByteArray(StandardCharsets.UTF_8)
     server.createContext(path) { exchange ->
       val query = exchange.requestURI.query.orEmpty()
       val params =
@@ -102,13 +114,22 @@ class DesktopGoogleOAuthFlow(
             if (eq < 0) null else decode(it.substring(0, eq)) to decode(it.substring(eq + 1))
           }
           .toMap()
+      val receivedState = params["state"]?.toByteArray(StandardCharsets.UTF_8)
+      val stateValid =
+        receivedState != null && MessageDigest.isEqual(expectedStateBytes, receivedState)
+      if (!stateValid) {
+        val bytes = "Sign-in rejected: invalid state.".toByteArray(StandardCharsets.UTF_8)
+        exchange.responseHeaders.add("Content-Type", "text/plain; charset=utf-8")
+        exchange.sendResponseHeaders(400, bytes.size.toLong())
+        exchange.responseBody.use { it.write(bytes) }
+        return@createContext
+      }
       val code = params["code"]
       val error = params["error"]
       val body =
-        if (code != null) "<html><body>You can close this window.</body></html>"
-        else "<html><body>Sign-in failed: ${error ?: "no code"}</body></html>"
+        if (code != null) "You can close this window." else "Sign-in failed: ${error ?: "no code"}"
       val bytes = body.toByteArray(StandardCharsets.UTF_8)
-      exchange.responseHeaders.add("Content-Type", "text/html; charset=utf-8")
+      exchange.responseHeaders.add("Content-Type", "text/plain; charset=utf-8")
       exchange.sendResponseHeaders(200, bytes.size.toLong())
       exchange.responseBody.use { it.write(bytes) }
       if (code != null) slot.complete(code)

@@ -1,6 +1,5 @@
 package ee.schimke.cadence.podcasts
 
-import kotlin.random.Random
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.*
 import okio.ByteString.Companion.encodeUtf8
@@ -81,7 +80,12 @@ internal fun encodeQueryComponent(value: String): String {
 
 private fun randomSalt(): String {
   val chars = "abcdefghijklmnopqrstuvwxyz0123456789"
-  return buildString(12) { repeat(12) { append(chars[Random.nextInt(chars.length)]) } }
+  val bytes = secureRandomBytes(12)
+  return buildString(12) {
+    for (b in bytes) {
+      append(chars[(b.toInt() and 0xFF) % chars.length])
+    }
+  }
 }
 
 /** Builds the Subsonic auth query string (excluding leading `?`). */
