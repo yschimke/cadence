@@ -1,11 +1,19 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-19T22:37:33.541Z",
+  "generatedAt": "2026-12-19T23:06:46.153Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "e0f13de4833013f50d38ef2c45815cc492e785b5",
+        "subject": "perf: commit baseline profiles and schedule weekly refresh PR (#840)",
+        "at": "2026-12-19T22:13:08Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "fab6fe929b7fe219cd752201af8bb804f824c091",
         "subject": "fix: harden desktop OAuth CSRF/XSS, secret file permissions, Subsonic salt, and CI workflow (#839)",
@@ -474,14 +482,6 @@
         "sha": "26bd0eef2d8066683e34187e0f192988d24b5953",
         "subject": "fix(deps): update androidx to v1.0.0-alpha04 (#777)",
         "at": "2026-12-02T19:09:37Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "9d8484fba57b110cda2e7208a08ed1e8d8d8ed23",
-        "subject": "chore(deps): update yschimke/android-simulator action to v0.18.0 (#775)",
-        "at": "2026-12-02T17:10:56Z",
         "author": "renovate[bot]",
         "previewIds": [],
         "components": []
