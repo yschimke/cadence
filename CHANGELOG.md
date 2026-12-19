@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.47](https://github.com/yschimke/cadence/compare/v0.1.46...v0.1.47) (2026-12-19)
+
+
+### Bug Fixes
+
+* **deps:** update rc-players to 4.16.0 ([#837](https://github.com/yschimke/cadence/issues/837)) ([4e793c7](https://github.com/yschimke/cadence/commit/4e793c7e32e871cec383d40b7111a8d7e0525e3d))
+
 ## [0.1.46](https://github.com/yschimke/cadence/compare/v0.1.45...v0.1.46) (2026-12-18)
 
 
