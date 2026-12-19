@@ -1,11 +1,19 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-19T12:40:34.404Z",
+  "generatedAt": "2026-12-19T22:37:33.541Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "fab6fe929b7fe219cd752201af8bb804f824c091",
+        "subject": "fix: harden desktop OAuth CSRF/XSS, secret file permissions, Subsonic salt, and CI workflow (#839)",
+        "at": "2026-12-19T22:10:06Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "4e793c7e32e871cec383d40b7111a8d7e0525e3d",
         "subject": "fix(deps): update rc-players to 4.16.0 (#837)",
@@ -474,14 +482,6 @@
         "sha": "9d8484fba57b110cda2e7208a08ed1e8d8d8ed23",
         "subject": "chore(deps): update yschimke/android-simulator action to v0.18.0 (#775)",
         "at": "2026-12-02T17:10:56Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "bfe6caef339303407e5c87d10d0ed657a10c0475",
-        "subject": "fix(deps): update kotlin to v2.5.0 (#776)",
-        "at": "2026-12-02T17:09:27Z",
         "author": "renovate[bot]",
         "previewIds": [],
         "components": []
