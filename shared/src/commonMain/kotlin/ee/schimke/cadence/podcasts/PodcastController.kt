@@ -1239,11 +1239,12 @@ class PodcastController(val platform: PodcastPlatform) {
     episode: Episode,
     serverBaseUrl: String,
     service: String,
+    action: String = "downloading",
   ) {
     val urls = listOf(episode.audioUrl) + episode.audioParts
     if (serverBaseUrl.isBlank() || urls.any { !sameHttpsOrigin(it, serverBaseUrl) })
       throw PodcastProblem(
-        "This item's audio URL doesn't match your signed-in $service server. Refresh $service before downloading.",
+        "This item's audio URL doesn't match your signed-in $service server. Refresh $service before $action.",
       )
   }
 
@@ -1660,6 +1661,12 @@ class PodcastController(val platform: PodcastPlatform) {
   private suspend fun sendAudiobookshelfPosition(episode: Episode) {
     if (!state.value.audiobookshelf.signedIn)
       throw PodcastProblem("Sign in to Audiobookshelf before sending a position")
+    requireMatchingServerOrigin(
+      episode,
+      state.value.audiobookshelf.baseUrl,
+      "Audiobookshelf",
+      "sending a position",
+    )
     val position =
       episodePosition(
         episode,
@@ -1697,6 +1704,7 @@ class PodcastController(val platform: PodcastPlatform) {
   private suspend fun sendPlexPosition(episode: Episode) {
     if (!state.value.plex.signedIn)
       throw PodcastProblem("Sign in to Plex before sending a position")
+    requireMatchingServerOrigin(episode, state.value.plex.baseUrl, "Plex", "sending a position")
     val position =
       episodePosition(
         episode,

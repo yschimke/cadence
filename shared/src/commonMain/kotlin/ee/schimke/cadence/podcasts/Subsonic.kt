@@ -229,7 +229,10 @@ fun subsonicToEpisode(server: String, song: SubsonicSong): Episode? {
       durationMs = durationMs,
       positionMs = 0,
       revision = "subsonic:0",
-      audioVersion = digest("$SUBSONIC_BACKEND|${song.id}|${song.size}|$ext|$durationMs"),
+      audioVersion =
+        digest(
+          "$SUBSONIC_BACKEND|${normalizedHttpsOrigin(base) ?: base}|${song.id}|${song.size}|$ext|$durationMs",
+        ),
       extension = ext,
       podcastId =
         "$SUBSONIC_BACKEND:${song.albumId.ifBlank { song.album.ifBlank { song.artist } }}",

@@ -189,7 +189,9 @@ fun plexToEpisode(server: String, track: PlexTrack): Episode? {
       positionMs = posMs,
       revision = "plex:${posMs / 1000}",
       audioVersion =
-        digest("$PLEX_BACKEND|${track.ratingKey}|${track.size}|$ext|${track.durationMs}"),
+        digest(
+          "$PLEX_BACKEND|${normalizedHttpsOrigin(base) ?: base}|${track.ratingKey}|${track.size}|$ext|${track.durationMs}",
+        ),
       extension = ext,
       podcastId = "$PLEX_BACKEND:${track.parentKey.ifBlank { track.ratingKey }}",
       podcastTitle = show,

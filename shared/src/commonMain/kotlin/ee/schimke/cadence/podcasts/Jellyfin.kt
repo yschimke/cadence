@@ -163,7 +163,10 @@ fun jellyfinToEpisode(server: String, item: JellyfinItem): Episode? {
       durationMs = durationMs,
       positionMs = posMs,
       revision = "jellyfin:${posMs / 1000}",
-      audioVersion = digest("$JELLYFIN_BACKEND|${item.id}|${item.size}|$ext|$durationMs"),
+      audioVersion =
+        digest(
+          "$JELLYFIN_BACKEND|${normalizedHttpsOrigin(base) ?: base}|${item.id}|${item.size}|$ext|$durationMs",
+        ),
       extension = ext,
       podcastId = "$JELLYFIN_BACKEND:${item.albumId.ifBlank { item.id }}",
       podcastTitle = show,

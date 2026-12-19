@@ -286,6 +286,138 @@ class ThirdPartyServicesTest {
     assertTrue(platform.downloadedHeaders.isEmpty())
   }
 
+  @Test
+  fun refusesProgressSendForMismatchedServerOrigin() = runBlocking {
+    val platform = MockServicePlatform()
+    val controller = PodcastController(platform)
+    controller.signInAudiobookshelf("https://abs.example", "alice", "secret")
+    controller.startPlexPin()
+    controller.pollPlexPin()
+
+    val mismatched =
+      PlaylistSnapshot(
+        name = "Stale servers",
+        episodes =
+          listOf(
+            Episode(
+              backend = AUDIOBOOKSHELF_BACKEND,
+              id = "li_book",
+              title = "Old ABS Book",
+              audioUrl = "https://old-abs.example/api/items/li_book/file/1/download",
+              durationMs = 600_000,
+              revision = "abs:0:0",
+              audioVersion = "v1",
+              extension = "m4a",
+            ),
+            Episode(
+              backend = PLEX_BACKEND,
+              id = "42",
+              title = "Old Plex Track",
+              audioUrl = "https://old-plex.example/library/parts/42/file.mp3?download=1",
+              durationMs = 600_000,
+              revision = "plex:0",
+              audioVersion = "v1",
+              extension = "mp3",
+            ),
+          ),
+      )
+    controller.importSnapshot(podcastJson.encodeToString(mismatched))
+    val absEp = controller.state.value.library.playlist!!.episodes[0]
+    val plexEp = controller.state.value.library.playlist!!.episodes[1]
+    controller.setEpisodePosition(absEp.key, 120_000)
+    controller.setEpisodePosition(plexEp.key, 120_000)
+
+    assertFalse(controller.run { sendPosition(absEp.key) })
+    assertFalse(controller.run { sendPosition(plexEp.key) })
+    assertEquals(null, platform.lastPatchUrl)
+    assertEquals(null, platform.lastPlexProgressUrl)
+  }
+
+  @Test
+  fun selfHostedAudioVersionNamespacesByServerOrigin() {
+    val absItem =
+      AudiobookshelfItem(
+        id = "li_1",
+        mediaType = "book",
+        title = "Book",
+        subtitle = "",
+        summary = "",
+        published = "",
+        durationSeconds = 600.0,
+        audioFiles =
+          listOf(
+            AudiobookshelfAudioFile(
+              ino = "1",
+              index = 1,
+              durationSeconds = 600.0,
+              ext = ".m4b",
+              mimeType = "audio/mp4",
+            ),
+          ),
+        chaptersMs = emptyList(),
+      )
+    val absA = audiobookshelfToEpisode("https://abs-a.example", absItem, progress = null)!!
+    val absAUpper =
+      audiobookshelfToEpisode("https://ABS-A.EXAMPLE:443/", absItem, progress = null)!!
+    val absB = audiobookshelfToEpisode("https://abs-b.example", absItem, progress = null)!!
+    assertEquals(absA.audioVersion, absAUpper.audioVersion)
+    assertTrue(absA.audioVersion != absB.audioVersion)
+
+    val song =
+      SubsonicSong(
+        id = "10",
+        title = "Track",
+        artist = "Artist",
+        album = "Album",
+        albumId = "alb1",
+        durationSeconds = 300,
+        suffix = "mp3",
+        contentType = "audio/mpeg",
+        size = 1024,
+      )
+    val subA = subsonicToEpisode("https://sub-a.example", song)!!
+    val subB = subsonicToEpisode("https://sub-b.example", song)!!
+    assertTrue(subA.audioVersion != subB.audioVersion)
+
+    val jfItem =
+      JellyfinItem(
+        id = "jf_1",
+        name = "Chapter",
+        type = "Audio",
+        album = "Album",
+        albumId = "alb1",
+        artist = "Artist",
+        overview = "",
+        year = "",
+        runTimeTicks = 300 * 10_000_000L,
+        playbackPositionTicks = 0L,
+        container = "m4b",
+        size = 1024,
+      )
+    val jfA = jellyfinToEpisode("https://jf-a.example", jfItem)!!
+    val jfB = jellyfinToEpisode("https://jf-b.example", jfItem)!!
+    assertTrue(jfA.audioVersion != jfB.audioVersion)
+
+    val track =
+      PlexTrack(
+        ratingKey = "42",
+        title = "Track",
+        artist = "Artist",
+        album = "Album",
+        parentKey = "/library/metadata/10",
+        summary = "",
+        year = "",
+        durationMs = 300_000,
+        viewOffsetMs = 0L,
+        partKey = "/library/parts/42/file.mp3",
+        container = "mp3",
+        size = 1024,
+      )
+    val plexA = plexToEpisode("https://plex-a.example", track)!!
+    val plexB = plexToEpisode("https://plex-b.example", track)!!
+    assertTrue(plexA.audioVersion != plexB.audioVersion)
+  }
+
   private class MockServicePlatform : PodcastPlatform {
     override val splitFormats = setOf("mp3", "m4a")
     override val description = "test"
