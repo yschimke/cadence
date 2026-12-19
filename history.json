@@ -1,6 +1,6 @@
 {
     "formatVersion": "compose-preview-history/v1",
-    "generatedFrom": "6219cd16486d4f947f7a63642193e273d3b6ba51",
+    "generatedFrom": "1f48dd31e35da89e4632aeac258d9a67722b4617",
     "previews": {
         "composeApp/activity__MainActivity": {
             "path": "renders/composeApp/activity__MainActivity.png",
@@ -771,6 +771,13 @@
             "path": "renders/composeApp/HeadphoneWidgetNewYearAnimatedPreview_Headphone_widget_New_Year_animated-51b6488c.gif",
             "versions": [
                 {
+                    "blob": "5d44d4dabf15534a550c3b8d07019b1cc1aafd83",
+                    "commit": "1f48dd31e35da89e4632aeac258d9a67722b4617",
+                    "date": "2026-12-19T12:33:52Z",
+                    "sourceSha": "4e793c7e",
+                    "commits": 1
+                },
+                {
                     "blob": "4105b19b67d7a75280755cc8317431e498ded475",
                     "commit": "02a73444c75f8417b198202aba765051cf3ef157",
                     "date": "2026-11-15T14:04:12Z",
@@ -792,7 +799,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
