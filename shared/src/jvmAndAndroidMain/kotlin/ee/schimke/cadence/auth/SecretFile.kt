@@ -1,6 +1,10 @@
 package ee.schimke.cadence.auth
 
 import java.io.File
+import java.nio.charset.StandardCharsets
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+import java.nio.file.attribute.PosixFilePermissions
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -34,7 +38,29 @@ class PlainSecretFile(private val path: Path, private val fs: FileSystem = FileS
     withContext(Dispatchers.IO) {
       lock.withLock {
         path.parent?.let { fs.createDirectories(it) }
-        fs.sink(path).buffer().use { it.writeUtf8(text) }
+        if (fs === FileSystem.SYSTEM) {
+          val nioPath = path.toNioPath()
+          val parent = nioPath.parent
+          if (parent != null) {
+            runCatching {
+              Files.setPosixFilePermissions(parent, PosixFilePermissions.fromString("rwx------"))
+            }
+          }
+          val tmp =
+            Files.createTempFile(parent ?: nioPath.toAbsolutePath().parent, ".secret-", ".tmp")
+          try {
+            runCatching {
+              Files.setPosixFilePermissions(tmp, PosixFilePermissions.fromString("rw-------"))
+            }
+            Files.writeString(tmp, text, StandardCharsets.UTF_8)
+            Files.move(tmp, nioPath, StandardCopyOption.REPLACE_EXISTING)
+          } catch (t: Throwable) {
+            Files.deleteIfExists(tmp)
+            throw t
+          }
+        } else {
+          fs.sink(path).buffer().use { it.writeUtf8(text) }
+        }
       }
     }
   }
