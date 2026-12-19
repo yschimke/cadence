@@ -1,5 +1,6 @@
 package ee.schimke.cadence.swim
 
+import ee.schimke.composeai.rccreation.compose.layout.RemoteCornerRadius
 import ee.schimke.composeai.rccreation.compose.layout.RemoteOffset
 import ee.schimke.composeai.rccreation.compose.state.CUBIC_LINEAR
 import ee.schimke.composeai.rccreation.compose.state.RemoteFloat
@@ -18,9 +19,9 @@ internal val RoundCap = RemoteStrokeCap.Round
 
 internal fun offset(x: Float, y: Float) = RemoteOffset(x.rf, y.rf)
 
-internal fun cornerRadius(x: Float, y: Float = x) = RemoteOffset(x.rf, y.rf)
+internal fun cornerRadius(x: Float, y: Float = x) = RemoteCornerRadius(x.rf, y.rf)
 
-internal fun cornerRadius(x: RemoteFloat, y: RemoteFloat = x) = RemoteOffset(x, y)
+internal fun cornerRadius(x: RemoteFloat, y: RemoteFloat = x) = RemoteCornerRadius(x, y)
 
 internal fun animateLinear(value: RemoteFloat, durationSeconds: Float): RemoteFloat =
   animateRemoteFloat(value, duration = durationSeconds, type = CUBIC_LINEAR)
