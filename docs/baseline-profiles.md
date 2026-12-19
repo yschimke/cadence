@@ -5,10 +5,11 @@ The startup journey contributes to both the Startup and Baseline Profiles; a
 separate browsing gesture contributes only to the Baseline Profile. The generated
 rules are saved under each app's `src/release/generated/baselineProfiles/` and
 are consumed by release builds. The Baseline Profiles workflow generates both
-profiles on every pull request, on main, and on demand, and uploads them as
-artifacts. The release workflow generates them for the release tag and downloads
-them before building the APK and bundles. Normal local builds do not run the
-generators or require a device.
+profiles on every pull request, on main, weekly on Sunday (opening or updating a
+refresh PR when the committed profiles change), and on demand, and uploads them
+as artifacts. The release workflow also generates them for the release tag and
+downloads them before building the APK and bundles. Normal local builds do not
+run the generators or require a device.
 
 To generate or refresh a profile, start a dedicated emulator or connect an API
 33+ device and select exactly that device with `ANDROID_SERIAL`:
