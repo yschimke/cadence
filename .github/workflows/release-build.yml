@@ -54,6 +54,11 @@ jobs:
   baseline-profiles:
     name: Generate baseline profiles
     uses: ./.github/workflows/baseline-profiles.yml
+    # baseline-profiles.yml declares an open-pr job needing write scopes; GitHub Actions validates
+    # reusable workflow permissions statically even though open-pr is skipped on workflow_call.
+    permissions:
+      contents: write
+      pull-requests: write
     with:
       ref: ${{ github.ref_type == 'tag' && github.ref_name || inputs.tag }}
 
