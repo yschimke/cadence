@@ -215,28 +215,40 @@ internal fun subsonicExtension(suffix: String, contentType: String): String {
  * Converts a Subsonic track into a Cadence [Episode]. [Episode.audioUrl] holds only the clean
  * credential-free download path; auth query params are attached right before downloading.
  */
-fun subsonicToEpisode(server: String, song: SubsonicSong): Episode? {
+fun subsonicToEpisode(server: String, song: SubsonicSong): Episode? =
+  subsonicToEpisodeWithLegacyVersion(server, song)?.first
+
+internal fun subsonicToEpisodeWithLegacyVersion(
+  server: String,
+  song: SubsonicSong,
+): Pair<Episode, String>? {
   if (song.durationSeconds <= 0) return null
   val base = server.trimEnd('/')
   val durationMs = song.durationSeconds * 1000
   val ext = subsonicExtension(song.suffix, song.contentType)
   val show = listOf(song.artist, song.album).filter { it.isNotBlank() }.joinToString(" — ")
-  return Episode(
-      backend = SUBSONIC_BACKEND,
-      id = song.id,
-      title = song.title,
-      audioUrl = "$base/rest/download?id=${encodeQueryComponent(song.id)}",
-      durationMs = durationMs,
-      positionMs = 0,
-      revision = "subsonic:0",
-      audioVersion = digest("$SUBSONIC_BACKEND|${song.id}|${song.size}|$ext|$durationMs"),
-      extension = ext,
-      podcastId =
-        "$SUBSONIC_BACKEND:${song.albumId.ifBlank { song.album.ifBlank { song.artist } }}",
-      podcastTitle = show,
-      published = song.year,
-    )
-    .takeIf { runCatching { it.validate() }.isSuccess }
+  val legacyAudioVersion = digest("$SUBSONIC_BACKEND|${song.id}|${song.size}|$ext|$durationMs")
+  val episode =
+    Episode(
+        backend = SUBSONIC_BACKEND,
+        id = song.id,
+        title = song.title,
+        audioUrl = "$base/rest/download?id=${encodeQueryComponent(song.id)}",
+        durationMs = durationMs,
+        positionMs = 0,
+        revision = "subsonic:0",
+        audioVersion =
+          digest(
+            "$SUBSONIC_BACKEND|${normalizedHttpsOrigin(base) ?: base}|${song.id}|${song.size}|$ext|$durationMs",
+          ),
+        extension = ext,
+        podcastId =
+          "$SUBSONIC_BACKEND:${song.albumId.ifBlank { song.album.ifBlank { song.artist } }}",
+        podcastTitle = show,
+        published = song.year,
+      )
+      .takeIf { runCatching { it.validate() }.isSuccess } ?: return null
+  return episode to legacyAudioVersion
 }
 
 /** Calls the Subsonic / OpenSubsonic API; [onSignedOut] runs on auth refusal. */

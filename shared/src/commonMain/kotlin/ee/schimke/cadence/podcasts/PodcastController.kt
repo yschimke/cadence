@@ -276,10 +276,18 @@ class PodcastController(val platform: PodcastPlatform) {
     upcoming: List<Episode> = emptyList(),
     added: List<Episode> = emptyList(),
     kind: PodcastSourceKind? = null,
+  ) = importSnapshot(text, upcoming, added, kind, emptyMap())
+
+  private suspend fun importSnapshot(
+    text: String,
+    upcoming: List<Episode>,
+    added: List<Episode>,
+    kind: PodcastSourceKind?,
+    audioVersionMigration: Map<String, Pair<String, String>>,
   ) {
     val snapshot = podcastJson.decodeFromString<PlaylistSnapshot>(text)
     snapshot.validate()
-    val library = state.value.library
+    val library = state.value.library.withMigratedAudioVersions(audioVersionMigration)
     val second = library.second?.takeIf { kind in PAIRED_SOURCES && kind != it.kind }
     val playlist =
       snapshot.copy(
@@ -440,12 +448,89 @@ class PodcastController(val platform: PodcastPlatform) {
         if (skipped > 0) " · skipped $skipped without HTTPS audio or duration" else ""
   }
 
+  private data class SelfHostedImport(
+    val snapshot: PlaylistSnapshot,
+    val skipped: Int,
+    val legacyAudioVersions: Map<String, String>,
+  )
+
+  private fun sameServerOrigin(previous: Episode, current: Episode): Boolean {
+    val origin = normalizedHttpsOrigin(current.audioUrl) ?: return false
+    val urls =
+      listOf(previous.audioUrl) +
+        previous.audioParts +
+        listOf(current.audioUrl) +
+        current.audioParts
+    return urls.all { normalizedHttpsOrigin(it) == origin }
+  }
+
+  /**
+   * Finds episodes previously saved with a pre-origin-namespaced [Episode.audioVersion] from the
+   * exact same HTTPS server origin, returning `episodeKey -> (legacyAudioVersion to
+   * newAudioVersion)`.
+   */
+  private fun legacyAudioVersionMigration(
+    episodes: List<Episode>,
+    legacyAudioVersions: Map<String, String>,
+  ): Map<String, Pair<String, String>> {
+    if (legacyAudioVersions.isEmpty()) return emptyMap()
+    val old = state.value.library
+    val result = mutableMapOf<String, Pair<String, String>>()
+    for (episode in episodes) {
+      val legacy = legacyAudioVersions[episode.key] ?: continue
+      if (legacy == episode.audioVersion) continue
+      val previous = old.allEpisodes.firstOrNull { it.key == episode.key } ?: continue
+      if (previous.audioVersion == legacy && sameServerOrigin(previous, episode)) {
+        result[episode.key] = legacy to episode.audioVersion
+      }
+    }
+    return result
+  }
+
+  private fun PodcastLibrary.withMigratedAudioVersions(
+    migration: Map<String, Pair<String, String>>,
+  ): PodcastLibrary {
+    if (migration.isEmpty()) return this
+    val migratedProgress = episodeProgress.mapValues { (key, progress) ->
+      val change = migration[key]
+      if (change != null && progress.audioVersion == change.first) {
+        progress.copy(audioVersion = change.second)
+      } else progress
+    }
+    val migratedCompletions =
+      completions
+        .map { completion ->
+          val change = migration[completion.episodeKey]
+          if (change != null && completion.audioVersion == change.first) {
+            val nextVersion = change.second
+            completion.copy(
+              sectionId =
+                digest(
+                  "${completion.episodeKey}|$nextVersion|${completion.startMs}|${completion.endMs}",
+                ),
+              audioVersion = nextVersion,
+            )
+          } else completion
+        }
+        .distinctBy { it.sectionId to it.observedRevision }
+    return copy(episodeProgress = migratedProgress, completions = migratedCompletions)
+  }
+
   /** For sources without a position: this app's position for each matching audio version. */
-  private fun keepLocalPositions(episodes: List<Episode>): List<Episode> {
+  private fun keepLocalPositions(
+    episodes: List<Episode>,
+    audioVersionMigration: Map<String, Pair<String, String>> = emptyMap(),
+  ): List<Episode> {
     val old = state.value.library
     return episodes.map { episode ->
+      val migratedFrom =
+        audioVersionMigration[episode.key]?.takeIf { it.second == episode.audioVersion }?.first
       val previous =
-        old.allEpisodes.find { it.key == episode.key && it.audioVersion == episode.audioVersion }
+        old.allEpisodes.find {
+          it.key == episode.key &&
+            (it.audioVersion == episode.audioVersion ||
+              (migratedFrom != null && it.audioVersion == migratedFrom))
+        }
       if (previous == null) episode
       else
         episode.copy(
@@ -591,6 +676,7 @@ class PodcastController(val platform: PodcastPlatform) {
     val name: String
     val all: List<Episode>
     val skipped: Int
+    var migration: Map<String, Pair<String, String>> = emptyMap()
     when (kind) {
       PodcastSourceKind.PocketCasts -> {
         val (snapshot, missing) = readPocketCasts(pocketCastsReader(), list, MAX_FEED_EPISODES)
@@ -609,32 +695,36 @@ class PodcastController(val platform: PodcastPlatform) {
         skipped = missing
       }
       PodcastSourceKind.Audiobookshelf -> {
-        val (snapshot, missing) = readAudiobookshelf(list)
+        val (snapshot, missing, legacyVersions) = readAudiobookshelf(list)
         name = snapshot.name
+        migration = legacyAudioVersionMigration(snapshot.episodes, legacyVersions)
         all = snapshot.episodes
         skipped = missing
       }
       PodcastSourceKind.Subsonic -> {
-        val (snapshot, missing) = readSubsonic(list)
+        val (snapshot, missing, legacyVersions) = readSubsonic(list)
         name = snapshot.name
-        all = keepLocalPositions(snapshot.episodes)
+        migration = legacyAudioVersionMigration(snapshot.episodes, legacyVersions)
+        all = keepLocalPositions(snapshot.episodes, migration)
         skipped = missing
       }
       PodcastSourceKind.Jellyfin -> {
-        val (snapshot, missing) = readJellyfin(list)
+        val (snapshot, missing, legacyVersions) = readJellyfin(list)
         name = snapshot.name
+        migration = legacyAudioVersionMigration(snapshot.episodes, legacyVersions)
         all = snapshot.episodes
         skipped = missing
       }
       PodcastSourceKind.Plex -> {
-        val (snapshot, missing) = readPlex(list)
+        val (snapshot, missing, legacyVersions) = readPlex(list)
         name = snapshot.name
+        migration = legacyAudioVersionMigration(snapshot.episodes, legacyVersions)
         all = snapshot.episodes
         skipped = missing
       }
       else -> throw PodcastProblem("${kind.title} can't be added beside ${main.title}")
     }
-    val library = state.value.library
+    val library = state.value.library.withMigratedAudioVersions(migration)
     val current = library.playlist ?: throw PodcastProblem("Connect a source first")
     val playlist =
       current.copy(
@@ -906,7 +996,7 @@ class PodcastController(val platform: PodcastPlatform) {
     notice = "Signed out of Audiobookshelf"
   }
 
-  private suspend fun readAudiobookshelf(list: String): Pair<PlaylistSnapshot, Int> {
+  private suspend fun readAudiobookshelf(list: String): SelfHostedImport {
     val api = audiobookshelf()
     val (_, progressList) = api.me()
     val progressByKey = progressList.associateBy { it.libraryItemId to it.episodeId }
@@ -924,6 +1014,7 @@ class PodcastController(val platform: PodcastPlatform) {
     }
     var skipped = 0
     val episodes = mutableListOf<Episode>()
+    val legacyAudioVersions = mutableMapOf<String, String>()
     for ((itemId, epId) in entries.take(MAX_FEED_EPISODES)) {
       val expanded = api.expandedItem(itemId, epId)
       if (expanded.isEmpty()) {
@@ -932,22 +1023,39 @@ class PodcastController(val platform: PodcastPlatform) {
       }
       for (item in expanded) {
         val progress = progressByKey[item.id to item.episodeId]
-        val ep = audiobookshelfToEpisode(state.value.audiobookshelf.baseUrl, item, progress)
-        if (ep == null || episodes.any { it.key == ep.key }) skipped++ else episodes += ep
+        val converted =
+          audiobookshelfToEpisodeWithLegacyVersion(
+            state.value.audiobookshelf.baseUrl,
+            item,
+            progress,
+          )
+        if (converted == null || episodes.any { it.key == converted.first.key }) {
+          skipped++
+        } else {
+          episodes += converted.first
+          legacyAudioVersions[converted.first.key] = converted.second
+        }
         if (episodes.size >= MAX_FEED_EPISODES) break
       }
       if (episodes.size >= MAX_FEED_EPISODES) break
     }
-    return PlaylistSnapshot(name = name, episodes = episodes) to skipped
+    return SelfHostedImport(
+      PlaylistSnapshot(name = name, episodes = episodes),
+      skipped,
+      legacyAudioVersions,
+    )
   }
 
   suspend fun importAudiobookshelf(list: String, latest: Int = state.value.library.feedLatest) {
-    val (snapshot, skipped) = readAudiobookshelf(list)
+    val (snapshot, skipped, legacyVersions) = readAudiobookshelf(list)
+    val migration = legacyAudioVersionMigration(snapshot.episodes, legacyVersions)
     val all = snapshot.episodes
     importSnapshot(
       podcastJson.encodeToString(snapshot.copy(episodes = all.take(latest))),
       upcoming = all.drop(latest),
+      added = emptyList(),
       kind = PodcastSourceKind.Audiobookshelf,
+      audioVersionMigration = migration,
     )
     save(
       state.value.copy(
@@ -1002,7 +1110,7 @@ class PodcastController(val platform: PodcastPlatform) {
     notice = "Signed out of Subsonic"
   }
 
-  private suspend fun readSubsonic(list: String): Pair<PlaylistSnapshot, Int> {
+  private suspend fun readSubsonic(list: String): SelfHostedImport {
     val api = subsonic()
     val (name, songs) =
       when {
@@ -1013,18 +1121,28 @@ class PodcastController(val platform: PodcastPlatform) {
         else -> "Starred songs" to api.starred()
       }
     val server = state.value.subsonic.baseUrl
-    val episodes = songs.distinctBy { it.id }.mapNotNull { subsonicToEpisode(server, it) }
+    val converted =
+      songs.distinctBy { it.id }.mapNotNull { subsonicToEpisodeWithLegacyVersion(server, it) }
+    val episodes = converted.map { it.first }
+    val legacyAudioVersions = converted.associate { (ep, legacy) -> ep.key to legacy }
     val skipped = songs.distinctBy { it.id }.size - episodes.size
-    return PlaylistSnapshot(name = name, episodes = episodes) to skipped
+    return SelfHostedImport(
+      PlaylistSnapshot(name = name, episodes = episodes),
+      skipped,
+      legacyAudioVersions,
+    )
   }
 
   suspend fun importSubsonic(list: String, latest: Int = state.value.library.feedLatest) {
-    val (snapshot, skipped) = readSubsonic(list)
-    val all = keepLocalPositions(snapshot.episodes)
+    val (snapshot, skipped, legacyVersions) = readSubsonic(list)
+    val migration = legacyAudioVersionMigration(snapshot.episodes, legacyVersions)
+    val all = keepLocalPositions(snapshot.episodes, migration)
     importSnapshot(
       podcastJson.encodeToString(snapshot.copy(episodes = all.take(latest))),
       upcoming = all.drop(latest),
+      added = emptyList(),
       kind = PodcastSourceKind.Subsonic,
+      audioVersionMigration = migration,
     )
     save(
       state.value.copy(
@@ -1072,7 +1190,7 @@ class PodcastController(val platform: PodcastPlatform) {
     notice = "Signed out of Jellyfin"
   }
 
-  private suspend fun readJellyfin(list: String): Pair<PlaylistSnapshot, Int> {
+  private suspend fun readJellyfin(list: String): SelfHostedImport {
     val api = jellyfin()
     val (name, items) =
       when {
@@ -1091,18 +1209,28 @@ class PodcastController(val platform: PodcastPlatform) {
         else -> "Audiobooks" to api.audiobooks()
       }
     val server = state.value.jellyfin.baseUrl
-    val episodes = items.distinctBy { it.id }.mapNotNull { jellyfinToEpisode(server, it) }
+    val converted =
+      items.distinctBy { it.id }.mapNotNull { jellyfinToEpisodeWithLegacyVersion(server, it) }
+    val episodes = converted.map { it.first }
+    val legacyAudioVersions = converted.associate { (ep, legacy) -> ep.key to legacy }
     val skipped = items.distinctBy { it.id }.size - episodes.size
-    return PlaylistSnapshot(name = name, episodes = episodes) to skipped
+    return SelfHostedImport(
+      PlaylistSnapshot(name = name, episodes = episodes),
+      skipped,
+      legacyAudioVersions,
+    )
   }
 
   suspend fun importJellyfin(list: String, latest: Int = state.value.library.feedLatest) {
-    val (snapshot, skipped) = readJellyfin(list)
+    val (snapshot, skipped, legacyVersions) = readJellyfin(list)
+    val migration = legacyAudioVersionMigration(snapshot.episodes, legacyVersions)
     val all = snapshot.episodes
     importSnapshot(
       podcastJson.encodeToString(snapshot.copy(episodes = all.take(latest))),
       upcoming = all.drop(latest),
+      added = emptyList(),
       kind = PodcastSourceKind.Jellyfin,
+      audioVersionMigration = migration,
     )
     save(
       state.value.copy(
@@ -1174,7 +1302,7 @@ class PodcastController(val platform: PodcastPlatform) {
     notice = "Signed out of Plex"
   }
 
-  private suspend fun readPlex(list: String): Pair<PlaylistSnapshot, Int> {
+  private suspend fun readPlex(list: String): SelfHostedImport {
     val api = plex()
     val (name, tracks) =
       when {
@@ -1191,18 +1319,28 @@ class PodcastController(val platform: PodcastPlatform) {
         }
       }
     val server = state.value.plex.baseUrl
-    val episodes = tracks.distinctBy { it.ratingKey }.mapNotNull { plexToEpisode(server, it) }
+    val converted =
+      tracks.distinctBy { it.ratingKey }.mapNotNull { plexToEpisodeWithLegacyVersion(server, it) }
+    val episodes = converted.map { it.first }
+    val legacyAudioVersions = converted.associate { (ep, legacy) -> ep.key to legacy }
     val skipped = tracks.distinctBy { it.ratingKey }.size - episodes.size
-    return PlaylistSnapshot(name = name, episodes = episodes) to skipped
+    return SelfHostedImport(
+      PlaylistSnapshot(name = name, episodes = episodes),
+      skipped,
+      legacyAudioVersions,
+    )
   }
 
   suspend fun importPlex(list: String, latest: Int = state.value.library.feedLatest) {
-    val (snapshot, skipped) = readPlex(list)
+    val (snapshot, skipped, legacyVersions) = readPlex(list)
+    val migration = legacyAudioVersionMigration(snapshot.episodes, legacyVersions)
     val all = snapshot.episodes
     importSnapshot(
       podcastJson.encodeToString(snapshot.copy(episodes = all.take(latest))),
       upcoming = all.drop(latest),
+      added = emptyList(),
       kind = PodcastSourceKind.Plex,
+      audioVersionMigration = migration,
     )
     save(
       state.value.copy(
@@ -1239,11 +1377,12 @@ class PodcastController(val platform: PodcastPlatform) {
     episode: Episode,
     serverBaseUrl: String,
     service: String,
+    action: String = "downloading",
   ) {
     val urls = listOf(episode.audioUrl) + episode.audioParts
     if (serverBaseUrl.isBlank() || urls.any { !sameHttpsOrigin(it, serverBaseUrl) })
       throw PodcastProblem(
-        "This item's audio URL doesn't match your signed-in $service server. Refresh $service before downloading.",
+        "This item's audio URL doesn't match your signed-in $service server. Refresh $service before $action.",
       )
   }
 
@@ -1660,6 +1799,12 @@ class PodcastController(val platform: PodcastPlatform) {
   private suspend fun sendAudiobookshelfPosition(episode: Episode) {
     if (!state.value.audiobookshelf.signedIn)
       throw PodcastProblem("Sign in to Audiobookshelf before sending a position")
+    requireMatchingServerOrigin(
+      episode,
+      state.value.audiobookshelf.baseUrl,
+      "Audiobookshelf",
+      "sending a position",
+    )
     val position =
       episodePosition(
         episode,
@@ -1697,6 +1842,7 @@ class PodcastController(val platform: PodcastPlatform) {
   private suspend fun sendPlexPosition(episode: Episode) {
     if (!state.value.plex.signedIn)
       throw PodcastProblem("Sign in to Plex before sending a position")
+    requireMatchingServerOrigin(episode, state.value.plex.baseUrl, "Plex", "sending a position")
     val position =
       episodePosition(
         episode,

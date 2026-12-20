@@ -174,29 +174,41 @@ fun plexTracks(body: String): Pair<String, List<PlexTrack>> {
  * Converts a Plex audio track or audiobook to a Cadence [Episode]. [Episode.audioUrl] is
  * credential-free; `X-Plex-Token` is attached in [Episode.downloadHeaders] right before download.
  */
-fun plexToEpisode(server: String, track: PlexTrack): Episode? {
+fun plexToEpisode(server: String, track: PlexTrack): Episode? =
+  plexToEpisodeWithLegacyVersion(server, track)?.first
+
+internal fun plexToEpisodeWithLegacyVersion(
+  server: String,
+  track: PlexTrack,
+): Pair<Episode, String>? {
   if (track.durationMs <= 0 || !track.partKey.startsWith("/")) return null
   val base = server.trimEnd('/')
   val ext = jellyfinExtension(track.container)
   val posMs = track.viewOffsetMs.coerceIn(0, track.durationMs)
   val show = listOf(track.artist, track.album).filter { it.isNotBlank() }.joinToString(" — ")
-  return Episode(
-      backend = PLEX_BACKEND,
-      id = track.ratingKey,
-      title = track.title,
-      audioUrl = "$base${track.partKey}?download=1",
-      durationMs = track.durationMs,
-      positionMs = posMs,
-      revision = "plex:${posMs / 1000}",
-      audioVersion =
-        digest("$PLEX_BACKEND|${track.ratingKey}|${track.size}|$ext|${track.durationMs}"),
-      extension = ext,
-      podcastId = "$PLEX_BACKEND:${track.parentKey.ifBlank { track.ratingKey }}",
-      podcastTitle = show,
-      summary = track.summary,
-      published = track.year,
-    )
-    .takeIf { runCatching { it.validate() }.isSuccess }
+  val legacyAudioVersion =
+    digest("$PLEX_BACKEND|${track.ratingKey}|${track.size}|$ext|${track.durationMs}")
+  val episode =
+    Episode(
+        backend = PLEX_BACKEND,
+        id = track.ratingKey,
+        title = track.title,
+        audioUrl = "$base${track.partKey}?download=1",
+        durationMs = track.durationMs,
+        positionMs = posMs,
+        revision = "plex:${posMs / 1000}",
+        audioVersion =
+          digest(
+            "$PLEX_BACKEND|${normalizedHttpsOrigin(base) ?: base}|${track.ratingKey}|${track.size}|$ext|${track.durationMs}",
+          ),
+        extension = ext,
+        podcastId = "$PLEX_BACKEND:${track.parentKey.ifBlank { track.ratingKey }}",
+        podcastTitle = show,
+        summary = track.summary,
+        published = track.year,
+      )
+      .takeIf { runCatching { it.validate() }.isSuccess } ?: return null
+  return episode to legacyAudioVersion
 }
 
 /** Calls the Plex Media Server API; [onSignedOut] runs on HTTP 401. */
