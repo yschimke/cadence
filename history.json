@@ -1,6 +1,6 @@
 {
     "formatVersion": "compose-preview-history/v1",
-    "generatedFrom": "1f48dd31e35da89e4632aeac258d9a67722b4617",
+    "generatedFrom": "48d07f469d6103269771f667200720a5a3a4700e",
     "previews": {
         "composeApp/activity__MainActivity": {
             "path": "renders/composeApp/activity__MainActivity.png",
@@ -5934,6 +5934,13 @@
             "path": "renders/composeApp/HomeEmptyPreview_Home_empty-571e68af.png",
             "versions": [
                 {
+                    "blob": "cc179836cb5a110052b4e32b0399fe53db8a5a6a",
+                    "commit": "48d07f469d6103269771f667200720a5a3a4700e",
+                    "date": "2026-12-20T00:35:23Z",
+                    "sourceSha": "ad0967f0",
+                    "commits": 1
+                },
+                {
                     "blob": "a0466c87c1beabe184444392e936f757eff0a8ec",
                     "commit": "b052bf122d09d59aadc1e624510a5debfbf1dde6",
                     "date": "2026-11-25T07:49:08Z",
@@ -6032,7 +6039,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 14,
+            "observations": 15,
             "unstable": false,
             "flapCount": 0
         },
@@ -6167,6 +6174,13 @@
         "composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeHeadphonesPreview_Home — headphones connected": {
             "path": "renders/composeApp/HomeHeadphonesPreview_Home_headphones_connected-71a28d46.png",
             "versions": [
+                {
+                    "blob": "6895d57bf4995d09e30fc7e49ea0d69c59b11caf",
+                    "commit": "48d07f469d6103269771f667200720a5a3a4700e",
+                    "date": "2026-12-20T00:35:23Z",
+                    "sourceSha": "ad0967f0",
+                    "commits": 1
+                },
                 {
                     "blob": "a9484374099d1ba1bd431863c8829edcaa5df421",
                     "commit": "9c872ee6027530dcb45869b0e83f30939fcc472d",
@@ -6308,13 +6322,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 20,
+            "observations": 21,
             "unstable": false,
             "flapCount": 0
         },
         "composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeLibraryPreview_Home — library": {
             "path": "renders/composeApp/HomeLibraryPreview_Home_library-7701225c.png",
             "versions": [
+                {
+                    "blob": "513c957d994d0214d7b96c1c5c5d866a3a128d81",
+                    "commit": "48d07f469d6103269771f667200720a5a3a4700e",
+                    "date": "2026-12-20T00:35:23Z",
+                    "sourceSha": "ad0967f0",
+                    "commits": 1
+                },
                 {
                     "blob": "1201f0a35202aff7173a8d6de0ff34d675d495f4",
                     "commit": "9c872ee6027530dcb45869b0e83f30939fcc472d",
@@ -6463,7 +6484,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 21,
+            "observations": 22,
             "unstable": false,
             "flapCount": 0
         },
