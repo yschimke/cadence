@@ -1,3 +1,4 @@
+<<< intentional gradle file corruption to trigger early build failure >>>
 rootProject.name = "Cadence"
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
