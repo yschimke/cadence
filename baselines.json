@@ -556,7 +556,7 @@
     "functionName": "HomeEmptyPreview",
     "module": "composeApp",
     "renderBasename": "HomeEmptyPreview_Home_empty-571e68af.png",
-    "sha256": "bea641d5ed474c5b17e9fd615c04d086297d32c5ad4970abe6b057c6885589ee",
+    "sha256": "281af407d08f846f0a2661787b66b7fbefc1747cc38328d0c3b268fb6d0d04ff",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt"
   },
   "composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeFreshPreview_Home \u2014 new releases": {
@@ -580,7 +580,7 @@
     "functionName": "HomeHeadphonesPreview",
     "module": "composeApp",
     "renderBasename": "HomeHeadphonesPreview_Home_headphones_connected-71a28d46.png",
-    "sha256": "02062b6bbd156a0bad937d6b628e1a81848a46f2a02080da72da5147e44a9524",
+    "sha256": "7c863be4914c12a7340cd48317c2c5d19dc89e9d2e34db6230fd20f570dde384",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt"
   },
   "composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeLibraryPreview_Home \u2014 library": {
@@ -588,7 +588,7 @@
     "functionName": "HomeLibraryPreview",
     "module": "composeApp",
     "renderBasename": "HomeLibraryPreview_Home_library-7701225c.png",
-    "sha256": "8e91f23b9c51072a5daa240d5f85240f2eb6eeb0f159bc29910dbefe492b36d0",
+    "sha256": "8d3f9507e828ae735d22a13f88cd862bdba8390e38f94e1d9557a8bea60dbd96",
     "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/ScreenPreviews.kt"
   },
   "composeApp/ee.schimke.cadence.preview.ScreenPreviewsKt.HomeReadyToCopyPreview_Home \u2014 ready to copy": {
