@@ -1,11 +1,27 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-20T00:46:11.490Z",
+  "generatedAt": "2026-12-20T08:36:48.200Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "8bc72cffed16e53799286eef8a012fc9e405cc9e",
+        "subject": "fix: check server origin before sending progress and namespace self-hosted audioVersion (#842)",
+        "at": "2026-12-20T08:20:59Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "dcbf7a0cc24381661269a88e7be7ffd45236aa9c",
+        "subject": "ci: only run baseline profiles on schedule, release, or generator changes (#844)",
+        "at": "2026-12-20T00:21:21Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "ad0967f00e67d833b2029462ef3b07ccd6024659",
         "subject": "chore: add explicit device spec to Home screen previews (#841)",
@@ -466,22 +482,6 @@
         "sha": "b0bca630d91beaf99665c63955b77132c64d6ab9",
         "subject": "chore(deps): update github-actions (#780)",
         "at": "2026-12-03T02:13:01Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "27ee51c14cf7e5b1d06579843e6738bbe53784a1",
-        "subject": "chore(deps): update yschimke/compose-ai-tools action to v2.109.0 (#781)",
-        "at": "2026-12-03T02:08:33Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "dca2a92a31b794157eff29110639c9ec96e99504",
-        "subject": "fix(deps): update metro to v1.6.1 (#778)",
-        "at": "2026-12-02T19:38:16Z",
         "author": "renovate[bot]",
         "previewIds": [],
         "components": []
