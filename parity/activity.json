@@ -1,11 +1,43 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-20T09:35:04.871Z",
+  "generatedAt": "2026-12-20T12:10:20.169Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "c2c6abb3e6a0397f921715ebf909b53919a1cfe9",
+        "subject": "chore(main): release 1.0.0 (#850)",
+        "at": "2026-12-20T11:56:39Z",
+        "author": "github-actions[bot]",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "8556fc256b056387398d9eca1d51deb970aaba9f",
+        "subject": "fix: inline preview-release-diff workflow to fix broken action pin (#849)",
+        "at": "2026-12-20T11:51:08Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "d0bd23bc35061900f82479e120f003aab02d91e5",
+        "subject": "ci: pass baseline-profiles write permissions through release workflows (#848)",
+        "at": "2026-12-20T10:33:31Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "c5a39216d123f1dce40b6611df80b138a9f8baa5",
+        "subject": "build: cut 1.0.0 next and bump minor on each release (#846)",
+        "at": "2026-12-20T10:07:06Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "e7cc8cb4e81057ddd3975f1e46fa42384413685a",
         "subject": "chore(main): release 0.1.47 (#838)",
@@ -450,38 +482,6 @@
         "sha": "f887f2e3264f319bf8f64dc0536d6604669743fc",
         "subject": "chore(deps): update github-actions (#787)",
         "at": "2026-12-04T03:13:49Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "caa66b814580d729080491f8d8c79978f18a33c1",
-        "subject": "fix(deps): update dependency ee.schimke.composeai:compose-preview-daemon-bom to v3.30.2 (#788)",
-        "at": "2026-12-04T00:05:11Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "bb620985cb52a229a304b56c85f7edddab7a08fe",
-        "subject": "chore(deps): update yschimke/android-simulator action to v0.23.0 (#786)",
-        "at": "2026-12-03T19:34:57Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "19ca36c3febbf7ddb9e028b1597c6b34f290cb4c",
-        "subject": "chore(deps): update yschimke/android-simulator action to v0.21.0 (#785)",
-        "at": "2026-12-03T09:04:36Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "c015a5ed113d492bffc1f9829e9b1994a62a6260",
-        "subject": "fix(deps): update remote-compose (#779)",
-        "at": "2026-12-03T08:50:11Z",
         "author": "renovate[bot]",
         "previewIds": [],
         "components": []
