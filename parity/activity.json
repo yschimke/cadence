@@ -1,11 +1,19 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-19T23:06:46.153Z",
+  "generatedAt": "2026-12-20T00:46:11.490Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "ad0967f00e67d833b2029462ef3b07ccd6024659",
+        "subject": "chore: add explicit device spec to Home screen previews (#841)",
+        "at": "2026-12-20T00:09:28Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "e0f13de4833013f50d38ef2c45815cc492e785b5",
         "subject": "perf: commit baseline profiles and schedule weekly refresh PR (#840)",
@@ -474,14 +482,6 @@
         "sha": "dca2a92a31b794157eff29110639c9ec96e99504",
         "subject": "fix(deps): update metro to v1.6.1 (#778)",
         "at": "2026-12-02T19:38:16Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "26bd0eef2d8066683e34187e0f192988d24b5953",
-        "subject": "fix(deps): update androidx to v1.0.0-alpha04 (#777)",
-        "at": "2026-12-02T19:09:37Z",
         "author": "renovate[bot]",
         "previewIds": [],
         "components": []
