@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.1.47](https://github.com/yschimke/cadence/compare/v0.1.46...v0.1.47) (2026-12-19)
+
+
+### Bug Fixes
+
+* **deps:** update rc-players to 4.16.0 ([#837](https://github.com/yschimke/cadence/issues/837)) ([4e793c7](https://github.com/yschimke/cadence/commit/4e793c7e32e871cec383d40b7111a8d7e0525e3d))
+* harden desktop OAuth CSRF/XSS, secret file permissions, Subsonic salt, and CI workflow ([#839](https://github.com/yschimke/cadence/issues/839)) ([fab6fe9](https://github.com/yschimke/cadence/commit/fab6fe929b7fe219cd752201af8bb804f824c091))
+
+
+### Performance Improvements
+
+* commit baseline profiles and schedule weekly refresh PR ([#840](https://github.com/yschimke/cadence/issues/840)) ([e0f13de](https://github.com/yschimke/cadence/commit/e0f13de4833013f50d38ef2c45815cc492e785b5))
+
 ## [0.1.46](https://github.com/yschimke/cadence/compare/v0.1.45...v0.1.46) (2026-12-18)
 
 
