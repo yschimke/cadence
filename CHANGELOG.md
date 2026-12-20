@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0](https://github.com/yschimke/cadence/compare/v0.1.47...v1.0.0) (2026-12-20)
+
+
+### Bug Fixes
+
+* inline preview-release-diff workflow to fix broken action pin ([#849](https://github.com/yschimke/cadence/issues/849)) ([8556fc2](https://github.com/yschimke/cadence/commit/8556fc256b056387398d9eca1d51deb970aaba9f))
+
 ## [0.1.47](https://github.com/yschimke/cadence/compare/v0.1.46...v0.1.47) (2026-12-19)
 
 

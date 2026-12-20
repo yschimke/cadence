@@ -8,7 +8,7 @@ plugins {
   alias(libs.plugins.playPublisher)
 }
 
-val appVersionName = "0.1.47" // x-release-please-version
+val appVersionName = "1.0.0" // x-release-please-version
 val appVersionCode =
   appVersionName
     .split(".", "-")
