@@ -38,7 +38,11 @@ import ee.schimke.cadence.sync.ManageSyncContent
 private val themedModifier
   @Composable get() = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
 
-@Preview(name = "Home — empty", showBackground = true)
+@Preview(
+  name = "Home — empty",
+  showBackground = true,
+  device = "spec:width=411dp,height=900dp,dpi=420",
+)
 @Composable
 internal fun HomeEmptyPreview() {
   AndroidMaterialTheme {
@@ -80,7 +84,11 @@ internal fun HomeEmptyHeadphonesPreview() {
   }
 }
 
-@Preview(name = "Home — library", showBackground = true, heightDp = 1400)
+@Preview(
+  name = "Home — library",
+  showBackground = true,
+  device = "spec:width=411dp,height=1400dp,dpi=420",
+)
 @Composable
 internal fun HomeLibraryPreview() {
   AndroidMaterialTheme {
@@ -118,7 +126,11 @@ internal fun HomeHeadphoneControlsPreview() {
   }
 }
 
-@Preview(name = "Home — headphones connected", showBackground = true, heightDp = 900)
+@Preview(
+  name = "Home — headphones connected",
+  showBackground = true,
+  device = "spec:width=411dp,height=900dp,dpi=420",
+)
 @Composable
 internal fun HomeHeadphonesPreview() {
   AndroidMaterialTheme {
