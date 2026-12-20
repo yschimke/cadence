@@ -324,11 +324,15 @@ class ThirdPartyServicesTest {
     controller.importSnapshot(podcastJson.encodeToString(mismatched))
     val absEp = controller.state.value.library.playlist!!.episodes[0]
     val plexEp = controller.state.value.library.playlist!!.episodes[1]
+    platform.downloadedKeys += listOf(absEp.key, plexEp.key)
+    assertTrue(controller.run { prepare() })
     controller.setEpisodePosition(absEp.key, 120_000)
     controller.setEpisodePosition(plexEp.key, 120_000)
 
     assertFalse(controller.run { sendPosition(absEp.key) })
+    assertTrue(controller.status.value.contains("doesn't match your signed-in Audiobookshelf"))
     assertFalse(controller.run { sendPosition(plexEp.key) })
+    assertTrue(controller.status.value.contains("doesn't match your signed-in Plex"))
     assertEquals(null, platform.lastPatchUrl)
     assertEquals(null, platform.lastPlexProgressUrl)
   }
@@ -416,6 +420,322 @@ class ThirdPartyServicesTest {
     val plexA = plexToEpisode("https://plex-a.example", track)!!
     val plexB = plexToEpisode("https://plex-b.example", track)!!
     assertTrue(plexA.audioVersion != plexB.audioVersion)
+  }
+
+  @Test
+  fun migratesLegacySubsonicProgressAndCompletionsOnSameServerRefresh() = runBlocking {
+    val platform = MockServicePlatform()
+    val s1LegacyVersion = digest("$SUBSONIC_BACKEND|s1|5000000|mp3|210000")
+    val s2LegacyVersion = digest("$SUBSONIC_BACKEND|s2|25000000|flac|240000")
+    val legacyS1 =
+      Episode(
+        backend = SUBSONIC_BACKEND,
+        id = "s1",
+        title = "Lap One",
+        audioUrl = "https://MUSIC.EXAMPLE:443/rest/download?id=s1",
+        durationMs = 210_000,
+        positionMs = 45_000,
+        revision = "subsonic:0",
+        audioVersion = s1LegacyVersion,
+        extension = "mp3",
+      )
+    val legacyS2 =
+      Episode(
+        backend = SUBSONIC_BACKEND,
+        id = "s2",
+        title = "Deep End",
+        audioUrl = "https://music.example/rest/download?id=s2",
+        durationMs = 240_000,
+        positionMs = 0,
+        revision = "subsonic:0",
+        audioVersion = s2LegacyVersion,
+        extension = "flac",
+      )
+    val legacyFirstCompletion =
+      Completion(
+        sectionId = digest("${legacyS2.key}|$s2LegacyVersion|0|60000"),
+        observedRevision = "subsonic:0",
+        episodeKey = legacyS2.key,
+        audioVersion = s2LegacyVersion,
+        startMs = 0,
+        endMs = 60_000,
+      )
+    val legacyLaterCompletion =
+      Completion(
+        sectionId = digest("${legacyS2.key}|$s2LegacyVersion|120000|180000"),
+        observedRevision = "subsonic:0",
+        episodeKey = legacyS2.key,
+        audioVersion = s2LegacyVersion,
+        startMs = 120_000,
+        endMs = 180_000,
+      )
+    val initialState =
+      LocalPodcastState(
+        library =
+          PodcastLibrary(
+            playlist = PlaylistSnapshot(name = "Swim Mix", episodes = listOf(legacyS1, legacyS2)),
+            source = PodcastSourceKind.Subsonic,
+            sourceList = "${SUBSONIC_PLAYLIST_PREFIX}pl1",
+            episodeProgress =
+              mapOf(
+                legacyS1.key to EpisodeProgress(s1LegacyVersion, "subsonic:0", 90_000, 1_000L),
+              ),
+            completions = listOf(legacyFirstCompletion, legacyLaterCompletion),
+          ),
+      )
+    platform.storedState = podcastJson.encodeToString(initialState)
+
+    val controller = PodcastController(platform)
+    controller.load()
+    controller.signInSubsonic("https://music.example", "bob", "pw")
+    controller.importSubsonic("${SUBSONIC_PLAYLIST_PREFIX}pl1", 10)
+
+    val library = controller.state.value.library
+    library.validate()
+    val refreshedS1 = library.playlist!!.episodes.first { it.id == "s1" }
+    val refreshedS2 = library.playlist.episodes.first { it.id == "s2" }
+
+    assertNotEquals(s1LegacyVersion, refreshedS1.audioVersion)
+    assertEquals(90_000L, refreshedS1.positionMs)
+    assertEquals(refreshedS1.audioVersion, library.episodeProgress[refreshedS1.key]?.audioVersion)
+    assertEquals(90_000L, episodePosition(refreshedS1, library))
+
+    assertNotEquals(s2LegacyVersion, refreshedS2.audioVersion)
+    assertEquals(60_000L, refreshedS2.positionMs)
+    assertEquals(60_000L, episodePosition(refreshedS2, library))
+    assertTrue(
+      library.completions
+        .filter { it.episodeKey == refreshedS2.key }
+        .all {
+          it.audioVersion == refreshedS2.audioVersion
+        },
+    )
+    // Migrated out-of-order completion still advances once the bridging middle section is played.
+    val bridge =
+      Completion(
+        sectionId = digest("${refreshedS2.key}|${refreshedS2.audioVersion}|60000|120000"),
+        observedRevision = "subsonic:0",
+        episodeKey = refreshedS2.key,
+        audioVersion = refreshedS2.audioVersion,
+        startMs = 60_000,
+        endMs = 120_000,
+      )
+    assertEquals(180_000L, advancedPosition(refreshedS2, library.completions + bridge))
+  }
+
+  @Test
+  fun doesNotMigrateLegacySubsonicProgressAcrossDifferentServers() = runBlocking {
+    val platform = MockServicePlatform()
+    val s1LegacyVersion = digest("$SUBSONIC_BACKEND|s1|5000000|mp3|210000")
+    val legacyOtherServerS1 =
+      Episode(
+        backend = SUBSONIC_BACKEND,
+        id = "s1",
+        title = "Lap One",
+        audioUrl = "https://other-music.example/rest/download?id=s1",
+        durationMs = 210_000,
+        positionMs = 45_000,
+        revision = "subsonic:0",
+        audioVersion = s1LegacyVersion,
+        extension = "mp3",
+      )
+    val legacyCompletion =
+      Completion(
+        sectionId = digest("${legacyOtherServerS1.key}|$s1LegacyVersion|0|60000"),
+        observedRevision = "subsonic:0",
+        episodeKey = legacyOtherServerS1.key,
+        audioVersion = s1LegacyVersion,
+        startMs = 0,
+        endMs = 60_000,
+      )
+    val initialState =
+      LocalPodcastState(
+        library =
+          PodcastLibrary(
+            playlist = PlaylistSnapshot(name = "Old Mix", episodes = listOf(legacyOtherServerS1)),
+            source = PodcastSourceKind.Subsonic,
+            sourceList = "${SUBSONIC_PLAYLIST_PREFIX}pl1",
+            episodeProgress =
+              mapOf(
+                legacyOtherServerS1.key to
+                  EpisodeProgress(s1LegacyVersion, "subsonic:0", 90_000, 1_000L),
+              ),
+            completions = listOf(legacyCompletion),
+          ),
+      )
+    platform.storedState = podcastJson.encodeToString(initialState)
+
+    val controller = PodcastController(platform)
+    controller.load()
+    controller.signInSubsonic("https://music.example", "bob", "pw")
+    controller.importSubsonic("${SUBSONIC_PLAYLIST_PREFIX}pl1", 10)
+
+    val firstLibrary = controller.state.value.library
+    val firstS1 = firstLibrary.playlist!!.episodes.first { it.id == "s1" }
+    assertEquals(0L, firstS1.positionMs)
+    assertEquals(0L, episodePosition(firstS1, firstLibrary))
+    assertEquals(s1LegacyVersion, firstLibrary.episodeProgress[firstS1.key]?.audioVersion)
+    assertEquals(s1LegacyVersion, firstLibrary.completions.single().audioVersion)
+
+    // A second refresh on the new server must still keep the old server's legacy progress isolated.
+    controller.importSubsonic("${SUBSONIC_PLAYLIST_PREFIX}pl1", 10)
+    val secondLibrary = controller.state.value.library
+    val secondS1 = secondLibrary.playlist!!.episodes.first { it.id == "s1" }
+    assertEquals(0L, secondS1.positionMs)
+    assertEquals(0L, episodePosition(secondS1, secondLibrary))
+    assertEquals(s1LegacyVersion, secondLibrary.episodeProgress[secondS1.key]?.audioVersion)
+  }
+
+  @Test
+  fun migratesLegacySelfHostedProgressOnSameServerAndSecondSourceRefresh() = runBlocking {
+    val platform = MockServicePlatform()
+    val absLegacyVersion = digest("$AUDIOBOOKSHELF_BACKEND|li_book_1|ino_1|3600000")
+    val subLegacyVersion = digest("$SUBSONIC_BACKEND|s1|5000000|mp3|210000")
+    val legacyBook =
+      Episode(
+        backend = AUDIOBOOKSHELF_BACKEND,
+        id = "li_book_1",
+        title = "Dune",
+        audioUrl = "https://abs.example/api/items/li_book_1/file/ino_1/download",
+        durationMs = 3_600_000,
+        positionMs = 300_000,
+        revision = "abs:1700000000000:300",
+        audioVersion = absLegacyVersion,
+        extension = "m4a",
+      )
+    val legacySub =
+      Episode(
+        backend = SUBSONIC_BACKEND,
+        id = "s1",
+        title = "Lap One",
+        audioUrl = "https://music.example/rest/download?id=s1",
+        durationMs = 210_000,
+        positionMs = 50_000,
+        revision = "subsonic:0",
+        audioVersion = subLegacyVersion,
+        extension = "mp3",
+      )
+    val initialState =
+      LocalPodcastState(
+        library =
+          PodcastLibrary(
+            playlist = PlaylistSnapshot(name = "Paired", episodes = listOf(legacyBook, legacySub)),
+            source = PodcastSourceKind.Audiobookshelf,
+            sourceList = AUDIOBOOKSHELF_IN_PROGRESS,
+            second =
+              SecondSource(
+                kind = PodcastSourceKind.Subsonic,
+                list = "${SUBSONIC_PLAYLIST_PREFIX}pl1",
+                name = "Swim Mix",
+                latest = 2,
+              ),
+            episodeProgress =
+              mapOf(
+                legacyBook.key to
+                  EpisodeProgress(absLegacyVersion, "abs:1700000000000:300", 900_000, 1_000L),
+                legacySub.key to EpisodeProgress(subLegacyVersion, "subsonic:0", 120_000, 1_000L),
+              ),
+          ),
+      )
+    platform.storedState = podcastJson.encodeToString(initialState)
+
+    val controller = PodcastController(platform)
+    controller.load()
+    controller.signInAudiobookshelf("https://abs.example", "alice", "secret")
+    controller.signInSubsonic("https://music.example", "bob", "pw")
+    controller.refreshSource()
+
+    val library = controller.state.value.library
+    val refreshedBook = library.playlist!!.episodes.first { it.id == "li_book_1" }
+    val refreshedSub = library.playlist.episodes.first { it.id == "s1" }
+
+    assertNotEquals(absLegacyVersion, refreshedBook.audioVersion)
+    assertEquals(900_000L, episodePosition(refreshedBook, library))
+    assertTrue(controller.run { prepare() })
+    assertTrue(controller.run { sendPosition(refreshedBook.key) })
+    val patchJson = Json.parseToJsonElement(platform.lastPatchBody!!).jsonObject
+    assertEquals(900.0, patchJson["currentTime"]!!.jsonPrimitive.double)
+
+    assertNotEquals(subLegacyVersion, refreshedSub.audioVersion)
+    assertEquals(120_000L, refreshedSub.positionMs)
+    assertEquals(120_000L, episodePosition(refreshedSub, library))
+
+    // Jellyfin and Plex also migrate same-server legacy progress on refresh.
+    val jfLegacyVersion = digest("$JELLYFIN_BACKEND|jf_book_1|90000000|m4a|3600000")
+    val legacyJf =
+      Episode(
+        backend = JELLYFIN_BACKEND,
+        id = "jf_book_1",
+        title = "The Hobbit",
+        audioUrl = "https://jf.example/Items/jf_book_1/Download",
+        durationMs = 3_600_000,
+        positionMs = 120_000,
+        revision = "jellyfin:120",
+        audioVersion = jfLegacyVersion,
+        extension = "m4a",
+      )
+    platform.storedState =
+      podcastJson.encodeToString(
+        LocalPodcastState(
+          library =
+            PodcastLibrary(
+              playlist = PlaylistSnapshot(name = "Audiobooks", episodes = listOf(legacyJf)),
+              source = PodcastSourceKind.Jellyfin,
+              sourceList = JELLYFIN_AUDIOBOOKS,
+              episodeProgress =
+                mapOf(
+                  legacyJf.key to EpisodeProgress(jfLegacyVersion, "jellyfin:120", 480_000, 1_000L),
+                ),
+            ),
+        ),
+      )
+    val jfController = PodcastController(platform)
+    jfController.load()
+    jfController.signInJellyfin("https://jf.example", "carol", "secret")
+    jfController.importJellyfin(JELLYFIN_AUDIOBOOKS, 5)
+    val refreshedJf = jfController.state.value.library.playlist!!.episodes.single()
+    assertNotEquals(jfLegacyVersion, refreshedJf.audioVersion)
+    assertEquals(480_000L, episodePosition(refreshedJf, jfController.state.value.library))
+
+    val plexLegacyVersion = digest("$PLEX_BACKEND|501|45000000|m4a|1800000")
+    val legacyPlex =
+      Episode(
+        backend = PLEX_BACKEND,
+        id = "501",
+        title = "Chapter One",
+        audioUrl = "https://plex.example:32400/library/parts/99/1700/book.m4b?download=1",
+        durationMs = 1_800_000,
+        positionMs = 120_000,
+        revision = "plex:120",
+        audioVersion = plexLegacyVersion,
+        extension = "m4a",
+      )
+    platform.storedState =
+      podcastJson.encodeToString(
+        LocalPodcastState(
+          library =
+            PodcastLibrary(
+              playlist = PlaylistSnapshot(name = "Swim Beats", episodes = listOf(legacyPlex)),
+              source = PodcastSourceKind.Plex,
+              sourceList = "${PLEX_PLAYLIST_PREFIX}901",
+              episodeProgress =
+                mapOf(
+                  legacyPlex.key to EpisodeProgress(plexLegacyVersion, "plex:120", 600_000, 1_000L),
+                ),
+            ),
+        ),
+      )
+    val plexController = PodcastController(platform)
+    plexController.load()
+    plexController.startPlexPin()
+    plexController.pollPlexPin()
+    plexController.importPlex("${PLEX_PLAYLIST_PREFIX}901", 5)
+    val refreshedPlex = plexController.state.value.library.playlist!!.episodes.single()
+    assertNotEquals(plexLegacyVersion, refreshedPlex.audioVersion)
+    assertEquals(600_000L, episodePosition(refreshedPlex, plexController.state.value.library))
+    assertTrue(plexController.run { prepare() })
+    assertTrue(plexController.run { sendPosition(refreshedPlex.key) })
+    assertTrue(platform.lastPlexProgressUrl!!.contains("time=600000"))
   }
 
   private class MockServicePlatform : PodcastPlatform {

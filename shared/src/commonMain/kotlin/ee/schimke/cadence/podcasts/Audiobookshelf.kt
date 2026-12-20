@@ -311,7 +311,13 @@ fun audiobookshelfToEpisode(
   server: String,
   item: AudiobookshelfItem,
   progress: AudiobookshelfProgress?,
-): Episode? {
+): Episode? = audiobookshelfToEpisodeWithLegacyVersion(server, item, progress)?.first
+
+internal fun audiobookshelfToEpisodeWithLegacyVersion(
+  server: String,
+  item: AudiobookshelfItem,
+  progress: AudiobookshelfProgress?,
+): Pair<Episode, String>? {
   val base = server.trimEnd('/')
   val durationMs = (item.durationSeconds * 1000).toLong()
   if (durationMs <= 0 || item.audioFiles.isEmpty()) return null
@@ -333,27 +339,30 @@ fun audiobookshelfToEpisode(
   val partUrls =
     if (single) emptyList()
     else item.audioFiles.map { "$base/api/items/${item.id}/file/${it.ino}/download" }
-  return Episode(
-      backend = AUDIOBOOKSHELF_BACKEND,
-      id = episodeId,
-      title = item.title,
-      audioUrl = audioUrl,
-      durationMs = durationMs,
-      positionMs = posMs,
-      revision = rev,
-      audioVersion =
-        digest(
-          "$AUDIOBOOKSHELF_BACKEND|${normalizedHttpsOrigin(base) ?: base}|$episodeId|$inos|$durationMs",
-        ),
-      extension = extension,
-      podcastId = "$AUDIOBOOKSHELF_BACKEND:${item.id}",
-      podcastTitle = item.showTitle,
-      summary = item.summary,
-      published = item.published,
-      audioParts = partUrls,
-      chapterMs = item.chaptersMs,
-    )
-    .takeIf { runCatching { it.validate() }.isSuccess }
+  val legacyAudioVersion = digest("$AUDIOBOOKSHELF_BACKEND|$episodeId|$inos|$durationMs")
+  val episode =
+    Episode(
+        backend = AUDIOBOOKSHELF_BACKEND,
+        id = episodeId,
+        title = item.title,
+        audioUrl = audioUrl,
+        durationMs = durationMs,
+        positionMs = posMs,
+        revision = rev,
+        audioVersion =
+          digest(
+            "$AUDIOBOOKSHELF_BACKEND|${normalizedHttpsOrigin(base) ?: base}|$episodeId|$inos|$durationMs",
+          ),
+        extension = extension,
+        podcastId = "$AUDIOBOOKSHELF_BACKEND:${item.id}",
+        podcastTitle = item.showTitle,
+        summary = item.summary,
+        published = item.published,
+        audioParts = partUrls,
+        chapterMs = item.chaptersMs,
+      )
+      .takeIf { runCatching { it.validate() }.isSuccess } ?: return null
+  return episode to legacyAudioVersion
 }
 
 /** Calls the Audiobookshelf API with Bearer auth; [onSignedOut] runs on HTTP 401. */

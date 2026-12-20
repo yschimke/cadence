@@ -148,32 +148,41 @@ internal fun jellyfinExtension(container: String): String =
  * (10,000 ticks per millisecond). [Episode.audioUrl] is credential-free; the `MediaBrowser`
  * `Authorization` header is attached right before downloading.
  */
-fun jellyfinToEpisode(server: String, item: JellyfinItem): Episode? {
+fun jellyfinToEpisode(server: String, item: JellyfinItem): Episode? =
+  jellyfinToEpisodeWithLegacyVersion(server, item)?.first
+
+internal fun jellyfinToEpisodeWithLegacyVersion(
+  server: String,
+  item: JellyfinItem,
+): Pair<Episode, String>? {
   val durationMs = item.runTimeTicks / 10_000L
   if (durationMs <= 0) return null
   val base = server.trimEnd('/')
   val ext = jellyfinExtension(item.container)
   val posMs = (item.playbackPositionTicks / 10_000L).coerceIn(0, durationMs)
   val show = listOf(item.artist, item.album).filter { it.isNotBlank() }.joinToString(" — ")
-  return Episode(
-      backend = JELLYFIN_BACKEND,
-      id = item.id,
-      title = item.name,
-      audioUrl = "$base/Items/${encodeQueryComponent(item.id)}/Download",
-      durationMs = durationMs,
-      positionMs = posMs,
-      revision = "jellyfin:${posMs / 1000}",
-      audioVersion =
-        digest(
-          "$JELLYFIN_BACKEND|${normalizedHttpsOrigin(base) ?: base}|${item.id}|${item.size}|$ext|$durationMs",
-        ),
-      extension = ext,
-      podcastId = "$JELLYFIN_BACKEND:${item.albumId.ifBlank { item.id }}",
-      podcastTitle = show,
-      summary = item.overview,
-      published = item.year,
-    )
-    .takeIf { runCatching { it.validate() }.isSuccess }
+  val legacyAudioVersion = digest("$JELLYFIN_BACKEND|${item.id}|${item.size}|$ext|$durationMs")
+  val episode =
+    Episode(
+        backend = JELLYFIN_BACKEND,
+        id = item.id,
+        title = item.name,
+        audioUrl = "$base/Items/${encodeQueryComponent(item.id)}/Download",
+        durationMs = durationMs,
+        positionMs = posMs,
+        revision = "jellyfin:${posMs / 1000}",
+        audioVersion =
+          digest(
+            "$JELLYFIN_BACKEND|${normalizedHttpsOrigin(base) ?: base}|${item.id}|${item.size}|$ext|$durationMs",
+          ),
+        extension = ext,
+        podcastId = "$JELLYFIN_BACKEND:${item.albumId.ifBlank { item.id }}",
+        podcastTitle = show,
+        summary = item.overview,
+        published = item.year,
+      )
+      .takeIf { runCatching { it.validate() }.isSuccess } ?: return null
+  return episode to legacyAudioVersion
 }
 
 /** Calls the Jellyfin REST API; [onSignedOut] runs on HTTP 401. */
