@@ -4,6 +4,16 @@ on:
   push:
     branches: [main]
   pull_request:
+    paths:
+      - 'composeApp/**'
+      - 'shared/**'
+      - 'rcsp/**'
+      - 'swimUi/**'
+      - 'wearCompanionContract/**'
+      - 'gradle/**'
+      - '*.gradle.kts'
+      - 'gradle.properties'
+      - '.github/workflows/android-device-tests.yml'
   workflow_dispatch:
 
 concurrency:

@@ -76,7 +76,12 @@ android {
   buildFeatures { buildConfig = true }
   packaging { resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" } }
   // Robolectric (HeadphoneTemplatesTest) reads the app's resources.
-  testOptions { unitTests { isIncludeAndroidResources = true } }
+  testOptions {
+    unitTests {
+      isIncludeAndroidResources = true
+      all { it.maxParallelForks = 2 }
+    }
+  }
   val releaseKeystorePath = System.getenv("CADENCE_KEYSTORE_PATH")
   signingConfigs {
     if (releaseKeystorePath != null) {
