@@ -14,8 +14,62 @@ permissions:
   contents: read
 
 jobs:
+  # Decide which heavy CI lanes a pull request can affect. Uses negative pathspecs (fail-safe:
+  # any new module or build file runs everything). Pushes to main, manual dispatches, unreadable
+  # bases and empty diffs always run everything.
+  changes:
+    name: Build changes
+    runs-on: ubuntu-latest
+    outputs:
+      android: ${{ steps.filter.outputs.android }}
+      desktop: ${{ steps.filter.outputs.desktop }}
+      devcontainer: ${{ steps.filter.outputs.devcontainer }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Classify changed paths
+        id: filter
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          android=true
+          desktop=true
+          devcontainer=true
+          if [ "$EVENT_NAME" = pull_request ] && \
+            git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null && \
+            [ -n "$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")" ]
+          then
+            if [ -z "$(git diff --name-only "$BASE_SHA" "$HEAD_SHA" -- . \
+              ':!docs/**' ':!*.md' ':!desktopApp/**' ':!tests/**' ':!.devcontainer/**' \
+              ':!simulator/**' ':!release-please-config.json' ':!.release-please-manifest.json')" ]; then
+              android=false
+            fi
+            if [ -z "$(git diff --name-only "$BASE_SHA" "$HEAD_SHA" -- . \
+              ':!docs/**' ':!*.md' ':!composeApp/**' ':!wearApp/**' ':!swimUi/**' \
+              ':!wearCompanionContract/**' ':!mobileBaselineProfile/**' ':!wearBaselineProfile/**' \
+              ':!simulator/**' ':!.devcontainer/**' ':!release-please-config.json' \
+              ':!.release-please-manifest.json')" ]; then
+              desktop=false
+            fi
+            if git diff --quiet "$BASE_SHA" "$HEAD_SHA" -- .devcontainer; then
+              devcontainer=false
+            fi
+          fi
+          {
+            echo "android=$android"
+            echo "desktop=$desktop"
+            echo "devcontainer=$devcontainer"
+          } | tee -a "$GITHUB_OUTPUT"
+
   assemble:
     name: Assemble debug APK
+    needs: changes
+    if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.android != 'false') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -46,23 +100,30 @@ jobs:
 
   test:
     name: Unit tests
+    needs: changes
+    if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.android != 'false' || needs.changes.outputs.devcontainer == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      RUN_ANDROID: ${{ needs.changes.result != 'success' || needs.changes.outputs.android != 'false' }}
     steps:
       # Maven Central answers runners with HTTP 429 under load; Google's mirror doesn't.
-      - uses: yschimke/renovate-config/.github/actions/gradle-central-mirror@main # zizmor: ignore[unpinned-uses]
+      - if: env.RUN_ANDROID == 'true'
+        uses: yschimke/renovate-config/.github/actions/gradle-central-mirror@main # zizmor: ignore[unpinned-uses]
       - uses: actions/checkout@v7.0.1
 
       - name: Check devcontainer configuration
         run: python3 .devcontainer/test_config.py
 
       - name: Set up JDK 21
+        if: env.RUN_ANDROID == 'true'
         uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin
           java-version: 21.0.13+100000002.0.LTS
 
       - name: Set up Android SDK
+        if: env.RUN_ANDROID == 'true'
         uses: android-actions/setup-android@v4.0.4
         with:
           packages: >-
@@ -71,13 +132,15 @@ jobs:
             build-tools;37.0.0
 
       - name: Set up Gradle
+        if: env.RUN_ANDROID == 'true'
         uses: gradle/actions/setup-gradle@v6.5.0
 
       - name: Run unit tests
+        if: env.RUN_ANDROID == 'true'
         run: ./gradlew :composeApp:testDebugUnitTest --stacktrace
 
       - name: Upload test reports
-        if: always()
+        if: always() && env.RUN_ANDROID == 'true'
         uses: actions/upload-artifact@v7.0.2
         with:
           name: test-reports
@@ -88,6 +151,8 @@ jobs:
 
   lint:
     name: Android lint
+    needs: changes
+    if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.android != 'false') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -127,6 +192,8 @@ jobs:
 
   multiplatform:
     name: Desktop and browser
+    needs: changes
+    if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.desktop != 'false') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -158,4 +225,6 @@ jobs:
 
   desktop-installers:
     name: Desktop installers
+    needs: changes
+    if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.desktop != 'false') }}
     uses: ./.github/workflows/desktop-package.yml
