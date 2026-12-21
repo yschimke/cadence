@@ -1,11 +1,19 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-20T12:10:20.169Z",
+  "generatedAt": "2026-12-21T06:40:26.811Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "1362dd82803b19c0af61da68421861e0c1f6abbf",
+        "subject": "build: drop the 1.0.0 release-as pin now 1.0.0 is out (#851)",
+        "at": "2026-12-20T12:05:01Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "c2c6abb3e6a0397f921715ebf909b53919a1cfe9",
         "subject": "chore(main): release 1.0.0 (#850)",
@@ -475,14 +483,6 @@
         "subject": "fix: eject USB via the drive notification, and clearer desktop copy errors (#789)",
         "at": "2026-12-04T07:46:18Z",
         "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "f887f2e3264f319bf8f64dc0536d6604669743fc",
-        "subject": "chore(deps): update github-actions (#787)",
-        "at": "2026-12-04T03:13:49Z",
-        "author": "renovate[bot]",
         "previewIds": [],
         "components": []
       }
