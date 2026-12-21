@@ -14,24 +14,14 @@ permissions:
 jobs:
   package:
     name: Package ${{ matrix.platform }}
-    # Pull requests validate desktop packaging on Linux only so macOS/Windows runners stay free for
-    # main pushes and releases.
-    if: ${{ github.event_name != 'pull_request' || matrix.os == 'ubuntu-latest' }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: ubuntu-latest
-            platform: linux-x64
-            format: deb
-          - os: windows-latest
-            platform: windows-x64
-            format: msi
-          - os: macos-15
-            platform: macos-arm64
-            format: dmg
+        # Pull requests validate desktop packaging on Linux only so macOS/Windows runners stay free
+        # for main pushes and releases.
+        include: ${{ fromJSON(github.event_name == 'pull_request' && '[{"os":"ubuntu-latest","platform":"linux-x64","format":"deb"}]' || '[{"os":"ubuntu-latest","platform":"linux-x64","format":"deb"},{"os":"windows-latest","platform":"windows-x64","format":"msi"},{"os":"macos-15","platform":"macos-arm64","format":"dmg"}]') }}
     defaults:
       run:
         shell: bash
