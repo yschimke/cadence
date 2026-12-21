@@ -1,11 +1,19 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-21T06:40:26.811Z",
+  "generatedAt": "2026-12-21T14:51:45.911Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "bdfb6dc97a0a384cd35da1b3cb7205f2188ee33c",
+        "subject": "ci: gate build lanes by changed paths and parallelize app unit tests (#852)",
+        "at": "2026-12-21T14:40:31Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "1362dd82803b19c0af61da68421861e0c1f6abbf",
         "subject": "build: drop the 1.0.0 release-as pin now 1.0.0 is out (#851)",
@@ -474,14 +482,6 @@
         "sha": "eeeff180267a8b0900b6bd5c95d1559c4dfb8915",
         "subject": "feat(app): debug-only cadence://screen/<name> links to top-level screens (#790)",
         "at": "2026-12-04T11:27:39Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "acf518c50bd786dfe1c35af1066d16fd89132a87",
-        "subject": "fix: eject USB via the drive notification, and clearer desktop copy errors (#789)",
-        "at": "2026-12-04T07:46:18Z",
         "author": "Yuri Schimke",
         "previewIds": [],
         "components": []
