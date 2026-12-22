@@ -1,11 +1,43 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-21T14:51:45.911Z",
+  "generatedAt": "2026-12-22T19:12:04.204Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "fbd228e143540bd5f57435014c422e6ac6245c7f",
+        "subject": "fix(wear): fit the now playing widget to the watch's slot (#857)",
+        "at": "2026-12-22T18:48:55Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "8d9af03fface84cbb0fe87cff44544113f819aac",
+        "subject": "fix(wear): stop the now playing and playlist widgets cutting off centred text (#856)",
+        "at": "2026-12-22T18:34:10Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "77665859124c62425bbf91031ba2965a90fb6d02",
+        "subject": "fix(wear): stop the podcast sync widget cutting off its text (#854)",
+        "at": "2026-12-22T17:37:07Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "f81409bd784bcf4d587cbe009bf3e4b5361a3a2a",
+        "subject": "ci: skip macOS and Windows desktop installer runners on pull requests (#853)",
+        "at": "2026-12-21T14:49:49Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "bdfb6dc97a0a384cd35da1b3cb7205f2188ee33c",
         "subject": "ci: gate build lanes by changed paths and parallelize app unit tests (#852)",
@@ -451,38 +483,6 @@
         "subject": "chore(deps): update github-actions (#794)",
         "at": "2026-12-06T01:43:18Z",
         "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "31a3535410881493cb38c920165616d2c191ca65",
-        "subject": "chore(deps): update yschimke/android-simulator action to v0.30.0 (#793)",
-        "at": "2026-12-05T09:25:20Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "2b67849cccbf5223fe1fda1a3dab7491c9ac0fbd",
-        "subject": "chore(deps): update github-actions (#792)",
-        "at": "2026-12-04T22:27:14Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "caf4872432f5991c47190822acae2c3b9f14c3ab",
-        "subject": "chore(deps): update yschimke/android-simulator action to v0.28.0 (#791)",
-        "at": "2026-12-04T17:12:22Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "eeeff180267a8b0900b6bd5c95d1559c4dfb8915",
-        "subject": "feat(app): debug-only cadence://screen/<name> links to top-level screens (#790)",
-        "at": "2026-12-04T11:27:39Z",
-        "author": "Yuri Schimke",
         "previewIds": [],
         "components": []
       }

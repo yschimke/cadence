@@ -17735,7 +17735,7 @@
       "wireframe": "wireframes/wearapp-modeandcontrolswearwidgetrectangularpreview.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt",
       "sourceModule": ":wearApp",
-      "bodyLine": 827,
+      "bodyLine": 855,
       "sourceDirectory": "wearApp",
       "sourceFunction": "ModeAndControlsWearWidgetRectangularPreview",
       "parameters": [
@@ -17781,7 +17781,7 @@
       "wireframe": "wireframes/wearapp-modeandcontrolswearwidgetroundpreview.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt",
       "sourceModule": ":wearApp",
-      "bodyLine": 839,
+      "bodyLine": 867,
       "sourceDirectory": "wearApp",
       "sourceFunction": "ModeAndControlsWearWidgetRoundPreview",
       "parameters": [
@@ -17827,9 +17827,55 @@
       "wireframe": "wireframes/wearapp-modeandcontrolswearwidgetsquirclepreview.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt",
       "sourceModule": ":wearApp",
-      "bodyLine": 847,
+      "bodyLine": 875,
       "sourceDirectory": "wearApp",
       "sourceFunction": "ModeAndControlsWearWidgetSquirclePreview",
+      "parameters": [
+        {
+          "name": "params",
+          "type": "WearWidgetParams"
+        },
+        {
+          "name": "background",
+          "type": "Color",
+          "hasDefault": true
+        },
+        {
+          "name": "content",
+          "type": "() -> Unit",
+          "composableSlot": true
+        }
+      ]
+    },
+    {
+      "componentId": "wearApp/ModeAndControlsWearWidgetStockWatchPreview",
+      "images": [
+        {
+          "variant": "ideal",
+          "path": "images/wearapp-modeandcontrolswearwidgetstockwatchpreview/ideal__default.png",
+          "state": "default",
+          "width": 363,
+          "height": 260,
+          "livePreview": "https://preview.coo.ee/cadence/p/wearapp-modeandcontrolswearwidgetstockwatchpreview__ideal__default",
+          "previewId": "module_3a77656172417070__module_77656172417070__ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetStockWatchPreview_Now_playing___stock_watch",
+          "previewParams": {
+            "showBackground": true,
+            "backgroundColor": 4287269518
+          },
+          "density": 2
+        }
+      ],
+      "greenlines": [],
+      "redlines": [],
+      "section": ":wearApp",
+      "group": "Previews",
+      "caption": "Now playing · stock watch",
+      "wireframe": "wireframes/wearapp-modeandcontrolswearwidgetstockwatchpreview.svg",
+      "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt",
+      "sourceModule": ":wearApp",
+      "bodyLine": 902,
+      "sourceDirectory": "wearApp",
+      "sourceFunction": "ModeAndControlsWearWidgetStockWatchPreview",
       "parameters": [
         {
           "name": "params",
@@ -17873,7 +17919,7 @@
       "wireframe": "wireframes/wearapp-localaudioplaylistwearwidgetrectangularpreview.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt",
       "sourceModule": ":wearApp",
-      "bodyLine": 876,
+      "bodyLine": 931,
       "sourceDirectory": "wearApp",
       "sourceFunction": "LocalAudioPlaylistWearWidgetRectangularPreview",
       "parameters": [
@@ -17919,7 +17965,7 @@
       "wireframe": "wireframes/wearapp-localaudioplaylistwearwidgetroundpreview.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt",
       "sourceModule": ":wearApp",
-      "bodyLine": 886,
+      "bodyLine": 941,
       "sourceDirectory": "wearApp",
       "sourceFunction": "LocalAudioPlaylistWearWidgetRoundPreview",
       "parameters": [
@@ -17965,7 +18011,7 @@
       "wireframe": "wireframes/wearapp-localaudioplaylistwearwidgetsquirclepreview.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt",
       "sourceModule": ":wearApp",
-      "bodyLine": 896,
+      "bodyLine": 951,
       "sourceDirectory": "wearApp",
       "sourceFunction": "LocalAudioPlaylistWearWidgetSquirclePreview",
       "parameters": [
@@ -18011,7 +18057,7 @@
       "wireframe": "wireframes/wearapp-syncstatuswearwidgetrectangularpreview.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt",
       "sourceModule": ":wearApp",
-      "bodyLine": 906,
+      "bodyLine": 961,
       "sourceDirectory": "wearApp",
       "sourceFunction": "SyncStatusWearWidgetRectangularPreview",
       "parameters": [
@@ -18057,7 +18103,7 @@
       "wireframe": "wireframes/wearapp-syncstatuswearwidgetroundpreview.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt",
       "sourceModule": ":wearApp",
-      "bodyLine": 914,
+      "bodyLine": 969,
       "sourceDirectory": "wearApp",
       "sourceFunction": "SyncStatusWearWidgetRoundPreview",
       "parameters": [
@@ -18103,7 +18149,7 @@
       "wireframe": "wireframes/wearapp-syncstatuswearwidgetsquirclepreview.svg",
       "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt",
       "sourceModule": ":wearApp",
-      "bodyLine": 922,
+      "bodyLine": 977,
       "sourceDirectory": "wearApp",
       "sourceFunction": "SyncStatusWearWidgetSquirclePreview",
       "parameters": [
@@ -18150,7 +18196,7 @@
     "ee.schimke.cadence (CadenceTheme)"
   ],
   "renderer": "compose-preview 2.113.1",
-  "generatedAt": "2026-12-21T14:51:42.030Z",
+  "generatedAt": "2026-12-22T19:12:00.005Z",
   "failures": [
     {
       "id": "render-failed--googleoauthactivity--activity-googleoauthactivity",
@@ -18222,7 +18268,7 @@
   "componentsFile": "components.json",
   "source": {
     "repo": "yschimke/cadence",
-    "ref": "bdfb6dc97a0a384cd35da1b3cb7205f2188ee33c",
+    "ref": "fbd228e143540bd5f57435014c422e6ac6245c7f",
     "module": ""
   }
 }
