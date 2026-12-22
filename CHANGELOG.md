@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.1.0](https://github.com/yschimke/cadence/compare/v1.0.0...v1.1.0) (2026-12-22)
+
+
+### Bug Fixes
+
+* **wear:** fit the now playing widget to the watch's slot ([#857](https://github.com/yschimke/cadence/issues/857)) ([fbd228e](https://github.com/yschimke/cadence/commit/fbd228e143540bd5f57435014c422e6ac6245c7f))
+* **wear:** stop the now playing and playlist widgets cutting off centred text ([#856](https://github.com/yschimke/cadence/issues/856)) ([8d9af03](https://github.com/yschimke/cadence/commit/8d9af03fface84cbb0fe87cff44544113f819aac))
+* **wear:** stop the podcast sync widget cutting off its text ([#854](https://github.com/yschimke/cadence/issues/854)) ([7766585](https://github.com/yschimke/cadence/commit/77665859124c62425bbf91031ba2965a90fb6d02))
+
 ## [1.0.0](https://github.com/yschimke/cadence/compare/v0.1.47...v1.0.0) (2026-12-20)
 
 
