@@ -530,7 +530,7 @@ private fun SyncStatusWidgetContent(snapshot: HeadsetSnapshot, compact: Boolean)
     when (sync) {
       is CompanionSyncStatus.Running ->
         sync.syncLap?.let { "Lap ${it.lap} of ${sync.filesTotal}" } ?: sync.progressLabel
-      CompanionSyncStatus.Unavailable -> "Open Cadence on your phone"
+      CompanionSyncStatus.Unavailable -> "Open Cadence on phone"
       else -> null
     }
   RemoteColumn(
@@ -567,9 +567,15 @@ private fun SyncStatusWidgetContent(snapshot: HeadsetSnapshot, compact: Boolean)
       } else {
         SyncRing(sync, compact = false)
       }
-      RemoteColumn(horizontalAlignment = RemoteAlignment.CenterHorizontally) {
+      // Centred text has to fill the width: the watch's renderer centres it within the space it was
+      // offered, so in a box that only wraps the text it starts too far right and is cut off.
+      RemoteColumn(
+        modifier = RemoteModifier.fillMaxWidth(),
+        horizontalAlignment = RemoteAlignment.CenterHorizontally,
+      ) {
         RemoteText(
           text = sync.widgetLabel.rs,
+          modifier = RemoteModifier.fillMaxWidth(),
           style = RemoteMaterialTheme.typography.titleSmall,
           color = colors.onSurface,
           textAlign = RemoteTextAlign.Center,
@@ -579,6 +585,7 @@ private fun SyncStatusWidgetContent(snapshot: HeadsetSnapshot, compact: Boolean)
         if (detail != null) {
           RemoteText(
             text = detail.rs,
+            modifier = RemoteModifier.fillMaxWidth(),
             style = RemoteMaterialTheme.typography.bodySmall,
             color = colors.onSurfaceVariant,
             textAlign = RemoteTextAlign.Center,
