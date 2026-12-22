@@ -54,6 +54,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.glance.wear.AssociateWithGlanceWearWidget
 import androidx.glance.wear.GlanceWearWidget
 import androidx.glance.wear.GlanceWearWidgetService
@@ -62,6 +63,7 @@ import androidx.glance.wear.WearWidgetDocument
 import androidx.glance.wear.color
 import androidx.glance.wear.core.ContainerInfo
 import androidx.glance.wear.core.WearWidgetParams
+import androidx.glance.wear.core.WidgetInstanceId
 import androidx.glance.wear.tooling.preview.RectangularAllWidgetPreviewParams
 import androidx.glance.wear.tooling.preview.RoundAllWidgetPreviewParams
 import androidx.glance.wear.tooling.preview.SquircleAllWidgetPreviewParams
@@ -111,7 +113,8 @@ class ModeAndControlsWearWidget : GlanceWearWidget() {
       RemoteMaterialTheme {
         ModeAndControlsWidgetContent(
           snapshot = WearCompanionServices.gateway(context).snapshot.value,
-          compact = params.containerType == ContainerInfo.CONTAINER_TYPE_SMALL,
+          params = params,
+          fontScale = context.resources.configuration.fontScale,
         )
       }
     }
@@ -174,7 +177,12 @@ class SyncStatusWearWidgetService : GlanceWearWidgetService() {
  */
 @Composable
 @RemoteComposable
-private fun ModeAndControlsWidgetContent(snapshot: HeadsetSnapshot, compact: Boolean) {
+private fun ModeAndControlsWidgetContent(
+  snapshot: HeadsetSnapshot,
+  params: WearWidgetParams,
+  fontScale: Float = 1f,
+) {
+  val compact = params.isCompact
   val colors = RemoteMaterialTheme.colorScheme
   val playing = snapshot.media?.playing == true
   // Both candidates are source-to-storage records. Do not substitute an MP3 filename or Android
@@ -210,11 +218,19 @@ private fun ModeAndControlsWidgetContent(snapshot: HeadsetSnapshot, compact: Boo
     }
     return
   }
+  val lap = snapshot.nowPlayingLap
+  val layout =
+    NowPlayingLayout.of(
+      widthDp = params.widthDp,
+      heightDp = params.heightDp,
+      fontScale = fontScale,
+      hasLane = currentTrack != null && lap != null,
+    )
   RemoteColumn(
     modifier =
       RemoteModifier.fillMaxSize().semantics { contentDescription = "Now playing, $episode".rs },
     verticalArrangement =
-      RemoteArrangement.spacedBy(if (compact) 6.rdp else 10.rdp, RemoteAlignment.CenterVertically),
+      RemoteArrangement.spacedBy(layout.gap.rdp, RemoteAlignment.CenterVertically),
     horizontalAlignment = RemoteAlignment.CenterHorizontally,
   ) {
     // Centred text fills the width, or the watch's renderer cuts it off: see the sync widget.
@@ -225,15 +241,13 @@ private fun ModeAndControlsWidgetContent(snapshot: HeadsetSnapshot, compact: Boo
       RemoteText(
         text = episode.rs,
         modifier = RemoteModifier.fillMaxWidth(),
-        style =
-          if (compact) RemoteMaterialTheme.typography.titleSmall
-          else RemoteMaterialTheme.typography.titleMedium,
+        style = RemoteMaterialTheme.typography.titleMedium,
         color = if (currentTrack == null) colors.onSurfaceVariant else colors.onSurface,
         textAlign = RemoteTextAlign.Center,
         maxLines = 1,
         overflow = RemoteTextOverflow.Ellipsis,
       )
-      if (!compact && currentTrack != null) {
+      if (layout.showPodcast && currentTrack != null) {
         RemoteText(
           text = currentTrack.podcastTitle.rs,
           modifier = RemoteModifier.fillMaxWidth(),
@@ -245,14 +259,13 @@ private fun ModeAndControlsWidgetContent(snapshot: HeadsetSnapshot, compact: Boo
         )
       }
     }
-    val lap = snapshot.nowPlayingLap
-    if (!compact && currentTrack != null && lap != null) {
+    if (layout.laneHeight != null && lap != null) {
       SwimLaneProgress(
         lap = lap,
         modifier =
           RemoteModifier.fillMaxWidth(0.82f)
-            .height(22.rdp)
-            .clip(RemoteRoundedCornerShape(11.rdp))
+            .height(layout.laneHeight.rdp)
+            .clip(RemoteRoundedCornerShape((layout.laneHeight / 2).rdp))
             .semantics { contentDescription = lap.description.rs },
         colors = LaneColors.Night,
         progressPerSecond = snapshot.nowPlayingProgressPerSecond,
@@ -260,7 +273,8 @@ private fun ModeAndControlsWidgetContent(snapshot: HeadsetSnapshot, compact: Boo
     }
     RemoteRow(
       modifier = RemoteModifier.fillMaxWidth(),
-      horizontalArrangement = RemoteArrangement.spacedBy(6.rdp, RemoteAlignment.CenterHorizontally),
+      horizontalArrangement =
+        RemoteArrangement.spacedBy(layout.buttonGap.rdp, RemoteAlignment.CenterHorizontally),
       verticalAlignment = RemoteAlignment.CenterVertically,
     ) {
       TransportButton(
@@ -269,7 +283,7 @@ private fun ModeAndControlsWidgetContent(snapshot: HeadsetSnapshot, compact: Boo
         label = "Previous",
         enabled = snapshot.isSupported(RcspCommand.PreviousTrack),
         primary = false,
-        compact = compact,
+        compact = false,
       )
       TransportButton(
         action = widgetAction(if (playing) WidgetAction.Pause else WidgetAction.Play),
@@ -277,7 +291,7 @@ private fun ModeAndControlsWidgetContent(snapshot: HeadsetSnapshot, compact: Boo
         label = if (playing) "Pause" else "Play",
         enabled = snapshot.isSupported(if (playing) RcspCommand.Pause else RcspCommand.Play),
         primary = true,
-        compact = compact,
+        compact = false,
         rippling = playing,
       )
       TransportButton(
@@ -286,7 +300,7 @@ private fun ModeAndControlsWidgetContent(snapshot: HeadsetSnapshot, compact: Boo
         label = "Next",
         enabled = snapshot.isSupported(RcspCommand.NextTrack),
         primary = false,
-        compact = compact,
+        compact = false,
       )
     }
   }
@@ -841,7 +855,7 @@ private val WearWidgetParams.isCompact: Boolean
 fun ModeAndControlsWearWidgetRectangularPreview(
   @PreviewParameter(RectangularAllWidgetPreviewParams::class) params: WearWidgetParams,
 ) {
-  WidgetPreview(params) { ModeAndControlsWidgetContent(previewSnapshot, params.isCompact) }
+  WidgetPreview(params) { ModeAndControlsWidgetContent(previewSnapshot, params) }
 }
 
 @Preview(
@@ -853,7 +867,7 @@ fun ModeAndControlsWearWidgetRectangularPreview(
 fun ModeAndControlsWearWidgetRoundPreview(
   @PreviewParameter(RoundAllWidgetPreviewParams::class) params: WearWidgetParams,
 ) {
-  WidgetPreview(params) { ModeAndControlsWidgetContent(previewSnapshot, params.isCompact) }
+  WidgetPreview(params) { ModeAndControlsWidgetContent(previewSnapshot, params) }
 }
 
 @Preview(name = "Now playing · squircle", showBackground = true, backgroundColor = 0xFF8A8A8E)
@@ -861,7 +875,34 @@ fun ModeAndControlsWearWidgetRoundPreview(
 fun ModeAndControlsWearWidgetSquirclePreview(
   @PreviewParameter(SquircleAllWidgetPreviewParams::class) params: WearWidgetParams,
 ) {
-  WidgetPreview(params) { ModeAndControlsWidgetContent(previewSnapshot, params.isCompact) }
+  WidgetPreview(params) { ModeAndControlsWidgetContent(previewSnapshot, params) }
+}
+
+/**
+ * The slots a stock Wear OS 7 watch gives a tile and a large widget, on 227 dp and 216 dp screens.
+ */
+class StockWatchPreviewParams : PreviewParameterProvider<WearWidgetParams> {
+  override val values =
+    sequenceOf(165.6f to 114.2f, 187.4f to 112f, 156.8f to 109f, 177.5f to 96f).map {
+      (width, height) ->
+      WearWidgetParams(
+        instanceId = WidgetInstanceId(WidgetInstanceId.WIDGET_CAROUSEL_NAMESPACE, 0),
+        containerType = ContainerInfo.CONTAINER_TYPE_LARGE,
+        widthDp = width,
+        heightDp = height,
+        horizontalPaddingDp = 8f,
+        verticalPaddingDp = 8f,
+        cornerRadiusDp = 26f,
+      )
+    }
+}
+
+@Preview(name = "Now playing · stock watch", showBackground = true, backgroundColor = 0xFF8A8A8E)
+@Composable
+fun ModeAndControlsWearWidgetStockWatchPreview(
+  @PreviewParameter(StockWatchPreviewParams::class) params: WearWidgetParams,
+) {
+  WidgetPreview(params) { ModeAndControlsWidgetContent(previewSnapshot, params) }
 }
 
 /** Playing: the play/pause button is a pool of moving water. */
@@ -880,7 +921,7 @@ fun ModeAndControlsWearWidgetAnimatedPreview(
   val seconds = rememberPreviewSeconds()
   key(seconds) {
     WidgetPreview(params) {
-      SwimClockAt(seconds) { ModeAndControlsWidgetContent(previewSnapshot, params.isCompact) }
+      SwimClockAt(seconds) { ModeAndControlsWidgetContent(previewSnapshot, params) }
     }
   }
 }
