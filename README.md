@@ -1,6 +1,6 @@
 # Accessibility Report
 
-_Auto-generated from `compose-preview/a11y/pr`. 9 preview(s) across 1 module(s) · 9 error(s) · 0 warning(s) · 0 info._
+_Auto-generated from `compose-preview/a11y/pr`. 10 preview(s) across 1 module(s) · 10 error(s) · 0 warning(s) · 0 info._
 
 Browse inline; image URLs are pinned to the commit SHA on the baseline branch so links keep resolving after merge.
 
@@ -49,6 +49,14 @@ Browse inline; image URLs are pinned to the commit SHA on the baseline branch so
 ### `ModeAndControlsWearWidgetSquirclePreview`
 
 <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/a11y/pr/renders/wearApp/ModeAndControlsWearWidgetSquirclePreview_Now_playing_squircle-f7452489.a11y.png" width="400" />
+
+| # | Level | Rule | Element | Message |
+|--:|---|---|---|---|
+| 1 | ERROR | SpeakableTextPresentCheck | androidx.compose.remote.player.view.RemoteComposePlayer | This item may not have a label readable by screen readers. |
+
+### `ModeAndControlsWearWidgetStockWatchPreview`
+
+<img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/a11y/pr/renders/wearApp/ModeAndControlsWearWidgetStockWatchPreview_Now_playing_stock_watch-bfbc2d8b.a11y.png" width="400" />
 
 | # | Level | Rule | Element | Message |
 |--:|---|---|---|---|

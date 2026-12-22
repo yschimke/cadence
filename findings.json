@@ -115,6 +115,25 @@
       "variant": ""
     },
     {
+      "annotatedBasename": "ModeAndControlsWearWidgetStockWatchPreview_Now_playing_stock_watch-bfbc2d8b.a11y.png",
+      "cleanBasename": "ModeAndControlsWearWidgetStockWatchPreview_Now_playing_stock_watch-bfbc2d8b.png",
+      "findings": [
+        {
+          "boundsInScreen": "0,0,363,260",
+          "level": "ERROR",
+          "message": "This item may not have a label readable by screen readers.",
+          "type": "SpeakableTextPresentCheck",
+          "viewDescription": "androidx.compose.remote.player.view.RemoteComposePlayer"
+        }
+      ],
+      "functionName": "ModeAndControlsWearWidgetStockWatchPreview",
+      "module": "wearApp",
+      "previewId": "ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetStockWatchPreview_Now playing \u00b7 stock watch",
+      "rendersDir": "wearApp",
+      "sourceFile": "src/main/kotlin/ee/schimke/cadence/wear/widgets/CadenceWearWidgets.kt",
+      "variant": ""
+    },
+    {
       "annotatedBasename": "SyncStatusWearWidgetRectangularPreview_Sync_rectangular-ecd1feeb.a11y.png",
       "cleanBasename": "SyncStatusWearWidgetRectangularPreview_Sync_rectangular-ecd1feeb.png",
       "findings": [
