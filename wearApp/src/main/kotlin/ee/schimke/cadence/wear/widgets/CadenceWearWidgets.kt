@@ -217,9 +217,14 @@ private fun ModeAndControlsWidgetContent(snapshot: HeadsetSnapshot, compact: Boo
       RemoteArrangement.spacedBy(if (compact) 6.rdp else 10.rdp, RemoteAlignment.CenterVertically),
     horizontalAlignment = RemoteAlignment.CenterHorizontally,
   ) {
-    RemoteColumn(horizontalAlignment = RemoteAlignment.CenterHorizontally) {
+    // Centred text fills the width, or the watch's renderer cuts it off: see the sync widget.
+    RemoteColumn(
+      modifier = RemoteModifier.fillMaxWidth(),
+      horizontalAlignment = RemoteAlignment.CenterHorizontally,
+    ) {
       RemoteText(
         text = episode.rs,
+        modifier = RemoteModifier.fillMaxWidth(),
         style =
           if (compact) RemoteMaterialTheme.typography.titleSmall
           else RemoteMaterialTheme.typography.titleMedium,
@@ -231,6 +236,7 @@ private fun ModeAndControlsWidgetContent(snapshot: HeadsetSnapshot, compact: Boo
       if (!compact && currentTrack != null) {
         RemoteText(
           text = currentTrack.podcastTitle.rs,
+          modifier = RemoteModifier.fillMaxWidth(),
           style = RemoteMaterialTheme.typography.bodySmall,
           color = colors.onSurfaceVariant,
           textAlign = RemoteTextAlign.Center,
@@ -376,6 +382,7 @@ private fun LocalAudioPlaylistWidgetContent(snapshot: HeadsetSnapshot, itemLimit
     if (tracks.isEmpty()) {
       RemoteText(
         text = "No episodes on your headphones".rs,
+        modifier = RemoteModifier.fillMaxWidth(),
         style = RemoteMaterialTheme.typography.bodyMedium,
         color = colors.onSurfaceVariant,
         textAlign = RemoteTextAlign.Center,
