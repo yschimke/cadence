@@ -50,6 +50,7 @@ import androidx.compose.remote.creation.compose.text.RemoteTextAlign
 import androidx.compose.remote.creation.compose.text.RemoteTextOverflow
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
@@ -109,16 +110,31 @@ import kotlinx.coroutines.launch
  */
 class ModeAndControlsWearWidget : GlanceWearWidget() {
   override suspend fun provideWidgetData(context: Context, params: WearWidgetParams) =
-    WearWidgetDocument(background = WearWidgetBrush.color(WidgetColors.background.rc)) {
-      RemoteMaterialTheme {
-        ModeAndControlsWidgetContent(
-          snapshot = WearCompanionServices.gateway(context).snapshot.value,
-          params = params,
-          fontScale = context.resources.configuration.fontScale,
-        )
-      }
+    nowPlayingDocument(params) {
+      ModeAndControlsWidgetContent(
+        snapshot = WearCompanionServices.gateway(context).snapshot.value,
+        params = params,
+        fontScale = context.resources.configuration.fontScale,
+      )
     }
 }
+
+/**
+ * The large now playing widget draws edge to edge, so its swimming lane can run past the padding.
+ * Everything else in [ModeAndControlsWidgetContent] adds the padding itself.
+ */
+private fun nowPlayingDocument(
+  params: WearWidgetParams,
+  content: @Composable @RemoteComposable () -> Unit,
+) =
+  WearWidgetDocument(
+    edgeToEdge = !params.isCompact,
+    background = {
+      RemoteBox(RemoteModifier.fillMaxSize().background(WidgetColors.background.rc))
+    },
+  ) {
+    RemoteMaterialTheme { content() }
+  }
 
 @AssociateWithGlanceWearWidget(ModeAndControlsWearWidget::class)
 class ModeAndControlsWearWidgetService : GlanceWearWidgetService() {
@@ -221,21 +237,29 @@ private fun ModeAndControlsWidgetContent(
   val lap = snapshot.nowPlayingLap
   val layout =
     NowPlayingLayout.of(
-      widthDp = params.widthDp,
-      heightDp = params.heightDp,
+      slot =
+        NowPlayingLayout.Slot(
+          width = params.widthDp,
+          height = params.heightDp,
+          horizontalPadding = params.horizontalPaddingDp,
+          verticalPadding = params.verticalPaddingDp,
+          cornerRadius = params.cornerRadiusDp,
+        ),
       fontScale = fontScale,
       hasLane = currentTrack != null && lap != null,
     )
   RemoteColumn(
     modifier =
-      RemoteModifier.fillMaxSize().semantics { contentDescription = "Now playing, $episode".rs },
+      RemoteModifier.fillMaxSize().padding(vertical = params.verticalPaddingDp.rdp).semantics {
+        contentDescription = "Now playing, $episode".rs
+      },
     verticalArrangement =
       RemoteArrangement.spacedBy(layout.gap.rdp, RemoteAlignment.CenterVertically),
     horizontalAlignment = RemoteAlignment.CenterHorizontally,
   ) {
     // Centred text fills the width, or the watch's renderer cuts it off: see the sync widget.
     RemoteColumn(
-      modifier = RemoteModifier.fillMaxWidth(),
+      modifier = RemoteModifier.fillMaxWidth().padding(horizontal = params.horizontalPaddingDp.rdp),
       horizontalAlignment = RemoteAlignment.CenterHorizontally,
     ) {
       RemoteText(
@@ -260,21 +284,22 @@ private fun ModeAndControlsWidgetContent(
       }
     }
     if (layout.laneHeight != null && lap != null) {
-      SwimLaneProgress(
-        lap = lap,
-        modifier =
-          RemoteModifier.fillMaxWidth(0.82f)
-            .height(layout.laneHeight.rdp)
-            .clip(RemoteRoundedCornerShape((layout.laneHeight / 2).rdp))
-            .semantics { contentDescription = lap.description.rs },
-        colors = LaneColors.Night,
-        progressPerSecond = snapshot.nowPlayingProgressPerSecond,
-      )
+      RemoteBox(RemoteModifier.fillMaxWidth().padding(horizontal = layout.laneMargin.rdp)) {
+        SwimLaneProgress(
+          lap = lap,
+          modifier =
+            RemoteModifier.fillMaxWidth()
+              .height(layout.laneHeight.rdp)
+              .clip(RemoteRoundedCornerShape((layout.laneHeight / 2).rdp))
+              .semantics { contentDescription = lap.description.rs },
+          colors = LaneColors.Night,
+          progressPerSecond = snapshot.nowPlayingProgressPerSecond,
+        )
+      }
     }
     RemoteRow(
       modifier = RemoteModifier.fillMaxWidth(),
-      horizontalArrangement =
-        RemoteArrangement.spacedBy(layout.buttonGap.rdp, RemoteAlignment.CenterHorizontally),
+      horizontalArrangement = RemoteArrangement.spacedBy(6.rdp, RemoteAlignment.CenterHorizontally),
       verticalAlignment = RemoteAlignment.CenterVertically,
     ) {
       TransportButton(
@@ -847,6 +872,18 @@ private fun WidgetPreview(
   }
 }
 
+/** The now playing widget as the watch gets it, edge to edge when large, at a pinned moment. */
+@Composable
+private fun NowPlayingPreview(params: WearWidgetParams, seconds: Float = 0f) {
+  val document =
+    remember(params, seconds) {
+      nowPlayingDocument(params) {
+        SwimClockAt(seconds) { ModeAndControlsWidgetContent(previewSnapshot, params) }
+      }
+    }
+  WearWidgetPreview(document, params)
+}
+
 private val WearWidgetParams.isCompact: Boolean
   get() = containerType == ContainerInfo.CONTAINER_TYPE_SMALL
 
@@ -855,7 +892,7 @@ private val WearWidgetParams.isCompact: Boolean
 fun ModeAndControlsWearWidgetRectangularPreview(
   @PreviewParameter(RectangularAllWidgetPreviewParams::class) params: WearWidgetParams,
 ) {
-  WidgetPreview(params) { ModeAndControlsWidgetContent(previewSnapshot, params) }
+  NowPlayingPreview(params)
 }
 
 @Preview(
@@ -867,7 +904,7 @@ fun ModeAndControlsWearWidgetRectangularPreview(
 fun ModeAndControlsWearWidgetRoundPreview(
   @PreviewParameter(RoundAllWidgetPreviewParams::class) params: WearWidgetParams,
 ) {
-  WidgetPreview(params) { ModeAndControlsWidgetContent(previewSnapshot, params) }
+  NowPlayingPreview(params)
 }
 
 @Preview(name = "Now playing · squircle", showBackground = true, backgroundColor = 0xFF8A8A8E)
@@ -875,7 +912,7 @@ fun ModeAndControlsWearWidgetRoundPreview(
 fun ModeAndControlsWearWidgetSquirclePreview(
   @PreviewParameter(SquircleAllWidgetPreviewParams::class) params: WearWidgetParams,
 ) {
-  WidgetPreview(params) { ModeAndControlsWidgetContent(previewSnapshot, params) }
+  NowPlayingPreview(params)
 }
 
 /**
@@ -902,7 +939,7 @@ class StockWatchPreviewParams : PreviewParameterProvider<WearWidgetParams> {
 fun ModeAndControlsWearWidgetStockWatchPreview(
   @PreviewParameter(StockWatchPreviewParams::class) params: WearWidgetParams,
 ) {
-  WidgetPreview(params) { ModeAndControlsWidgetContent(previewSnapshot, params) }
+  NowPlayingPreview(params)
 }
 
 /** Playing: the play/pause button is a pool of moving water. */
@@ -919,11 +956,7 @@ fun ModeAndControlsWearWidgetAnimatedPreview(
   @PreviewParameter(RoundAllWidgetPreviewParams::class) params: WearWidgetParams,
 ) {
   val seconds = rememberPreviewSeconds()
-  key(seconds) {
-    WidgetPreview(params) {
-      SwimClockAt(seconds) { ModeAndControlsWidgetContent(previewSnapshot, params) }
-    }
-  }
+  key(seconds) { NowPlayingPreview(params, seconds) }
 }
 
 @Preview(name = "Playlist · rectangular", showBackground = true, backgroundColor = 0xFF8A8A8E)
