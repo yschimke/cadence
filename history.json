@@ -1,6 +1,6 @@
 {
     "formatVersion": "compose-preview-history/v1",
-    "generatedFrom": "66ce09e9295020b736153f5be65e289ef6980317",
+    "generatedFrom": "c6383a57d2d0592d968ca8ae4ed3f40c3808bd65",
     "previews": {
         "composeApp/activity__MainActivity": {
             "path": "renders/composeApp/activity__MainActivity.png",
@@ -9410,6 +9410,13 @@
             "path": "renders/wearApp/ModeAndControlsWearWidgetAnimatedPreview_Now_playing_animated-da6d1cec_PARAM_2.gif",
             "versions": [
                 {
+                    "blob": "4c6c808fcf9f46195a7698728a54380177b7b305",
+                    "commit": "c6383a57d2d0592d968ca8ae4ed3f40c3808bd65",
+                    "date": "2026-12-22T19:13:56Z",
+                    "sourceSha": "2d75e8c4",
+                    "commits": 1
+                },
+                {
                     "blob": "99f3bb1a0d6e5486cc1d6fe69f5070afb3a927af",
                     "commit": "66ce09e9295020b736153f5be65e289ef6980317",
                     "date": "2026-12-22T19:01:33Z",
@@ -9452,13 +9459,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 6,
+            "observations": 7,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetAnimatedPreview_Now playing · animated#3": {
             "path": "renders/wearApp/ModeAndControlsWearWidgetAnimatedPreview_Now_playing_animated-da6d1cec_PARAM_3.gif",
             "versions": [
+                {
+                    "blob": "b8357ba05d3159fdd2374250a878d2d216ef63ff",
+                    "commit": "c6383a57d2d0592d968ca8ae4ed3f40c3808bd65",
+                    "date": "2026-12-22T19:13:56Z",
+                    "sourceSha": "2d75e8c4",
+                    "commits": 1
+                },
                 {
                     "blob": "7b22342560619fe33e1690f261a916a5d3dc6856",
                     "commit": "66ce09e9295020b736153f5be65e289ef6980317",
@@ -9502,7 +9516,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 6,
+            "observations": 7,
             "unstable": false,
             "flapCount": 0
         },
@@ -9560,6 +9574,13 @@
             "path": "renders/wearApp/ModeAndControlsWearWidgetRectangularPreview_Now_playing_rectangular-71381054_PARAM_1.png",
             "versions": [
                 {
+                    "blob": "41665e8f835bf2e6f0489fb71d22fccfb0bfd30a",
+                    "commit": "c6383a57d2d0592d968ca8ae4ed3f40c3808bd65",
+                    "date": "2026-12-22T19:13:56Z",
+                    "sourceSha": "2d75e8c4",
+                    "commits": 1
+                },
+                {
                     "blob": "77907b5a0b796cb0bcbf03865156a938c06b913b",
                     "commit": "66ce09e9295020b736153f5be65e289ef6980317",
                     "date": "2026-12-22T19:01:33Z",
@@ -9595,7 +9616,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 5,
+            "observations": 6,
             "unstable": false,
             "flapCount": 0
         },
@@ -9675,6 +9696,13 @@
             "path": "renders/wearApp/ModeAndControlsWearWidgetRoundPreview_Now_playing_round_Samsung-4f203db6_PARAM_2.png",
             "versions": [
                 {
+                    "blob": "2a94455311d4ce251d3402c096ee8eb7ad423404",
+                    "commit": "c6383a57d2d0592d968ca8ae4ed3f40c3808bd65",
+                    "date": "2026-12-22T19:13:56Z",
+                    "sourceSha": "2d75e8c4",
+                    "commits": 1
+                },
+                {
                     "blob": "36adab0d1aed46a816064882045c3be02d018a43",
                     "commit": "66ce09e9295020b736153f5be65e289ef6980317",
                     "date": "2026-12-22T19:01:33Z",
@@ -9717,13 +9745,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 6,
+            "observations": 7,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetRoundPreview_Now playing · round (Samsung)#3": {
             "path": "renders/wearApp/ModeAndControlsWearWidgetRoundPreview_Now_playing_round_Samsung-4f203db6_PARAM_3.png",
             "versions": [
+                {
+                    "blob": "99a6b47b85d8dd2a9a28fba3e4c409e13e20c131",
+                    "commit": "c6383a57d2d0592d968ca8ae4ed3f40c3808bd65",
+                    "date": "2026-12-22T19:13:56Z",
+                    "sourceSha": "2d75e8c4",
+                    "commits": 1
+                },
                 {
                     "blob": "5c83bc43dc2d1ee25209f02a88d6a6bdbcca0e37",
                     "commit": "66ce09e9295020b736153f5be65e289ef6980317",
@@ -9767,7 +9802,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 6,
+            "observations": 7,
             "unstable": false,
             "flapCount": 0
         },
@@ -9861,6 +9896,13 @@
             "path": "renders/wearApp/ModeAndControlsWearWidgetSquirclePreview_Now_playing_squircle-f7452489_PARAM_2.png",
             "versions": [
                 {
+                    "blob": "cab1f544d20b727c64ac618da72b7a35656b5220",
+                    "commit": "c6383a57d2d0592d968ca8ae4ed3f40c3808bd65",
+                    "date": "2026-12-22T19:13:56Z",
+                    "sourceSha": "2d75e8c4",
+                    "commits": 1
+                },
+                {
                     "blob": "bb2a73aaadf386eee16ea6835d8da22d6b75edc4",
                     "commit": "66ce09e9295020b736153f5be65e289ef6980317",
                     "date": "2026-12-22T19:01:33Z",
@@ -9903,13 +9945,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 6,
+            "observations": 7,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetSquirclePreview_Now playing · squircle#3": {
             "path": "renders/wearApp/ModeAndControlsWearWidgetSquirclePreview_Now_playing_squircle-f7452489_PARAM_3.png",
             "versions": [
+                {
+                    "blob": "be141cea07a2a38c17802d41eaff3eae51260699",
+                    "commit": "c6383a57d2d0592d968ca8ae4ed3f40c3808bd65",
+                    "date": "2026-12-22T19:13:56Z",
+                    "sourceSha": "2d75e8c4",
+                    "commits": 1
+                },
                 {
                     "blob": "650d868651482aacca384597d450bdb6178b99c2",
                     "commit": "66ce09e9295020b736153f5be65e289ef6980317",
@@ -9953,13 +10002,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 6,
+            "observations": 7,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetStockWatchPreview_Now playing · stock watch": {
             "path": "renders/wearApp/ModeAndControlsWearWidgetStockWatchPreview_Now_playing_stock_watch-bfbc2d8b_PARAM_0.png",
             "versions": [
+                {
+                    "blob": "62adb79e81f3204eaa9e4210c5bc626c21dfa100",
+                    "commit": "c6383a57d2d0592d968ca8ae4ed3f40c3808bd65",
+                    "date": "2026-12-22T19:13:56Z",
+                    "sourceSha": "2d75e8c4",
+                    "commits": 1
+                },
                 {
                     "blob": "9b1373ec0c25c1a67bde3b0618f0227939b3935d",
                     "commit": "66ce09e9295020b736153f5be65e289ef6980317",
@@ -9968,13 +10024,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 1,
+            "observations": 2,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetStockWatchPreview_Now playing · stock watch#1": {
             "path": "renders/wearApp/ModeAndControlsWearWidgetStockWatchPreview_Now_playing_stock_watch-bfbc2d8b_PARAM_1.png",
             "versions": [
+                {
+                    "blob": "1174d596e5fb5a04e3de1c48f43dae5455676058",
+                    "commit": "c6383a57d2d0592d968ca8ae4ed3f40c3808bd65",
+                    "date": "2026-12-22T19:13:56Z",
+                    "sourceSha": "2d75e8c4",
+                    "commits": 1
+                },
                 {
                     "blob": "e6fa7db0ec7751ac62ff2aec0ee21a40a4332ec4",
                     "commit": "66ce09e9295020b736153f5be65e289ef6980317",
@@ -9983,13 +10046,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 1,
+            "observations": 2,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetStockWatchPreview_Now playing · stock watch#2": {
             "path": "renders/wearApp/ModeAndControlsWearWidgetStockWatchPreview_Now_playing_stock_watch-bfbc2d8b_PARAM_2.png",
             "versions": [
+                {
+                    "blob": "fa9cac21499118628bfacb281efeccdcdabf80af",
+                    "commit": "c6383a57d2d0592d968ca8ae4ed3f40c3808bd65",
+                    "date": "2026-12-22T19:13:56Z",
+                    "sourceSha": "2d75e8c4",
+                    "commits": 1
+                },
                 {
                     "blob": "829d141ededd01db11522b4a5b12f3f163689386",
                     "commit": "66ce09e9295020b736153f5be65e289ef6980317",
@@ -9998,13 +10068,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 1,
+            "observations": 2,
             "unstable": false,
             "flapCount": 0
         },
         "wearApp/ee.schimke.cadence.wear.widgets.CadenceWearWidgetsKt.ModeAndControlsWearWidgetStockWatchPreview_Now playing · stock watch#3": {
             "path": "renders/wearApp/ModeAndControlsWearWidgetStockWatchPreview_Now_playing_stock_watch-bfbc2d8b_PARAM_3.png",
             "versions": [
+                {
+                    "blob": "e7d75b163fe2206d0964539bab4cf292c6bf2663",
+                    "commit": "c6383a57d2d0592d968ca8ae4ed3f40c3808bd65",
+                    "date": "2026-12-22T19:13:56Z",
+                    "sourceSha": "2d75e8c4",
+                    "commits": 1
+                },
                 {
                     "blob": "04963154ce365d253c9d73ee41a41543333351b6",
                     "commit": "66ce09e9295020b736153f5be65e289ef6980317",
@@ -10013,7 +10090,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 1,
+            "observations": 2,
             "unstable": false,
             "flapCount": 0
         },
