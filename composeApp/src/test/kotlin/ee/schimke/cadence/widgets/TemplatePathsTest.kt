@@ -7,16 +7,16 @@ import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import org.junit.jupiter.api.extension.ExtendWith
 import org.robolectric.annotation.Config
+import org.robolectric.junit.jupiter.RobolectricExtension
 
 /**
  * Every bundled template's paths have something in them. Icons are captured as paths read from an
  * `android.graphics.Path`; a capture under Robolectric's legacy graphics, which stubs that class
  * out, writes each one empty and the widget draws its buttons without their icons.
  */
-@RunWith(RobolectricTestRunner::class)
+@ExtendWith(RobolectricExtension::class)
 @Config(sdk = [35])
 class TemplatePathsTest {
   private val catalog = File(requireNotNull(System.getProperty("cadence.livery.dir")))

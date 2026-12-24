@@ -17,10 +17,10 @@ import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlinx.coroutines.runBlocking
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import org.junit.jupiter.api.extension.ExtendWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.junit.jupiter.RobolectricExtension
 
 /**
  * Captures Home's status card designs (contract [StatusCardTemplate.CONTRACT]) and checks they are
@@ -29,7 +29,7 @@ import org.robolectric.annotation.GraphicsMode
  *
  * [StatusCardPlatformTest] draws the committed template with each of the contract's examples.
  */
-@RunWith(RobolectricTestRunner::class)
+@ExtendWith(RobolectricExtension::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "mdpi")
 class StatusCardTemplatesTest {

@@ -13,8 +13,8 @@ import android.widget.RemoteViews
 import ee.schimke.composeai.rcwidget.launcher.RcLauncherWidgets
 import ee.schimke.composeai.rcwidget.launcher.platformWidgetDocument
 import java.io.File
-import org.junit.rules.TestWatcher
-import org.junit.runner.Description
+import org.junit.jupiter.api.extension.BeforeEachCallback
+import org.junit.jupiter.api.extension.ExtensionContext
 import org.robolectric.Robolectric
 import org.robolectric.Shadows.shadowOf
 
@@ -26,11 +26,11 @@ import org.robolectric.Shadows.shadowOf
  * Robolectric runs the real player for Android 16 and 17. Put the SDKs on the class and every test
  * runs once on each:
  * ```
- * @RunWith(RobolectricTestRunner::class)
+ * @ExtendWith(RobolectricExtension::class)
  * @GraphicsMode(GraphicsMode.Mode.NATIVE)
- * @Config(sdk = [PlatformPlayerRule.ANDROID_16, PlatformPlayerRule.ANDROID_17], qualifiers = "mdpi")
+ * @Config(sdk = [PlatformPlayerExtension.ANDROID_16, PlatformPlayerExtension.ANDROID_17], qualifiers = "mdpi")
  * class MyWidgetTest {
- *   @get:Rule val player = PlatformPlayerRule()
+ *   @JvmField @RegisterExtension val player = PlatformPlayerExtension()
  *
  *   @Test fun draws() {
  *     player.widget(document, widthPx = 320, heightPx = 110).assertDraws()
@@ -45,12 +45,12 @@ import org.robolectric.Shadows.shadowOf
  * Each play tears its activity down once drawn: an animated document left playing keeps asking for
  * frames, and every later play in the test would spend its main-thread budget painting it.
  */
-class PlatformPlayerRule : TestWatcher() {
+class PlatformPlayerExtension : BeforeEachCallback {
   private var test = "test"
   private var plays = 0
 
-  override fun starting(description: Description) {
-    test = "${description.testClass.simpleName}.${description.methodName.substringBefore('[')}"
+  override fun beforeEach(context: ExtensionContext) {
+    test = "${context.requiredTestClass.simpleName}.${context.requiredTestMethod.name}"
     plays = 0
   }
 

@@ -96,6 +96,5 @@ dependencies {
   implementation(libs.glance.wear.tooling.preview)
   implementation(libs.wear.compose.remote.material3)
 
-  testImplementation(libs.junit)
-  testImplementation(libs.kotlin.test)
+  testImplementation(libs.kotlin.test.junit5)
 }

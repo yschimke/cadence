@@ -3,12 +3,12 @@ package ee.schimke.cadence.wear
 import ee.schimke.rcsp.EqualizerPreset
 import ee.schimke.rcsp.RcspCapabilities
 import ee.schimke.rcsp.RcspCommand
+import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.runBlocking
-import org.junit.Test
 
 class HeadsetGatewayTest {
   @Test

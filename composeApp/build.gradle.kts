@@ -166,11 +166,12 @@ dependencies {
   // Every notification's expanded body, from the same catalog (Android 16+).
   implementation(libs.livery.notifications)
 
-  testImplementation(libs.kotlin.test.junit)
+  testImplementation(libs.kotlin.test.junit5)
   // HeadphoneTemplatesTest: captures the widget's Livery templates with rc-players' Compose
   // Multiplatform creation API (livery-capture-cmp), as documents the launcher's player reads,
   // and checks the committed ones. Robolectric is for the icons' paths and the platform's player.
   testImplementation(libs.robolectric)
+  testImplementation(libs.robolectric.junit.platform)
   testImplementation(libs.coil.compose)
   testImplementation(libs.livery.instantiate)
   // Captures the widget's templates and keeps their catalog files current.

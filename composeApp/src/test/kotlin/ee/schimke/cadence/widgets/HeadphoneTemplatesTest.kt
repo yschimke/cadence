@@ -20,10 +20,10 @@ import kotlin.test.assertTrue
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import okio.ByteString.Companion.toByteString
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import org.junit.jupiter.api.extension.ExtendWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.junit.jupiter.RobolectricExtension
 
 /**
  * Captures the headphone widget's Livery templates (one per [HeadphoneControlsTemplate.Tier] and
@@ -39,7 +39,7 @@ import org.robolectric.annotation.GraphicsMode
 // The capture itself needs no Android. Robolectric is here for the icons, drawn as paths read from
 // an android.graphics.Path (Compose's Path on Android): native graphics, as the legacy mode stubs
 // it out and every icon was captured empty.
-@RunWith(RobolectricTestRunner::class)
+@ExtendWith(RobolectricExtension::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "mdpi")
 class HeadphoneTemplatesTest {

@@ -9,9 +9,9 @@ import ee.schimke.cadence.notifications.NotificationBody
 import ee.schimke.cadence.notifications.NotificationIcon
 import ee.schimke.cadence.notifications.NotificationTemplate
 import ee.schimke.cadence.notifications.NotificationTemplateContent
-import ee.schimke.cadence.testing.PlatformPlayerRule
-import ee.schimke.cadence.testing.PlatformPlayerRule.Companion.ANDROID_16
-import ee.schimke.cadence.testing.PlatformPlayerRule.Companion.ANDROID_17
+import ee.schimke.cadence.testing.PlatformPlayerExtension
+import ee.schimke.cadence.testing.PlatformPlayerExtension.Companion.ANDROID_16
+import ee.schimke.cadence.testing.PlatformPlayerExtension.Companion.ANDROID_17
 import ee.schimke.composeai.rccreation.compose.layout.RemoteArrangement
 import ee.schimke.composeai.rccreation.compose.layout.RemoteColumn
 import ee.schimke.composeai.rccreation.compose.layout.RemoteComposable
@@ -34,22 +34,22 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import okio.ByteString.Companion.toByteString
-import org.junit.Rule
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import org.junit.jupiter.api.extension.ExtendWith
+import org.junit.jupiter.api.extension.RegisterExtension
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.junit.jupiter.RobolectricExtension
 
 /**
  * Cadence's notification body as the platform's own player draws it on Android 16 and 17
- * ([PlatformPlayerRule]): each of the contract's examples, instantiated from the bundled template
- * as [NotificationLivery] instantiates it.
+ * ([PlatformPlayerExtension]): each of the contract's examples, instantiated from the bundled
+ * template as [NotificationLivery] instantiates it.
  */
-@RunWith(RobolectricTestRunner::class)
+@ExtendWith(RobolectricExtension::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [ANDROID_16, ANDROID_17], qualifiers = "mdpi")
 class PlatformPlayerTest {
-  @get:Rule val player = PlatformPlayerRule()
+  @JvmField @RegisterExtension val player = PlatformPlayerExtension()
 
   private val catalog = File(requireNotNull(System.getProperty("cadence.livery.dir")))
   private val contract: Contract = Json {
