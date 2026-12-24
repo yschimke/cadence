@@ -37,6 +37,22 @@ allprojects {
   extensions.configure<com.ncorti.ktfmt.gradle.KtfmtExtension> { googleStyle() }
 }
 
+// Every JVM and Android unit test runs on JUnit 6. Instrumented tests stay on JUnit 4, which
+// AndroidX's runner needs.
+subprojects {
+  // Not compose-preview's own render tasks (`composePreviewRender`, ...), which are JUnit 4.
+  tasks.withType<Test>().configureEach {
+    if (!name.startsWith("composePreview")) useJUnitPlatform()
+  }
+  configurations.configureEach {
+    if (name in setOf("testImplementation", "jvmTestImplementation", "desktopTestImplementation")) {
+      dependencies.addLater(
+        rootProject.libs.junit.bom.map { rootProject.dependencies.platform(it) },
+      )
+    }
+  }
+}
+
 // Wires the GitHub Packages Maven repository into any subproject that
 // applies `maven-publish`. The CI release workflow runs `:publishLibraries`,
 // which fans out to each library module's

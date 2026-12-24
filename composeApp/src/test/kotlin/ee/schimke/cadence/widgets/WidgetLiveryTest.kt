@@ -17,17 +17,17 @@ import kotlin.test.assertIs
 import kotlin.test.assertTrue
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import org.junit.jupiter.api.extension.ExtendWith
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import org.robolectric.junit.jupiter.RobolectricExtension
 
 /**
  * The widget's catalog wiring: with nothing downloaded (no network in a test, and no catalog has
  * been fetched), the planner draws the catalog the APK ships, through the same [WidgetLivery] the
  * widget uses, experiments and on-disk stores included.
  */
-@RunWith(RobolectricTestRunner::class)
+@ExtendWith(RobolectricExtension::class)
 @Config(sdk = [35])
 class WidgetLiveryTest {
   private val catalogDir =

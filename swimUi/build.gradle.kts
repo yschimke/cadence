@@ -123,6 +123,5 @@ dependencies {
   implementation(libs.composeai.preview.annotations)
   implementation(libs.glance.wear)
 
-  testImplementation(libs.junit)
-  testImplementation(libs.kotlin.test.junit)
+  testImplementation(libs.kotlin.test.junit5)
 }

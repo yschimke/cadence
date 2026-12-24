@@ -8,9 +8,9 @@ import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import org.junit.jupiter.api.extension.ExtendWith
 import org.robolectric.annotation.Config
+import org.robolectric.junit.jupiter.RobolectricExtension
 
 /**
  * Every tap in a bundled template reads as a button to accessibility services. rc-players'
@@ -23,7 +23,7 @@ import org.robolectric.annotation.Config
  * writer refuses anything outside it.
  */
 // Robolectric only for the codec's tracing, which reads Android's Trace.
-@RunWith(RobolectricTestRunner::class)
+@ExtendWith(RobolectricExtension::class)
 @Config(sdk = [35])
 class ClickableRoleTest {
   private val catalog = File(requireNotNull(System.getProperty("cadence.livery.dir")))

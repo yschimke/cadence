@@ -1,11 +1,11 @@
 package ee.schimke.cadence.wear.widgets
 
 import ee.schimke.cadence.wear.widgets.NowPlayingLayout.Slot
+import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.junit.Test
 
 class NowPlayingLayoutTest {
   /** What the Wear OS 7.1 emulator gave a tile and a large widget at 227 dp, then at 216 dp. */

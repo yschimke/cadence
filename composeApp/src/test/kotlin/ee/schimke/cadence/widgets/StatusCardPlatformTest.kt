@@ -14,8 +14,8 @@ import ee.schimke.cadence.podcasts.StatusCardExtras
 import ee.schimke.cadence.podcasts.StatusCardPool
 import ee.schimke.cadence.podcasts.StatusCardTemplate
 import ee.schimke.cadence.podcasts.StatusCardValues
-import ee.schimke.cadence.testing.PlatformPlayerRule
-import ee.schimke.cadence.testing.PlatformPlayerRule.Companion.ANDROID_17
+import ee.schimke.cadence.testing.PlatformPlayerExtension
+import ee.schimke.cadence.testing.PlatformPlayerExtension.Companion.ANDROID_17
 import ee.schimke.livery.client.BindResult
 import ee.schimke.livery.client.ContractBinder
 import ee.schimke.livery.instantiate.InstantiateResult
@@ -31,19 +31,19 @@ import kotlin.test.assertTrue
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import okio.ByteString.Companion.toByteString
-import org.junit.Rule
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import org.junit.jupiter.api.extension.ExtendWith
+import org.junit.jupiter.api.extension.RegisterExtension
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.junit.jupiter.RobolectricExtension
 
 /** Home's status card designs, instantiated with each example, on the platform's own player. */
-@RunWith(RobolectricTestRunner::class)
+@ExtendWith(RobolectricExtension::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [ANDROID_17], qualifiers = "mdpi")
 class StatusCardPlatformTest {
-  @get:Rule val player = PlatformPlayerRule()
+  @JvmField @RegisterExtension val player = PlatformPlayerExtension()
 
   private val catalog = File(requireNotNull(System.getProperty("cadence.livery.dir")))
 
