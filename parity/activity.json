@@ -1,11 +1,19 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-22T19:29:30.784Z",
+  "generatedAt": "2026-12-24T16:14:05.605Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "b22dab58b2575c5bf2f42f8fb8f5e85a0df70b61",
+        "subject": "test: run every module's tests on JUnit 6 (#859)",
+        "at": "2026-12-24T15:23:31Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "25d8081582ce0199c3a30ca8de56e75a928eb8ff",
         "subject": "chore(main): release 1.1.0 (#855)",
@@ -474,14 +482,6 @@
         "sha": "27e8c9f7f7bb97faf1d4f60349e12bc0fef522ac",
         "subject": "chore(deps): update yschimke/android-simulator action to v0.35.0 (#797)",
         "at": "2026-12-07T03:02:33Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "0cef726764ed79c928805c58026711c8a7795999",
-        "subject": "chore(deps): update yschimke/compose-ai-tools action to v2.109.1 (#796)",
-        "at": "2026-12-07T02:51:42Z",
         "author": "renovate[bot]",
         "previewIds": [],
         "components": []
