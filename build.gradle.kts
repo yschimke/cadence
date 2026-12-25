@@ -66,7 +66,10 @@ subprojects {
         pluginManager.hasPlugin("com.android.library")
     configurations.configureEach {
       when (name) {
-        "commonTestImplementation" -> dependencies.addLater(libs.testballoon.framework.core)
+        // The compiler plugin also runs on device tests, and stops if it can't find the framework.
+        "commonTestImplementation",
+        "androidTestImplementation",
+        "androidDeviceTestImplementation" -> dependencies.addLater(libs.testballoon.framework.core)
         "testImplementation" -> {
           dependencies.addLater(libs.testballoon.framework.core)
           if (android) dependencies.addLater(libs.junit.asProvider())
