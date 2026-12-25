@@ -114,7 +114,9 @@ val DesktopAudioSplitTest by
       }
   }
 
-private val tone = File("../tests/fixtures/podcast-tone.mp3").readBytes()
+private val tone by lazy {
+File("../tests/fixtures/podcast-tone.mp3").readBytes()
+}
 
 private fun zip(vararg entries: Pair<String, ByteArray>): ByteArray =
   ByteArrayOutputStream()
