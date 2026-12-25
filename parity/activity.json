@@ -1,11 +1,19 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-24T16:14:05.605Z",
+  "generatedAt": "2026-12-25T14:54:08.413Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "08260c0a259534d7a741be858215428150c35e4a",
+        "subject": "test: move the plain tests to TestBalloon (#860)",
+        "at": "2026-12-25T14:36:30Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "b22dab58b2575c5bf2f42f8fb8f5e85a0df70b61",
         "subject": "test: run every module's tests on JUnit 6 (#859)",
@@ -475,14 +483,6 @@
         "subject": "chore(main): release 0.1.43 (#766)",
         "at": "2026-12-07T06:37:36Z",
         "author": "github-actions[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "27e8c9f7f7bb97faf1d4f60349e12bc0fef522ac",
-        "subject": "chore(deps): update yschimke/android-simulator action to v0.35.0 (#797)",
-        "at": "2026-12-07T03:02:33Z",
-        "author": "renovate[bot]",
         "previewIds": [],
         "components": []
       }
