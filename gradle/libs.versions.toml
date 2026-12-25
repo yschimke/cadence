@@ -70,6 +70,7 @@ wearComposeRemote = "1.0.0-alpha18"
 playAppUpdate = "2.1.0"
 playServicesWearable = "20.0.1"
 androidxCredentials = "1.6.0"
+testballoon = "1.2.1"
 
 [libraries]
 # Credential Manager Restore Credentials: escrows the credential vault's key for zero-tap sign-in
@@ -140,6 +141,7 @@ bonsai-file-system = { module = "cafe.adriel.bonsai:bonsai-file-system", version
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 junit-bom = { module = "org.junit:junit-bom", version.ref = "junit6" }
+junit-vintage-engine = { module = "org.junit.vintage:junit-vintage-engine" }
 kotlin-test-junit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin" }
 kotlin-test-junit5 = { module = "org.jetbrains.kotlin:kotlin-test-junit5", version.ref = "kotlin" }
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinxCoroutines" }
@@ -170,6 +172,7 @@ play-services-wearable = { module = "com.google.android.gms:play-services-wearab
 metrox-viewmodel = { module = "dev.zacsweers.metro:metrox-viewmodel", version.ref = "metro" }
 metrox-viewmodel-compose = { module = "dev.zacsweers.metro:metrox-viewmodel-compose", version.ref = "metro" }
 metrox-android = { module = "dev.zacsweers.metro:metrox-android", version.ref = "metro" }
+testballoon-framework-core = { module = "de.infix.testBalloon:testBalloon-framework-core", version.ref = "testballoon" }
 
 [plugins]
 liveryCatalog = { id = "ee.schimke.composeai.livery.catalog", version.ref = "livery" }
@@ -185,3 +188,4 @@ ktfmt = { id = "com.ncorti.ktfmt.gradle", version.ref = "ktfmt" }
 metro = { id = "dev.zacsweers.metro", version.ref = "metro" }
 playPublisher = { id = "com.github.triplet.play", version.ref = "playPublisher" }
 tapmoc = { id = "com.gradleup.tapmoc", version.ref = "tapmoc" }
+testballoon = { id = "de.infix.testBalloon", version.ref = "testballoon" }

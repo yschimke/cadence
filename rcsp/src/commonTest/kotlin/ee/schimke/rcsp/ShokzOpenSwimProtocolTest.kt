@@ -1,14 +1,13 @@
 package ee.schimke.rcsp
 
-import kotlin.test.Test
+import de.infix.testBalloon.framework.core.testSuite
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 
-class ShokzOpenSwimProtocolTest {
-  @Test
-  fun `encodes captured media commands byte-for-byte`() {
+val ShokzOpenSwimProtocolTest by testSuite {
+  test("encodes captured media commands byte-for-byte") {
     assertContentEquals(
       "a55a2c00010000002800b64001000000200000000200000004000000010000000300000004000000040000000400000000000000"
         .hex(),
@@ -31,8 +30,7 @@ class ShokzOpenSwimProtocolTest {
     )
   }
 
-  @Test
-  fun `encodes the captured Local Audio state query byte-for-byte`() {
+  test("encodes the captured Local Audio state query byte-for-byte") {
     assertContentEquals(
       "a55a3000010000002c005d9d0100000024000000020000000400000002000000030000000400000040000000040000000400000000000000"
         .hex(),
@@ -40,8 +38,7 @@ class ShokzOpenSwimProtocolTest {
     )
   }
 
-  @Test
-  fun `encodes captured OpenSwim settings byte-for-byte`() {
+  test("encodes captured OpenSwim settings byte-for-byte") {
     assertContentEquals(
       "a55a3000010000002c00b0260100000024000000020000000400000001000000030000000400000025000000040000000400000000000000"
         .hex(),
@@ -74,8 +71,7 @@ class ShokzOpenSwimProtocolTest {
     )
   }
 
-  @Test
-  fun `decodes a captured request and rejects checksum corruption`() {
+  test("decodes a captured request and rejects checksum corruption") {
     val frame =
       "a55a2c000100000028005ab701000000200000000200000004000000020000000300000004000000020000000400000000000000"
         .hex()
@@ -88,8 +84,7 @@ class ShokzOpenSwimProtocolTest {
     assertFailsWith<IllegalArgumentException> { ShokzOpenSwimCodec.decode(frame) }
   }
 
-  @Test
-  fun `decodes a captured headset notification`() {
+  test("decodes a captured headset notification") {
     val response =
       "a55a3000010100002c00ec4f0100000024000000020000000400000003000000030000000400000006000000040000000400000000000000"
         .hex()
@@ -97,8 +92,7 @@ class ShokzOpenSwimProtocolTest {
     assertTrue(ShokzOpenSwimCodec.isResponse(ShokzOpenSwimCodec.decode(response)))
   }
 
-  @Test
-  fun `decodes a captured Local Audio state response`() {
+  test("decodes a captured Local Audio state response") {
     val response =
       "a55a4000010100003c00d211010000003400000002000000040000000200000003000000040000004080000004000000140000000100000002000000010000000400000001000000"
         .hex()
@@ -106,8 +100,7 @@ class ShokzOpenSwimProtocolTest {
     assertTrue(ShokzOpenSwimCodec.isResponse(ShokzOpenSwimCodec.decode(response)))
   }
 
-  @Test
-  fun `decodes a captured swimming equalizer notification`() {
+  test("decodes a captured swimming equalizer notification") {
     val response =
       "a55a3400010100003000f69d010000002800000002000000040000000300000003000000040000000900000004000000080000000700000000000000"
         .hex()
@@ -117,8 +110,7 @@ class ShokzOpenSwimProtocolTest {
     assertFailsWith<IllegalArgumentException> { ShokzOpenSwimCodec.decode(response) }
   }
 
-  @Test
-  fun `OpenSwim profile exposes only verified commands`() {
+  test("OpenSwim profile exposes only verified commands") {
     assertTrue(OpenSwimProProfile.isSupported(RcspCommand.QueryMediaState))
     assertTrue(OpenSwimProProfile.isSupported(RcspCommand.Play))
     assertTrue(OpenSwimProProfile.isSupported(RcspCommand.Pause))
@@ -133,6 +125,6 @@ class ShokzOpenSwimProtocolTest {
       OpenSwimProProfile.isSupported(RcspCommand.SelectPlaybackOrder(PlaybackOrder.Normal)),
     )
   }
-
-  private fun String.hex(): ByteArray = chunked(2).map { it.toInt(16).toByte() }.toByteArray()
 }
+
+private fun String.hex(): ByteArray = chunked(2).map { it.toInt(16).toByte() }.toByteArray()

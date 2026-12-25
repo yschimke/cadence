@@ -1,14 +1,13 @@
 package ee.schimke.cadence
 
-import kotlin.test.Test
+import de.infix.testBalloon.framework.core.testSuite
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-class ScreenLinksTest {
-  @Test
-  fun linksNameScreensInKebabCase() {
+val ScreenLinksTest by testSuite {
+  test("links name screens in kebab case") {
     assertEquals(Settings, ScreenLinks.screenForLink("cadence://screen/settings"))
     assertEquals(
       BluetoothControls,
@@ -18,15 +17,13 @@ class ScreenLinksTest {
     assertEquals(Home, ScreenLinks.screenForLink("cadence://screen/home"))
   }
 
-  @Test
-  fun otherLinksNameNothing() {
+  test("other links name nothing") {
     assertNull(ScreenLinks.screenForLink("cadence://screen/device-files"))
     assertNull(ScreenLinks.screenForLink("cadence://screen/"))
     assertNull(ScreenLinks.screenForLink("other://screen/settings"))
   }
 
-  @Test
-  fun openSetsThePendingScreenOnlyForAKnownLink() {
+  test("open sets the pending screen only for a known link") {
     val links = ScreenLinks()
     assertFalse(links.open("cadence://screen/nowhere"))
     assertNull(links.pending)

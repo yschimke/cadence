@@ -1,13 +1,12 @@
 package ee.schimke.cadence.platform
 
+import de.infix.testBalloon.framework.core.testSuite
 import java.io.IOException
-import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 
-class WithoutMessagesTest {
-  @Test
-  fun keepsTypesAndFramesButDropsMessages() {
+val WithoutMessagesTest by testSuite {
+  test("keeps types and frames but drops messages") {
     val secret = "https://cdn.example/episode.mp3?token=abc123"
     val original = IllegalStateException("Copy failed for $secret", IOException("ENOSPC $secret"))
     val reported = withoutMessages(original)

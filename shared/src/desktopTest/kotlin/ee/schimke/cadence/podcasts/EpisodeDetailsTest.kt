@@ -1,12 +1,11 @@
 package ee.schimke.cadence.podcasts
 
-import kotlin.test.Test
+import de.infix.testBalloon.framework.core.testSuite
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
-class EpisodeDetailsTest {
-  @Test
-  fun rssMetadataIsPreservedInImportedEpisodes() {
+val EpisodeDetailsTest by testSuite {
+  test("rss metadata is preserved in imported episodes") {
     val item =
       RssItem(
         "id",
@@ -29,8 +28,7 @@ class EpisodeDetailsTest {
     assertEquals("Today", episode.published)
   }
 
-  @Test
-  fun extractsOnlyTheSelectedEpisodesNotesAndHttpsTranscript() {
+  test("extracts only the selected episodes notes and https transcript") {
     val details =
       pocketCastsDetails(
         """{"podcast":{"episodes":[{"uuid":"other","show_notes":"wrong"},{"uuid":"episode","show_notes":"<p>Hello &amp; welcome</p><p>More</p>","transcripts":[{"url":"javascript:bad"},{"url":"https://example.com/transcript.vtt"}]}]}}""",
@@ -40,8 +38,7 @@ class EpisodeDetailsTest {
     assertEquals("https://example.com/transcript.vtt", details.transcriptUrl)
   }
 
-  @Test
-  fun missingEpisodeDoesNotBorrowOtherMetadata() {
+  test("missing episode does not borrow other metadata") {
     val details =
       pocketCastsDetails(
         """{"podcast":{"episodes":[{"uuid":"other","transcripts":[{"url":"https://example.com"}]}]}}""",

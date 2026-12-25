@@ -5,15 +5,14 @@ import android.content.ComponentCallbacks2
 import android.graphics.Canvas
 import coil3.Image
 import coil3.memory.MemoryCache
-import kotlin.test.Test
+import de.infix.testBalloon.framework.core.testSuite
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-class CadenceMemoryTest {
-  @Test
-  fun trimLevelsShrinkWhenHiddenAndReleaseInBackgroundOrCritical() {
+val CadenceMemoryTest by testSuite {
+  test("trim levels shrink when hidden and release in background or critical") {
     assertEquals(
       MemoryTrim.None,
       CadenceMemory.trimFor(ComponentCallbacks2.TRIM_MEMORY_RUNNING_MODERATE),
@@ -40,8 +39,7 @@ class CadenceMemoryTest {
     )
   }
 
-  @Test
-  fun shrinkHalvesWhatAPartlyFilledCacheHoldsAndReleaseEmptiesIt() {
+  test("shrink halves what a partly filled cache holds and release empties it") {
     val cache = MemoryCache.Builder().maxSizeBytes(1_000L).strongReferencesEnabled(true).build()
     // A quarter full: trimming to half the capacity (500) would evict nothing.
     repeat(5) { cache[MemoryCache.Key("art$it")] = MemoryCache.Value(FakeImage(50L)) }
@@ -58,16 +56,7 @@ class CadenceMemoryTest {
     assertEquals(0L, cache.size)
   }
 
-  private class FakeImage(override val size: Long) : Image {
-    override val width: Int = 1
-    override val height: Int = 1
-    override val shareable: Boolean = true
-
-    override fun draw(canvas: Canvas) = Unit
-  }
-
-  @Test
-  fun releaseGateAllowsOneReleasePerIntervalAcrossCallbacks() {
+  test("release gate allows one release per interval across callbacks") {
     val gate = OverBudgetReleaseGate(minIntervalMs = 30_000L)
     // The first callback of a breach releases at once, even at time zero.
     assertTrue(gate.tryRelease(0L))
@@ -79,16 +68,14 @@ class CadenceMemoryTest {
     assertTrue(gate.tryRelease(600_000L))
   }
 
-  @Test
-  fun releaseGateDefaultsToThirtySeconds() {
+  test("release gate defaults to thirty seconds") {
     val gate = OverBudgetReleaseGate()
     assertTrue(gate.tryRelease(5_000L))
     assertFalse(gate.tryRelease(5_000L + OverBudgetReleaseGate.DEFAULT_MIN_INTERVAL_MS - 1))
     assertTrue(gate.tryRelease(5_000L + OverBudgetReleaseGate.DEFAULT_MIN_INTERVAL_MS))
   }
 
-  @Test
-  fun overBudgetBackoffKeepsItsScopeOnEveryReport() {
+  test("over budget backoff keeps its scope on every report") {
     val mb = 1024L * 1024L
     val backoff = OverBudgetBackoff(BudgetScope.Package, initialBackoffMs = 60_000L)
     assertEquals(BudgetScope.Package, backoff.onHit(0L, 130 * mb, 128 * mb).single().scope)
@@ -98,8 +85,7 @@ class CadenceMemoryTest {
     assertEquals("process", BudgetScope.Process.key)
   }
 
-  @Test
-  fun classifiesMemoryAndAnomalyExitReasons() {
+  test("classifies memory and anomaly exit reasons") {
     assertEquals(
       "memory_limiter",
       CadenceMemory.classifyExitReason(CadenceMemory.REASON_MEMORY_LIMITER, null),
@@ -129,8 +115,7 @@ class CadenceMemoryTest {
     )
   }
 
-  @Test
-  fun overBudgetBackoffEmitsFirstImmediatelyThenBacksOffWithWindowCountsAndResets() {
+  test("over budget backoff emits first immediately then backs off with window counts and resets") {
     val mb = 1024L * 1024L
     val backoff =
       OverBudgetBackoff(
@@ -206,8 +191,7 @@ class CadenceMemoryTest {
     assertEquals(0L, fresh.single().windowSeconds)
   }
 
-  @Test
-  fun overBudgetBackoffResetsAfterQuietEvenWithPendingHitsInLongWindow() {
+  test("over budget backoff resets after quiet even with pending hits in long window") {
     val mb = 1024L * 1024L
     val backoff =
       OverBudgetBackoff(
@@ -254,4 +238,12 @@ class CadenceMemoryTest {
     assertEquals(emptyList(), backoff.onHit(renewedAt + 10_000L, 140 * mb, 128 * mb))
     assertEquals(50_000L, backoff.flushDelayMs(renewedAt + 10_000L))
   }
+}
+
+private class FakeImage(override val size: Long) : Image {
+  override val width: Int = 1
+  override val height: Int = 1
+  override val shareable: Boolean = true
+
+  override fun draw(canvas: Canvas) = Unit
 }

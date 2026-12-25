@@ -1,5 +1,6 @@
 package ee.schimke.cadence.home
 
+import de.infix.testBalloon.framework.core.testSuite
 import ee.schimke.cadence.podcasts.Episode
 import ee.schimke.cadence.podcasts.LocalPodcastState
 import ee.schimke.cadence.podcasts.Manifest
@@ -9,39 +10,12 @@ import ee.schimke.cadence.podcasts.Section
 import ee.schimke.cadence.podcasts.Segmentation
 import ee.schimke.cadence.podcasts.deviceManifest
 import ee.schimke.cadence.podcasts.upToDateOnDevice
-import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-class HeadphoneSyncStepTest {
-  private val episode =
-    Episode(
-      backend = "rss",
-      id = "1",
-      title = "Episode",
-      audioUrl = "https://example.com/1.mp3",
-      durationMs = 60_000,
-      revision = "r1",
-      audioVersion = "v1",
-    )
-  private val section = Section("s1", episode.key, "v1", 0, 60_000, "file.m4a")
-  private val imported =
-    LocalPodcastState(
-      library =
-        PodcastLibrary(playlist = PlaylistSnapshot(name = "Up Next", episodes = listOf(episode))),
-    )
-  private val prepared =
-    imported.copy(
-      library =
-        imported.library.copy(
-          manifests = listOf(Manifest(episode, Segmentation(), listOf(section))),
-        ),
-      readySectionIds = setOf("s1"),
-    )
-
-  @Test
-  fun anEmptySourceNeverCopiedIsUpToDateRatherThanToPrepare() {
+val HeadphoneSyncStepTest by testSuite {
+  test("an empty source never copied is up to date rather than to prepare") {
     val empty =
       LocalPodcastState(
         library =
@@ -51,19 +25,16 @@ class HeadphoneSyncStepTest {
     assertEquals(HeadphoneSyncStep.UpToDate(true), headphoneSyncStep(empty, false, true))
   }
 
-  @Test
-  fun firstRunAsksForASource() {
+  test("first run asks for a source") {
     assertEquals(HeadphoneSyncStep.NoSource, headphoneSyncStep(LocalPodcastState(), false, false))
   }
 
-  @Test
-  fun setupStepsAppearUntilTheStorageIsChosen() {
+  test("setup steps appear until the storage is chosen") {
     assertEquals(HeadphoneSyncStep.PlugInToSetUp, headphoneSyncStep(prepared, false, false))
     assertEquals(HeadphoneSyncStep.ChooseStorage, headphoneSyncStep(prepared, false, true))
   }
 
-  @Test
-  fun dailyRoutineMovesFromPrepareToCopyToUpToDate() {
+  test("daily routine moves from prepare to copy to up to date") {
     assertEquals(
       HeadphoneSyncStep.Prepare(pluggedIn = false),
       headphoneSyncStep(imported.copy(target = "t"), false, false),
@@ -81,8 +52,7 @@ class HeadphoneSyncStepTest {
     )
   }
 
-  @Test
-  fun copiesOnConnectOnlyWhenReadyAndNotYetCopied() {
+  test("copies on connect only when ready and not yet copied") {
     val ready = prepared.copy(target = "t")
     assertTrue(shouldCopyOnConnect(headphoneSyncStep(ready, false, true)))
     assertFalse(shouldCopyOnConnect(headphoneSyncStep(ready, false, false)))
@@ -94,8 +64,7 @@ class HeadphoneSyncStepTest {
     assertFalse(shouldCopyOnConnect(headphoneSyncStep(prepared, false, true)))
   }
 
-  @Test
-  fun aSyncThatOnlyDeletesIsStillOffered() {
+  test("a sync that only deletes is still offered") {
     val synced =
       prepared.copy(
         target = "t",
@@ -120,16 +89,14 @@ class HeadphoneSyncStepTest {
     )
   }
 
-  @Test
-  fun foldersOnlyPointAtTheFolderCopy() {
+  test("folders only point at the folder copy") {
     assertEquals(
       HeadphoneSyncStep.Folders(pluggedIn = false),
       headphoneSyncStep(LocalPodcastState(), true, false),
     )
   }
 
-  @Test
-  fun storageFailuresOfferToChooseStorageAgain() {
+  test("storage failures offer to choose storage again") {
     assertTrue(
       needsStorageChoice(
         "The headphone storage isn't available. Check it's plugged in and mounted, then try again.",
@@ -145,3 +112,31 @@ class HeadphoneSyncStepTest {
     )
   }
 }
+
+private val episode =
+  Episode(
+    backend = "rss",
+    id = "1",
+    title = "Episode",
+    audioUrl = "https://example.com/1.mp3",
+    durationMs = 60_000,
+    revision = "r1",
+    audioVersion = "v1",
+  )
+
+private val section = Section("s1", episode.key, "v1", 0, 60_000, "file.m4a")
+
+private val imported =
+  LocalPodcastState(
+    library =
+      PodcastLibrary(playlist = PlaylistSnapshot(name = "Up Next", episodes = listOf(episode))),
+  )
+
+private val prepared =
+  imported.copy(
+    library =
+      imported.library.copy(
+        manifests = listOf(Manifest(episode, Segmentation(), listOf(section))),
+      ),
+    readySectionIds = setOf("s1"),
+  )

@@ -1,13 +1,12 @@
 package ee.schimke.cadence.podcasts
 
-import kotlin.test.Test
+import de.infix.testBalloon.framework.core.testSuite
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-class CloudSyncStatusTest {
-  @Test
-  fun sourceAndWorkAvailabilityReflectCachedEpisodes() {
+val CloudSyncStatusTest by testSuite {
+  test("source and work availability reflect cached episodes") {
     val first =
       Episode(
         "test",
@@ -44,8 +43,7 @@ class CloudSyncStatusTest {
     assertEquals("Processing", busy.progress)
   }
 
-  @Test
-  fun missingSourceOffersConnectionInsteadOfWork() {
+  test("missing source offers connection instead of work") {
     val status = cloudSyncStatus(LocalPodcastState(), true, true)
     assertFalse(status.hasSource || status.canRefresh || status.canDownload || status.canProcess)
     assertEquals("Connect podcasts", status.source)

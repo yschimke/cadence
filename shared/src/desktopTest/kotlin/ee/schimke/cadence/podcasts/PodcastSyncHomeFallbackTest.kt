@@ -6,47 +6,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.ImageComposeScene
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onGloballyPositioned
-import kotlin.test.Test
+import de.infix.testBalloon.framework.core.testSuite
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-class PodcastSyncHomeFallbackTest {
-  private fun measureHeight(
-    headline: String = "In sync",
-    source: String? = "Swim Series · 1 h ago",
-    extras: StatusCardExtras = StatusCardExtras(refresh = true),
-    working: Boolean = false,
-    progress: Float? = null,
-  ): Int {
-    var height = -1
-    val scene =
-      ImageComposeScene(width = 720, height = 800) {
-        MaterialTheme {
-          Box(Modifier.fillMaxWidth().onGloballyPositioned { height = it.size.height }) {
-            PodcastSyncHomeFallback(
-              copied = "Last copy: 3 eps · 57m · 0 marked",
-              available = "Ready: 2 eps · 40m",
-              battery = null,
-              headline = headline,
-              source = source,
-              extras = extras,
-              working = working,
-              progress = progress,
-            )
-          }
-        }
-      }
-    try {
-      scene.render()
-    } finally {
-      scene.close()
-    }
-    assertTrue(height > 0, "Expected card to be laid out")
-    return height
-  }
-
-  @Test
-  fun heightStaysConstantAcrossSyncStatusTransitions() {
+val PodcastSyncHomeFallbackTest by testSuite {
+  test("height stays constant across sync status transitions") {
     val inSync =
       measureHeight(
         headline = "In sync",
@@ -95,8 +60,7 @@ class PodcastSyncHomeFallbackTest {
     assertEquals(inSync, prepare, "Prepare state should match In sync height")
   }
 
-  @Test
-  fun expandingChangesGrowsCardBeyondCollapsedBaseline() {
+  test("expanding changes grows card beyond collapsed baseline") {
     val collapsed =
       measureHeight(
         headline = "Ready to sync",
@@ -120,4 +84,38 @@ class PodcastSyncHomeFallbackTest {
       )
     assertTrue(expanded > collapsed, "Expanded changes should grow the card")
   }
+}
+
+private fun measureHeight(
+  headline: String = "In sync",
+  source: String? = "Swim Series · 1 h ago",
+  extras: StatusCardExtras = StatusCardExtras(refresh = true),
+  working: Boolean = false,
+  progress: Float? = null,
+): Int {
+  var height = -1
+  val scene =
+    ImageComposeScene(width = 720, height = 800) {
+      MaterialTheme {
+        Box(Modifier.fillMaxWidth().onGloballyPositioned { height = it.size.height }) {
+          PodcastSyncHomeFallback(
+            copied = "Last copy: 3 eps · 57m · 0 marked",
+            available = "Ready: 2 eps · 40m",
+            battery = null,
+            headline = headline,
+            source = source,
+            extras = extras,
+            working = working,
+            progress = progress,
+          )
+        }
+      }
+    }
+  try {
+    scene.render()
+  } finally {
+    scene.close()
+  }
+  assertTrue(height > 0, "Expected card to be laid out")
+  return height
 }

@@ -1,5 +1,6 @@
 plugins {
   alias(libs.plugins.kotlinMultiplatform)
+  alias(libs.plugins.testballoon)
   alias(libs.plugins.androidKotlinMultiplatformLibrary)
   `maven-publish`
 }

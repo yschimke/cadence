@@ -29,6 +29,7 @@ plugins {
   alias(libs.plugins.kotlinMultiplatform) apply false
   alias(libs.plugins.metro) apply false
   alias(libs.plugins.playPublisher) apply false
+  alias(libs.plugins.testballoon) apply false
   alias(libs.plugins.ktfmt)
 }
 
@@ -49,6 +50,29 @@ subprojects {
       dependencies.addLater(
         rootProject.libs.junit.bom.map { rootProject.dependencies.platform(it) },
       )
+    }
+  }
+}
+
+// A module that applies the TestBalloon plugin writes its tests as suites, beside any `kotlin.test`
+// classes it has (the Robolectric ones). On Android it runs them through JUnit 4, so unit tests
+// need
+// the vintage engine: without it the suites are silently skipped.
+subprojects {
+  pluginManager.withPlugin("de.infix.testBalloon") {
+    val libs = rootProject.libs
+    val android =
+      pluginManager.hasPlugin("com.android.application") ||
+        pluginManager.hasPlugin("com.android.library")
+    configurations.configureEach {
+      when (name) {
+        "commonTestImplementation" -> dependencies.addLater(libs.testballoon.framework.core)
+        "testImplementation" -> {
+          dependencies.addLater(libs.testballoon.framework.core)
+          if (android) dependencies.addLater(libs.junit.asProvider())
+        }
+        "testRuntimeOnly" -> if (android) dependencies.addLater(libs.junit.vintage.engine)
+      }
     }
   }
 }
