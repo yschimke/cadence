@@ -1,25 +1,10 @@
 package ee.schimke.cadence.podcasts
 
+import de.infix.testBalloon.framework.core.testSuite
 import kotlin.test.*
 
-class ChapterSplitTest {
-  private val episode =
-    Episode(
-      "rss",
-      "1",
-      "Show",
-      "https://example.com/1.mp3",
-      600_000,
-      revision = "r",
-      audioVersion = "v",
-      chapterMs = listOf(120_000, 300_000),
-    )
-
-  private fun ranges(config: Segmentation, from: Episode = episode) =
-    segment(from, config).map { it.startMs to it.endMs }
-
-  @Test
-  fun byChapterCutsAtEachChapterStart() {
+val ChapterSplitTest by testSuite {
+  test("by chapter cuts at each chapter start") {
     val chapters = Segmentation(split = SplitMode.Chapters, splitAtPosition = false)
     assertEquals(
       listOf(0L to 120_000L, 120_000L to 300_000L, 300_000L to 600_000L),
@@ -36,8 +21,7 @@ class ChapterSplitTest {
     assertTrue(whole.single().fileName.endsWith(".mp3"))
   }
 
-  @Test
-  fun asIsAndByTimeIgnoreChapters() {
+  test("as is and by time ignore chapters") {
     val base = Segmentation(splitAtPosition = false, chunkMinutes = 4)
     assertEquals(listOf(0L to 600_000L), ranges(base.copy(split = SplitMode.Whole)))
     assertEquals(
@@ -49,8 +33,7 @@ class ChapterSplitTest {
     assertEquals(SplitMode.Whole, base.copy(chunkMinutes = 0).splitMode)
   }
 
-  @Test
-  fun aPodcastCanOverrideTheLibrary() {
+  test("a podcast can override the library") {
     val library =
       PodcastLibrary(
         config = Segmentation(split = SplitMode.Time, chunkMinutes = 4),
@@ -63,8 +46,7 @@ class ChapterSplitTest {
     assertEquals(SplitMode.Time, library.configFor(episode.copy(podcastId = "feed:b")).splitMode)
   }
 
-  @Test
-  fun aPodcastSplitByTimeUnderAWholeLibraryUsesTheDefaultLength() {
+  test("a podcast split by time under a whole library uses the default length") {
     val library =
       PodcastLibrary(
         config = Segmentation(splitAtPosition = false),
@@ -75,8 +57,7 @@ class ChapterSplitTest {
     assertEquals(2, segment(long, library.configFor(long)).size)
   }
 
-  @Test
-  fun feedChapterIndexesReadAsStarts() {
+  test("feed chapter indexes read as starts") {
     val json =
       """{"version":"1.2.0","chapters":[
         {"startTime":0,"title":"Intro"},
@@ -88,8 +69,7 @@ class ChapterSplitTest {
     assertEquals(emptyList(), podcastChapters("not json", 600_000))
   }
 
-  @Test
-  fun mp3ChapFramesReadAsStarts() {
+  test("mp3 chap frames read as starts") {
     fun syncsafe(n: Int) =
       byteArrayOf(
         (n shr 21 and 0x7f).toByte(),
@@ -115,8 +95,7 @@ class ChapterSplitTest {
     assertEquals(listOf(95_500L, 420_000L), chapterStarts(id3ChaptersOf(tag), 600_000))
   }
 
-  @Test
-  fun m4bChplReadsAsStarts() {
+  test("m4b chpl reads as starts") {
     fun int(n: Long, bytes: Int) = ByteArray(bytes) { (n shr (8 * (bytes - 1 - it))).toByte() }
     fun box(type: String, body: ByteArray) =
       int(8L + body.size, 4) + type.encodeToByteArray() + body
@@ -138,3 +117,18 @@ class ChapterSplitTest {
     assertEquals(listOf(0L, 1_200_000L, 2_400_000L), mp4ChaptersOf(file))
   }
 }
+
+private val episode =
+  Episode(
+    "rss",
+    "1",
+    "Show",
+    "https://example.com/1.mp3",
+    600_000,
+    revision = "r",
+    audioVersion = "v",
+    chapterMs = listOf(120_000, 300_000),
+  )
+
+private fun ranges(config: Segmentation, from: Episode = episode) =
+  segment(from, config).map { it.startMs to it.endMs }

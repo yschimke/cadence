@@ -1,70 +1,15 @@
 package ee.schimke.cadence.bluetooth
 
+import de.infix.testBalloon.framework.core.testSuite
 import ee.schimke.cadence.podcasts.Episode
 import ee.schimke.cadence.podcasts.PodcastSourceKind
-import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-class BluetoothStateTest {
-  private val openSwim = ConnectedDevice("Shokz OpenSwim Pro", "00:11", emptyList())
-
-  private val pixelWatch =
-    BluetoothDeviceCandidate(
-      address = "B8:F4:A4:C1:D0:D3",
-      name = "Goteria 40UH",
-      serviceUuids =
-        setOf(
-          "0000111e-0000-1000-8000-00805f9b34fb", // HFP Handsfree
-          "0000110a-0000-1000-8000-00805f9b34fb", // A2DP Source (not Sink)
-          "0000110e-0000-1000-8000-00805f9b34fb", // AVRCP
-        ),
-      majorDeviceClass = BluetoothClassCodes.MajorWearable,
-      deviceClass = BluetoothClassCodes.WearableWristWatch,
-      connectedProfiles = setOf("HFP"),
-    )
-
-  private val pixelBuds =
-    BluetoothDeviceCandidate(
-      address = "AA:BB:CC:DD:EE:01",
-      name = "Pixel Buds Pro",
-      serviceUuids = setOf(A2dpAudioSinkUuid, "0000111e-0000-1000-8000-00805f9b34fb"),
-      majorDeviceClass = BluetoothClassCodes.MajorAudioVideo,
-      deviceClass = BluetoothClassCodes.AudioVideoHeadphones,
-      connectedProfiles = setOf("A2DP", "HFP"),
-    )
-
-  private val renamedRcspHeadset =
-    BluetoothDeviceCandidate(
-      address = "AA:BB:CC:DD:EE:02",
-      name = "Pool Headphones",
-      serviceUuids =
-        setOf(
-          RcspVendorServiceUuid,
-          A2dpAudioSinkUuid,
-          "00001101-0000-1000-8000-00805f9b34fb",
-        ),
-      majorDeviceClass = BluetoothClassCodes.MajorAudioVideo,
-      deviceClass = BluetoothClassCodes.AudioVideoWearableHeadset,
-      connectedProfiles = setOf("A2DP", "HFP"),
-    )
-
-  private val pushedEpisode =
-    Episode(
-      backend = "pocket-casts",
-      id = "ep-uuid-412",
-      title = "Episode 412 — Tides of the Pacific",
-      audioUrl = "https://example.com/412.mp3",
-      durationMs = 1_800_000L,
-      revision = "r1",
-      audioVersion = "v1",
-      podcastTitle = "Saltwater Daily",
-    )
-
-  @Test
-  fun localAudioControlsNeedOpenSwimInMp3Mode() {
+val BluetoothStateTest by testSuite {
+  test("local audio controls need open swim in mp3 mode") {
     assertTrue(
       BluetoothState(connectedDevice = openSwim, workingMode = WorkingMode.Mp3).localAudioControls,
     )
@@ -76,8 +21,7 @@ class BluetoothStateTest {
     assertFalse(BluetoothState(workingMode = WorkingMode.Mp3).localAudioControls)
   }
 
-  @Test
-  fun openSwimMatchSupportsNameOrVerifiedProtocol() {
+  test("open swim match supports name or verified protocol") {
     assertTrue(
       BluetoothState(connectedDevice = openSwim.copy(name = "openswim pro")).openSwimConnected,
     )
@@ -90,8 +34,7 @@ class BluetoothStateTest {
     )
   }
 
-  @Test
-  fun pixelWatchAndCarAudioAreExcludedUnderEveryFilter() {
+  test("pixel watch and car audio are excluded under every filter") {
     val carStereo =
       BluetoothDeviceCandidate(
         address = "11:22:33:44:55:66",
@@ -117,8 +60,7 @@ class BluetoothStateTest {
     assertNull(allSelection.selected)
   }
 
-  @Test
-  fun defaultShokzFilterMatchesRcspProtocolAndReportsHiddenHeadphones() {
+  test("default shokz filter matches rcsp protocol and reports hidden headphones") {
     assertEquals(BluetoothDeviceKind.Shokz, renamedRcspHeadset.kind())
     assertTrue(renamedRcspHeadset.needsOpenSwimProbe())
     assertFalse(renamedRcspHeadset.copy(verifiedOpenSwim = true).needsOpenSwimProbe())
@@ -146,8 +88,7 @@ class BluetoothStateTest {
     assertEquals("Pool Headphones", bothConnected.selected?.name)
   }
 
-  @Test
-  fun mediaControlsIgnoreUnrelatedAppsAndScopeToSourceOrPushedItems() {
+  test("media controls ignore unrelated apps and scope to source or pushed items") {
     val cadencePkg = "ee.schimke.cadence"
     val allowed =
       allowedMediaPackages(
@@ -232,3 +173,57 @@ class BluetoothStateTest {
     )
   }
 }
+
+private val openSwim = ConnectedDevice("Shokz OpenSwim Pro", "00:11", emptyList())
+
+private val pixelWatch =
+  BluetoothDeviceCandidate(
+    address = "B8:F4:A4:C1:D0:D3",
+    name = "Goteria 40UH",
+    serviceUuids =
+      setOf(
+        "0000111e-0000-1000-8000-00805f9b34fb", // HFP Handsfree
+        "0000110a-0000-1000-8000-00805f9b34fb", // A2DP Source (not Sink)
+        "0000110e-0000-1000-8000-00805f9b34fb", // AVRCP
+      ),
+    majorDeviceClass = BluetoothClassCodes.MajorWearable,
+    deviceClass = BluetoothClassCodes.WearableWristWatch,
+    connectedProfiles = setOf("HFP"),
+  )
+
+private val pixelBuds =
+  BluetoothDeviceCandidate(
+    address = "AA:BB:CC:DD:EE:01",
+    name = "Pixel Buds Pro",
+    serviceUuids = setOf(A2dpAudioSinkUuid, "0000111e-0000-1000-8000-00805f9b34fb"),
+    majorDeviceClass = BluetoothClassCodes.MajorAudioVideo,
+    deviceClass = BluetoothClassCodes.AudioVideoHeadphones,
+    connectedProfiles = setOf("A2DP", "HFP"),
+  )
+
+private val renamedRcspHeadset =
+  BluetoothDeviceCandidate(
+    address = "AA:BB:CC:DD:EE:02",
+    name = "Pool Headphones",
+    serviceUuids =
+      setOf(
+        RcspVendorServiceUuid,
+        A2dpAudioSinkUuid,
+        "00001101-0000-1000-8000-00805f9b34fb",
+      ),
+    majorDeviceClass = BluetoothClassCodes.MajorAudioVideo,
+    deviceClass = BluetoothClassCodes.AudioVideoWearableHeadset,
+    connectedProfiles = setOf("A2DP", "HFP"),
+  )
+
+private val pushedEpisode =
+  Episode(
+    backend = "pocket-casts",
+    id = "ep-uuid-412",
+    title = "Episode 412 — Tides of the Pacific",
+    audioUrl = "https://example.com/412.mp3",
+    durationMs = 1_800_000L,
+    revision = "r1",
+    audioVersion = "v1",
+    podcastTitle = "Saltwater Daily",
+  )

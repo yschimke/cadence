@@ -14,6 +14,13 @@
   `./gradlew :composeApp:assembleDebug`.
 - Format Kotlin via `./gradlew ktfmtFormat`. Pre-commit hook installs
   with `./gradlew installGitHooks`.
+- Write tests with TestBalloon, asserting with `kotlin.test`:
+  `val FooTest by testSuite { test("what it does") { … } }`, in a module that
+  applies `alias(libs.plugins.testballoon)`. Loop around `test`, not inside
+  one, so each case is a test of its own. State a test changes goes in a
+  fixture: `testFixture { object { … } }.closeWith { … }.asContextForEach { … }`.
+  Filters need a trailing wildcard: `--tests '*FooTest*'`. Robolectric tests
+  stay JUnit 6 classes with `@ExtendWith(RobolectricExtension::class)`.
 - Keep PR titles in conventional-commits form
   (`feat:`, `fix:`, `chore:`, `build:`, `ci:`, `docs:`, …); enforced
   by `.github/workflows/pr-title.yml` and consumed by release-please.

@@ -2,6 +2,7 @@ import com.github.triplet.gradle.androidpublisher.ReleaseStatus
 
 plugins {
   alias(libs.plugins.androidApplication)
+  alias(libs.plugins.testballoon)
   alias(libs.plugins.androidxBaselineProfile)
   alias(libs.plugins.composeMultiplatform)
   alias(libs.plugins.composeCompiler)

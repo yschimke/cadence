@@ -1,12 +1,11 @@
 package ee.schimke.rcsp
 
-import kotlin.test.Test
+import de.infix.testBalloon.framework.core.testSuite
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 
-class ShokzLocalAudioStateTest {
-  @Test
-  fun `captured query and notification agree on file and folder`() {
+val ShokzLocalAudioStateTest by testSuite {
+  test("captured query and notification agree on file and folder") {
     val response =
       "010000003400000002000000040000000200000003000000040000004080000004000000140000000100000026000000210000002400000005000000"
         .hex()
@@ -26,6 +25,6 @@ class ShokzLocalAudioStateTest {
       parseShokzLocalAudioState(response.copyOf().also { it[28] = 0x41 })
     }
   }
-
-  private fun String.hex(): ByteArray = chunked(2).map { it.toInt(16).toByte() }.toByteArray()
 }
+
+private fun String.hex(): ByteArray = chunked(2).map { it.toInt(16).toByte() }.toByteArray()

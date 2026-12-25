@@ -1,5 +1,6 @@
 package ee.schimke.cadence.home
 
+import de.infix.testBalloon.framework.core.testSuite
 import ee.schimke.cadence.home.HeadphoneSyncChange.Kind
 import ee.schimke.cadence.podcasts.Episode
 import ee.schimke.cadence.podcasts.LocalPodcastState
@@ -9,64 +10,24 @@ import ee.schimke.cadence.podcasts.PodcastLibrary
 import ee.schimke.cadence.podcasts.Section
 import ee.schimke.cadence.podcasts.Segmentation
 import ee.schimke.cadence.podcasts.deviceManifest
-import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-class HeadphoneSyncChangesTest {
-  private fun episode(id: String, version: String = "v1") =
-    Episode(
-      backend = "rss",
-      id = id,
-      title = "Episode $id",
-      audioUrl = "https://example.com/$id.mp3",
-      durationMs = 600_000,
-      revision = "r1",
-      audioVersion = version,
-    )
-
-  private fun manifest(episode: Episode, startMs: Long = 0) =
-    Manifest(
-      episode,
-      Segmentation(),
-      listOf(
-        Section(
-          "${episode.id}-${episode.audioVersion}-$startMs",
-          episode.key,
-          episode.audioVersion,
-          startMs,
-          600_000,
-          "f.m4a",
-        ),
-      ),
-    )
-
-  private fun state(vararg manifests: Manifest) =
-    LocalPodcastState(
-      library =
-        PodcastLibrary(
-          playlist = PlaylistSnapshot(name = "Up Next", episodes = manifests.map { it.episode }),
-          manifests = manifests.toList(),
-        ),
-    )
-
-  @Test
-  fun nothingChangesRightAfterACopy() {
+val HeadphoneSyncChangesTest by testSuite {
+  test("nothing changes right after a copy") {
     val current = state(manifest(episode("a")))
     assertTrue(
       headphoneSyncChanges(current.copy(lastCopied = deviceManifest(current.library))).isEmpty(),
     )
   }
 
-  @Test
-  fun everythingIsNewWithoutAPreviousCopy() {
+  test("everything is new without a previous copy") {
     val changes = headphoneSyncChanges(state(manifest(episode("a")), manifest(episode("b"))))
     assertEquals(listOf(Kind.Add, Kind.Add), changes.map { it.kind })
     assertEquals("2 new", changes.summary())
   }
 
-  @Test
-  fun reportsNewUpdatedAndRemovedEpisodesInThatOrder() {
+  test("reports new updated and removed episodes in that order") {
     val copied = state(manifest(episode("a")), manifest(episode("b")), manifest(episode("c")))
     val now =
       state(
@@ -85,3 +46,39 @@ class HeadphoneSyncChangesTest {
     assertEquals("1 new · 2 updated · 1 removed", changes.summary())
   }
 }
+
+private fun episode(id: String, version: String = "v1") =
+  Episode(
+    backend = "rss",
+    id = id,
+    title = "Episode $id",
+    audioUrl = "https://example.com/$id.mp3",
+    durationMs = 600_000,
+    revision = "r1",
+    audioVersion = version,
+  )
+
+private fun manifest(episode: Episode, startMs: Long = 0) =
+  Manifest(
+    episode,
+    Segmentation(),
+    listOf(
+      Section(
+        "${episode.id}-${episode.audioVersion}-$startMs",
+        episode.key,
+        episode.audioVersion,
+        startMs,
+        600_000,
+        "f.m4a",
+      ),
+    ),
+  )
+
+private fun state(vararg manifests: Manifest) =
+  LocalPodcastState(
+    library =
+      PodcastLibrary(
+        playlist = PlaylistSnapshot(name = "Up Next", episodes = manifests.map { it.episode }),
+        manifests = manifests.toList(),
+      ),
+  )

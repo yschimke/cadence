@@ -1,14 +1,13 @@
 package ee.schimke.rcsp
 
-import kotlin.test.Test
+import de.infix.testBalloon.framework.core.testSuite
 import kotlin.test.assertContentEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-class RcspCodecTest {
-  @Test
-  fun `encodes and decodes a response-required command`() {
+val RcspCodecTest by testSuite {
+  test("encodes and decodes a response-required command") {
     val packet =
       RcspPacket(
         type = RcspPacket.Type.Command,
@@ -40,8 +39,7 @@ class RcspCodecTest {
     assertContentEquals(byteArrayOf(0x01), decoded.payload)
   }
 
-  @Test
-  fun `capabilities are exact command checks`() {
+  test("capabilities are exact command checks") {
     val capabilities = RcspCapabilities().withSupported(RcspCommandId.Play, RcspCommandId.Pause)
 
     assertTrue(capabilities.isSupported(RcspCommand.Play))
@@ -50,16 +48,14 @@ class RcspCodecTest {
     assertFalse(capabilities.isSupported(RcspCommand.SeekRelative(SeekDirection.Forward, 5_000u)))
   }
 
-  @Test
-  fun `openswim profile stays conservative beyond captured commands`() {
+  test("openswim profile stays conservative beyond captured commands") {
     assertTrue(OpenSwimProProfile.isSupported(RcspCommand.SetVolume(50u)))
     assertFalse(
       OpenSwimProProfile.isSupported(RcspCommand.SeekRelative(SeekDirection.Forward, 5_000u)),
     )
   }
 
-  @Test
-  fun `public Jieli encoder encodes verified system-info commands`() {
+  test("public Jieli encoder encodes verified system-info commands") {
     assertContentEquals(
       byteArrayOf(
         0xFE.toByte(),

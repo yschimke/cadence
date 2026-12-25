@@ -2,6 +2,7 @@ import com.android.build.api.variant.LibraryAndroidComponentsExtension
 
 plugins {
   alias(libs.plugins.androidLibrary)
+  alias(libs.plugins.testballoon)
   alias(libs.plugins.composeMultiplatform)
   alias(libs.plugins.composeCompiler)
 }

@@ -6,6 +6,7 @@ import dev.zacsweers.metro.gradle.DelicateMetroGradleApi
 
 plugins {
   alias(libs.plugins.androidApplication)
+  alias(libs.plugins.testballoon)
   alias(libs.plugins.androidxBaselineProfile)
   alias(libs.plugins.composeMultiplatform)
   alias(libs.plugins.composeCompiler)

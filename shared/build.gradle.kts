@@ -6,6 +6,7 @@ import java.util.zip.ZipOutputStream
 
 plugins {
   alias(libs.plugins.kotlinMultiplatform)
+  alias(libs.plugins.testballoon)
   alias(libs.plugins.androidKotlinMultiplatformLibrary)
   alias(libs.plugins.composeMultiplatform)
   alias(libs.plugins.composeCompiler)

@@ -1,14 +1,13 @@
 package ee.schimke.cadence.wearcontract
 
+import de.infix.testBalloon.framework.core.testSuite
 import ee.schimke.rcsp.EqualizerPreset
 import ee.schimke.rcsp.WorkingMode
-import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
-class WearCompanionProtocolTest {
-  @Test
-  fun `round trips supported commands`() {
+val WearCompanionProtocolTest by testSuite {
+  test("round trips supported commands") {
     assertEquals(
       CompanionCommand.SelectMode(WorkingMode.LocalAudio),
       WearCompanionProtocol.decodeCommand(
@@ -25,8 +24,7 @@ class WearCompanionProtocolTest {
     )
   }
 
-  @Test
-  fun `rejects malformed or unsafe commands`() {
+  test("rejects malformed or unsafe commands") {
     assertNull(WearCompanionProtocol.decodeCommand("set_volume|101".encodeToByteArray()))
     assertNull(WearCompanionProtocol.decodeCommand("unknown".encodeToByteArray()))
   }

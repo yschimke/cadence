@@ -1,14 +1,13 @@
 package ee.schimke.cadence.podcasts
 
-import kotlin.test.Test
+import de.infix.testBalloon.framework.core.testSuite
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-class PodcastSecretsTest {
-  @Test
-  fun splitsSignedInSessionsOutAndMergesThemBack() {
+val PodcastSecretsTest by testSuite {
+  test("splits signed in sessions out and merges them back") {
     val state =
       LocalPodcastState(
         target = "headset",
@@ -30,16 +29,14 @@ class PodcastSecretsTest {
     assertEquals(state, podcastJson.decodeFromString<LocalPodcastState>(merged))
   }
 
-  @Test
-  fun signedOutSessionsAreNotSecrets() {
+  test("signed out sessions are not secrets") {
     val split = PodcastSecrets.split(podcastJson.encodeToString(LocalPodcastState()))
     assertNull(split.secrets)
     assertTrue(split.changed)
     assertFalse(PodcastSecrets.split(split.library).changed)
   }
 
-  @Test
-  fun keepsOnlyTheSignedInSession() {
+  test("keeps only the signed in session") {
     val state = LocalPodcastState(libroFm = LibroFmSession(accessToken = "l"))
     val split = PodcastSecrets.split(podcastJson.encodeToString(state))
     assertFalse(split.secrets!!.contains("pocketCasts"))
