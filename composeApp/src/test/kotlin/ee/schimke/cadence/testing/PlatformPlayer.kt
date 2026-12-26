@@ -13,8 +13,6 @@ import android.widget.RemoteViews
 import ee.schimke.composeai.rcwidget.launcher.RcLauncherWidgets
 import ee.schimke.composeai.rcwidget.launcher.platformWidgetDocument
 import java.io.File
-import org.junit.jupiter.api.extension.BeforeEachCallback
-import org.junit.jupiter.api.extension.ExtensionContext
 import org.robolectric.Robolectric
 import org.robolectric.Shadows.shadowOf
 
@@ -23,47 +21,44 @@ import org.robolectric.Shadows.shadowOf
  * instructions that a launcher and SystemUI's notifications use, and says what it drew. That player
  * has no error for a document it can't lay out: it draws nothing, so a test has to look.
  *
- * Robolectric runs the real player for Android 16 and 17. Put the SDKs on the class and every test
- * runs once on each:
+ * Robolectric runs the real player for Android 16 and 17. Register the tests once for each:
  * ```
- * @ExtendWith(RobolectricExtension::class)
- * @GraphicsMode(GraphicsMode.Mode.NATIVE)
- * @Config(sdk = [PlatformPlayerExtension.ANDROID_16, PlatformPlayerExtension.ANDROID_17], qualifiers = "mdpi")
- * class MyWidgetTest {
- *   @JvmField @RegisterExtension val player = PlatformPlayerExtension()
- *
- *   @Test fun draws() {
- *     player.widget(document, widthPx = 320, heightPx = 110).assertDraws()
+ * val MyWidgetTest by testSuite {
+ *   for (api in listOf(PlatformPlayer.ANDROID_16, PlatformPlayer.ANDROID_17)) {
+ *     robolectricTestSuite<MyWidgetTestContent>(
+ *       "API $api",
+ *       testConfig = TestConfig.robolectric { sdk = api; qualifiers = "mdpi" },
+ *     )
  *   }
  * }
+ *
+ * internal class MyWidgetTestContent : RobolectricTestSuiteContent({
+ *   val player = PlatformPlayer("MyWidgetTest")
+ *
+ *   test("draws") {
+ *     player.widget(document, widthPx = 320, heightPx = 110, "example").assertDraws()
+ *   }
+ * })
  * ```
  *
  * [widget] and [notification] publish the document as the app does; [asIs] hands the player the
  * bytes untouched, for showing what the publishing path recovers. Each play is saved as a PNG under
- * `build/platform-player/sdk<N>/`, named for the test.
+ * `build/platform-player/sdk<N>/`, named for the [suite] and its label, which a suite uses once.
  *
  * Each play tears its activity down once drawn: an animated document left playing keeps asking for
  * frames, and every later play in the test would spend its main-thread budget painting it.
  */
-class PlatformPlayerExtension : BeforeEachCallback {
-  private var test = "test"
-  private var plays = 0
-
-  override fun beforeEach(context: ExtensionContext) {
-    test = "${context.requiredTestClass.simpleName}.${context.requiredTestMethod.name}"
-    plays = 0
-  }
-
+class PlatformPlayer(private val suite: String) {
   /** [document] as a launcher widget: `RcLauncherWidgets.remoteViews`. */
-  fun widget(document: ByteArray, widthPx: Int, heightPx: Int, label: String = ""): Played =
+  fun widget(document: ByteArray, widthPx: Int, heightPx: Int, label: String): Played =
     play(RcLauncherWidgets.remoteViews(document), widthPx, heightPx, label)
 
   /** [document] as a notification's custom body: `RcLauncherWidgets.notificationRemoteViews`. */
-  fun notification(document: ByteArray, widthPx: Int, heightPx: Int, label: String = ""): Played =
+  fun notification(document: ByteArray, widthPx: Int, heightPx: Int, label: String): Played =
     play(RcLauncherWidgets.notificationRemoteViews(document), widthPx, heightPx, label)
 
   /** [document] handed to the player as it is, with none of the publishing path's recovery. */
-  fun asIs(document: ByteArray, widthPx: Int, heightPx: Int, label: String = ""): Played =
+  fun asIs(document: ByteArray, widthPx: Int, heightPx: Int, label: String): Played =
     play(
       RemoteViews(
         RemoteViews.DrawInstructions.Builder(
@@ -99,7 +94,7 @@ class PlatformPlayerExtension : BeforeEachCallback {
   }
 
   /** [views] inflated and drawn at [widthPx] × [heightPx] over white. */
-  fun play(views: RemoteViews, widthPx: Int, heightPx: Int, label: String = ""): Played {
+  fun play(views: RemoteViews, widthPx: Int, heightPx: Int, label: String): Played {
     val controller = Robolectric.buildActivity(Activity::class.java).setup()
     val activity = controller.get()
     val frame = FrameLayout(activity)
@@ -118,11 +113,7 @@ class PlatformPlayerExtension : BeforeEachCallback {
     repeat(2) { frame.draw(Canvas(image)) }
     frame.removeAllViews()
     controller.pause().stop().destroy()
-    val name =
-      listOf(test, label.ifEmpty { if (plays == 0) "" else "$plays" }).filter { it.isNotEmpty() }
-    plays++
-    val file =
-      File("build/platform-player/sdk${Build.VERSION.SDK_INT}", "${name.joinToString("-")}.png")
+    val file = File("build/platform-player/sdk${Build.VERSION.SDK_INT}", "$suite-$label.png")
     file.parentFile.mkdirs()
     file.outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
     return Played(image, file)

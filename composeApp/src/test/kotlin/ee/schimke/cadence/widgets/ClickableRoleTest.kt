@@ -1,16 +1,17 @@
 package ee.schimke.cadence.widgets
 
+import de.infix.testBalloon.framework.core.TestConfig
+import de.infix.testBalloon.framework.core.testSuite
+import de.infix.testBalloon.integration.robolectric.RobolectricTestSuiteContent
+import de.infix.testBalloon.integration.robolectric.robolectric
+import de.infix.testBalloon.integration.robolectric.robolectricTestSuite
 import ee.schimke.composeai.rcplayer.protocol.RcAccessibilitySemantics
 import ee.schimke.composeai.rcplayer.protocol.RcClickModifier
 import ee.schimke.composeai.rcplayer.protocol.RcDocumentCodec
 import ee.schimke.composeai.rcplayer.protocol.RcWireLimits
 import java.io.File
-import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import org.junit.jupiter.api.extension.ExtendWith
-import org.robolectric.annotation.Config
-import org.robolectric.junit.jupiter.RobolectricExtension
 
 /**
  * Every tap in a bundled template reads as a button to accessibility services. rc-players'
@@ -23,29 +24,34 @@ import org.robolectric.junit.jupiter.RobolectricExtension
  * writer refuses anything outside it.
  */
 // Robolectric only for the codec's tracing, which reads Android's Trace.
-@ExtendWith(RobolectricExtension::class)
-@Config(sdk = [35])
-class ClickableRoleTest {
-  private val catalog = File(requireNotNull(System.getProperty("cadence.livery.dir")))
+val ClickableRoleTest by testSuite {
+  robolectricTestSuite<ClickableRoleTestContent>(
+    "API 35",
+    testConfig = TestConfig.robolectric { sdk = 35 },
+  )
+}
 
-  @Test
-  fun everyClickIsAButton() {
-    val templates = File(catalog, "designs").walk().filter { it.extension == "rc" }.toList()
-    assertTrue(templates.isNotEmpty(), "no templates under $catalog")
-    var clicks = 0
-    val unlabelled = mutableListOf<String>()
-    for (file in templates) {
-      val operations = RcDocumentCodec.decode(file.readBytes(), RcWireLimits()).operations
-      operations.forEachIndexed { index, operation ->
-        if (operation !is RcClickModifier) return@forEachIndexed
-        clicks++
-        val semantics = operations.getOrNull(index - 1) as? RcAccessibilitySemantics
-        if (semantics == null || semantics.role < 0) {
-          unlabelled += "${file.relativeTo(catalog)}: click at operation $index"
+internal class ClickableRoleTestContent :
+  RobolectricTestSuiteContent({
+    test("every click is a button") {
+      val templates = File(catalog, "designs").walk().filter { it.extension == "rc" }.toList()
+      assertTrue(templates.isNotEmpty(), "no templates under $catalog")
+      var clicks = 0
+      val unlabelled = mutableListOf<String>()
+      for (file in templates) {
+        val operations = RcDocumentCodec.decode(file.readBytes(), RcWireLimits()).operations
+        operations.forEachIndexed { index, operation ->
+          if (operation !is RcClickModifier) return@forEachIndexed
+          clicks++
+          val semantics = operations.getOrNull(index - 1) as? RcAccessibilitySemantics
+          if (semantics == null || semantics.role < 0) {
+            unlabelled += "${file.relativeTo(catalog)}: click at operation $index"
+          }
         }
       }
+      assertTrue(clicks > 0, "no template has a tap")
+      assertEquals(emptyList(), unlabelled, "taps with no button role")
     }
-    assertTrue(clicks > 0, "no template has a tap")
-    assertEquals(emptyList(), unlabelled, "taps with no button role")
-  }
-}
+  })
+
+private val catalog = File(requireNotNull(System.getProperty("cadence.livery.dir")))

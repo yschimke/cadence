@@ -172,7 +172,7 @@ dependencies {
   // Multiplatform creation API (livery-capture-cmp), as documents the launcher's player reads,
   // and checks the committed ones. Robolectric is for the icons' paths and the platform's player.
   testImplementation(libs.robolectric)
-  testImplementation(libs.robolectric.junit.platform)
+  testImplementation(libs.testballoon.integration.robolectric)
   testImplementation(libs.coil.compose)
   testImplementation(libs.livery.instantiate)
   // Captures the widget's templates and keeps their catalog files current.
@@ -221,6 +221,8 @@ tasks
     dependsOn(prepareRobolectricSdk)
     inputs.files(robolectricSdk)
     systemProperty("robolectric.offline", "true")
+    // For every suite: TestBalloon has no per-suite setting. The icons' paths need it.
+    systemProperty("robolectric.graphicsMode", "NATIVE")
     // Robolectric's file-descriptor shims reach into java.io (PlatformPlayerTest's RemoteViews).
     jvmArgs(
       "--add-opens=java.base/java.io=ALL-UNNAMED",
