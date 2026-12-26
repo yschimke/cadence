@@ -1,11 +1,19 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-26T08:49:23.642Z",
+  "generatedAt": "2026-12-26T10:09:49.742Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "000b67e05c0996673d64d124c20ff08ef4f4b999",
+        "subject": "test: register one test per template, example and season date (#864)",
+        "at": "2026-12-26T08:45:57Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "30a3152ba0eb9f4c1442be6a10c4928e24182530",
         "subject": "feat(web): keep Cadence's Wasmo server code in this repository (#862)",
@@ -474,14 +482,6 @@
         "sha": "7497a9824adeb90215a1f34304f28bc42ab1f894",
         "subject": "chore(deps): update yschimke/android-simulator action to v0.38.0 (#802)",
         "at": "2026-12-07T15:33:44Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "7424783952b5c5513bf9748592152aaeac9fc49a",
-        "subject": "chore(deps): update yschimke/android-simulator action to v0.36.0 (#801)",
-        "at": "2026-12-07T09:08:48Z",
         "author": "renovate[bot]",
         "previewIds": [],
         "components": []
