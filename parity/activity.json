@@ -1,11 +1,19 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-26T11:24:38.113Z",
+  "generatedAt": "2026-12-26T12:04:20.064Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "6aff71a10fc81643e4efef87ee116a81d25f8f28",
+        "subject": "feat(desktop): open Cadence when the headphones connect (#869)",
+        "at": "2026-12-26T11:37:10Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "3a6112ac4e7d3a888b2a6c9db51de9d33dbcefad",
         "subject": "feat(desktop): three-column library with a headphones panel (#868)",
@@ -475,14 +483,6 @@
         "subject": "perf: trim UI caches under Android 18 soft limits, tighten playback service, and adopt SDK 37.2 memory APIs (#805)",
         "at": "2026-12-07T22:07:21Z",
         "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "6be9ea9b5c04b2e3764ad502971c6c09c5abe93b",
-        "subject": "chore(main): release 0.1.44 (#799)",
-        "at": "2026-12-07T21:45:15Z",
-        "author": "github-actions[bot]",
         "previewIds": [],
         "components": []
       }
