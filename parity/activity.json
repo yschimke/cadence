@@ -1,11 +1,35 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-26T10:09:49.742Z",
+  "generatedAt": "2026-12-26T11:24:38.113Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "3a6112ac4e7d3a888b2a6c9db51de9d33dbcefad",
+        "subject": "feat(desktop): three-column library with a headphones panel (#868)",
+        "at": "2026-12-26T10:21:56Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "819f9a35cbc77039f6c00a3faa37f7306ba32614",
+        "subject": "fix: sync downloads to headphones that are already connected (#867)",
+        "at": "2026-12-26T10:19:36Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "69a4e554cd984b95c44ce891b32d868bf0e2ce63",
+        "subject": "ci: run every module's tests and fail when a suite didn't run (#865)",
+        "at": "2026-12-26T10:03:52Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "000b67e05c0996673d64d124c20ff08ef4f4b999",
         "subject": "test: register one test per template, example and season date (#864)",
@@ -459,30 +483,6 @@
         "subject": "chore(main): release 0.1.44 (#799)",
         "at": "2026-12-07T21:45:15Z",
         "author": "github-actions[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "c7a76c51c977023501479def68d8bc737b28b5fd",
-        "subject": "fix(deps): update livery to v0.29.0 (#804)",
-        "at": "2026-12-07T20:39:21Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "4ce5b1b96e9dc2825b699b692c09d87503b8e9fc",
-        "subject": "fix(deps): update rc-players to 4.7.0 (Remote Compose alpha25) (#803)",
-        "at": "2026-12-07T20:34:23Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "7497a9824adeb90215a1f34304f28bc42ab1f894",
-        "subject": "chore(deps): update yschimke/android-simulator action to v0.38.0 (#802)",
-        "at": "2026-12-07T15:33:44Z",
-        "author": "renovate[bot]",
         "previewIds": [],
         "components": []
       }
