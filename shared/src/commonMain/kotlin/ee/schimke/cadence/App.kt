@@ -118,6 +118,7 @@ private fun AppContent(desktopNavigation: DesktopNavigation?) {
   val podcasts = rememberPodcastController()
   val scope = rememberCoroutineScope()
   val podcastState by podcasts.state.collectAsStateWithLifecycle()
+  val podcastBusy by podcasts.busy.collectAsStateWithLifecycle()
   if (podcastState.target.isNotBlank()) AutomaticallyMatchHeadphones(podcastState.target)
   // Shown by Home and Episodes, the screens that sync.
   val syncSnackbar = remember { SnackbarHostState() }
@@ -215,6 +216,7 @@ private fun AppContent(desktopNavigation: DesktopNavigation?) {
           DevicesScreen(
             modifier = Modifier.background(MaterialTheme.colorScheme.background).fillMaxSize(),
             podcastTarget = podcastState.target,
+            copying = podcastBusy,
             // The raw file view is a diagnostic: only offered in developer mode.
             onDeviceClick =
               if (LocalDeveloperMode.current.enabled) {

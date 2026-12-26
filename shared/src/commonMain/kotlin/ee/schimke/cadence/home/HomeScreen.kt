@@ -106,6 +106,7 @@ import ee.schimke.cadence.datastore.proto.SourceKind
 import ee.schimke.cadence.datastore.proto.SyncSource
 import ee.schimke.cadence.devices.rememberEjectUsb
 import ee.schimke.cadence.devices.rememberFileExplorerOpenLauncher
+import ee.schimke.cadence.devices.showLatest
 import ee.schimke.cadence.podcasts.Episode
 import ee.schimke.cadence.podcasts.EpisodeDetails
 import ee.schimke.cadence.podcasts.KeepPodcastScreenAwake
@@ -241,7 +242,12 @@ fun HomeScreen(
   val chooseHeadphoneStorage = rememberFileExplorerOpenLauncher { _, path ->
     podcastAction { setTarget(path.toString()) }
   }
-  val ejectUsb = rememberEjectUsb()
+  val folderSyncRunning by
+    viewModel.folderSyncRunning.collectAsStateWithLifecycle(initialValue = false)
+  val ejectUsb =
+    rememberEjectUsb(listOf(podcastState.target)) { message ->
+      scope.launch { snackbar.showLatest(message) }
+    }
   HomeContent(
     state = state,
     podcasts = podcastState,
@@ -277,15 +283,17 @@ fun HomeScreen(
         onPreparePodcasts = podcastWork.process,
         onChooseHeadphoneStorage = chooseHeadphoneStorage,
         onEjectUsb =
-          ejectUsb?.let { eject ->
-            {
-              if (!eject()) {
-                scope.launch {
-                  snackbar.showSnackbar("Open Storage in Settings to eject USB storage.")
+          ejectUsb
+            ?.takeUnless { folderSyncRunning }
+            ?.let { eject ->
+              {
+                if (!eject()) {
+                  scope.launch {
+                    snackbar.showSnackbar("Open Storage in Settings to eject USB storage.")
+                  }
                 }
               }
-            }
-          },
+            },
         onBluetoothControls = onBluetoothControls,
         onManageSources = onManageSources,
         onSettings = onSettings,

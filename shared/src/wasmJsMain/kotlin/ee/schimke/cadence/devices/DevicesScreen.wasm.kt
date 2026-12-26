@@ -42,4 +42,8 @@ actual fun rememberFileExplorerOpenLauncher(
 @Composable actual fun rememberOpenInFilesApp(): ((Path) -> Boolean)? = null
 
 /** A browser can't unmount OS USB storage. */
-@Composable actual fun rememberEjectUsb(): (() -> Boolean)? = null
+@Composable
+actual fun rememberEjectUsb(
+  paths: List<String>,
+  onMessage: (String) -> Unit,
+): (() -> Boolean)? = null

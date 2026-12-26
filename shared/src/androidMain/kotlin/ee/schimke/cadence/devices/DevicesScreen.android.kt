@@ -128,7 +128,10 @@ actual fun rememberOpenInFilesApp(): ((Path) -> Boolean)? {
  * Eject action is one tap away.
  */
 @Composable
-actual fun rememberEjectUsb(): (() -> Boolean)? {
+actual fun rememberEjectUsb(
+  paths: List<String>,
+  onMessage: (String) -> Unit,
+): (() -> Boolean)? {
   val context = LocalContext.current
   return {
     UsbEject.requestEject(context) { outcome ->

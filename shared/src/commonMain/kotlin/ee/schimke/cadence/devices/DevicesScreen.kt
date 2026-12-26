@@ -61,16 +61,27 @@ import okio.Path.Companion.toPath
 fun DevicesScreen(
   modifier: Modifier = Modifier,
   podcastTarget: String = "",
+  /** While episodes are being copied to the headphones, ejecting would cut them off. */
+  copying: Boolean = false,
   onDeviceClick: ((Device) -> Unit)?,
 ) {
   val viewModel = metroViewModel<DevicesViewModel>()
   val uiState by viewModel.uiState.collectAsStateWithLifecycle()
   val connection by
     viewModel.usbManager.connection.collectAsStateWithLifecycle(initialValue = UsbConnection())
+  val folderSyncRunning by
+    viewModel.folderSyncRunning.collectAsStateWithLifecycle(initialValue = false)
   val permissionCheck =
     rememberFileExplorerOpenLauncher(onGranted = { name, path -> viewModel.addDevice(path, name) })
   val openInFiles = rememberOpenInFilesApp()
-  val ejectUsb = rememberEjectUsb()
+  val snackbar = remember { SnackbarHostState() }
+  val scope = rememberCoroutineScope()
+  val folders = (uiState as? DevicesViewModel.UiState.Devices)?.devices.orEmpty().map { it.path }
+  // The podcast drive first: with several drives saved, that one is the headphones.
+  val ejectUsb =
+    rememberEjectUsb(listOf(podcastTarget) + folders) { message ->
+      scope.launch { snackbar.showLatest(message) }
+    }
   DevicesScreen(
     modifier = modifier,
     uiState = uiState,
@@ -79,12 +90,19 @@ fun DevicesScreen(
     podcastTarget = podcastTarget,
     onForget = { viewModel.forgetDevice(it.id) },
     onOpenInFiles = openInFiles?.let { open -> { device: Device -> open(device.path.toPath()) } },
-    onEjectUsb = ejectUsb,
+    onEjectUsb = ejectUsb.takeUnless { copying || folderSyncRunning },
+    snackbar = snackbar,
     usbConnection =
       if (viewModel.usbManager.explicitConnection)
         UsbConnectionUi(connection, viewModel.usbManager::requestConnection)
       else null,
   )
+}
+
+/** Shows [message] now, in place of one still showing, so a result isn't held up behind it. */
+internal suspend fun SnackbarHostState.showLatest(message: String) {
+  currentSnackbarData?.dismiss()
+  showSnackbar(message)
 }
 
 /** Only where connecting USB is a step people take (the browser, desktop). */
@@ -106,12 +124,12 @@ fun DevicesScreen(
    * Opens a folder in another app (Files); reports whether one took it. Null where there's none.
    */
   onOpenInFiles: ((Device) -> Boolean)? = null,
-  /** Opens platform USB eject controls (Storage settings on Android). Null where unsupported. */
+  /** Safely ejects USB storage; reports whether that started. Null when it can't be done now. */
   onEjectUsb: (() -> Boolean)? = null,
   usbConnection: UsbConnectionUi? = null,
+  snackbar: SnackbarHostState = remember { SnackbarHostState() },
 ) {
   val colors = MaterialTheme.colorScheme
-  val snackbar = remember { SnackbarHostState() }
   val scope = rememberCoroutineScope()
   Box(modifier.fillMaxSize()) {
     LazyColumn(
@@ -357,10 +375,16 @@ private const val HEADPHONE_PRODUCT = 1889
 @Composable expect fun rememberOpenInFilesApp(): ((Path) -> Boolean)?
 
 /**
- * Opens platform controls to safely eject USB storage (Storage settings on Android); the result
- * says whether they opened. Null on platforms without an in-app eject handoff.
+ * Safely ejects USB storage: desktop unmounts the drive the first of [paths] is on and reports
+ * through [onMessage]; Android presses Eject on the system's notification, or opens Storage
+ * settings. The result says whether that started. Null where there is nothing to eject or no way
+ * to.
  */
-@Composable expect fun rememberEjectUsb(): (() -> Boolean)?
+@Composable
+expect fun rememberEjectUsb(
+  paths: List<String>,
+  onMessage: (String) -> Unit,
+): (() -> Boolean)?
 
 @Composable
 expect fun rememberFileExplorerOpenLauncher(
