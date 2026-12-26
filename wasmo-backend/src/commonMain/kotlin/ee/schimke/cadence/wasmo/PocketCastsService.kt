@@ -45,9 +45,8 @@ internal class PocketCastsService(
 
   suspend fun execute(route: String, request: Request): Response = db.transaction { connection ->
     val sealed = lock(connection)
-    val current = sealed?.let { open(connection, it) }
     if (route == "pocketcasts/session" && request.method == "GET") {
-      return@transaction json(status(current))
+      return@transaction json(status(sealed?.let { open(connection, it) }))
     }
     val input =
       try {
@@ -58,6 +57,7 @@ internal class PocketCastsService(
         throw Failure(400U, "invalid-pocketcasts-request")
       }
     when {
+      // Signing in or out never opens the old session, so either recovers from a retired key.
       route == "pocketcasts/session" && request.method == "PUT" -> {
         val email = input.string("email").trim()
         val password = input.string("password")
@@ -75,7 +75,7 @@ internal class PocketCastsService(
             }
               .toString(),
           )
-        if (response.code in 400U..499U) throw Failure(401U, "pocketcasts-sign-in-failed")
+        if (response.refused) throw Failure(401U, "pocketcasts-sign-in-failed")
         if (response.code != 200U) throw Failure(502U, UNAVAILABLE)
         val session = session(response, email, previousRefresh = null)
         save(connection, session)
@@ -86,7 +86,8 @@ internal class PocketCastsService(
         json(status(null))
       }
       route == "pocketcasts/call" && request.method == "POST" -> {
-        var session = current ?: throw Failure(401U, SIGN_IN)
+        if (sealed == null) throw Failure(401U, SIGN_IN)
+        var session = open(connection, sealed)
         val path = input.string("path")
         val method = CALLS[path] ?: throw Failure(400U, "pocketcasts-path-not-allowed")
         val body =
@@ -143,8 +144,8 @@ internal class PocketCastsService(
         }
           .toString(),
       )
-    // Only a refusal ends custody; an outage keeps it for the next attempt.
-    if (response.code in 400U..499U) {
+    // Only a refusal ends custody; an outage or a rate limit keeps it for the next attempt.
+    if (response.refused) {
       save(connection, null)
       return null
     }
@@ -175,6 +176,10 @@ internal class PocketCastsService(
       throw Failure(502U, "invalid-pocketcasts-response")
     }
   }
+
+  /** Pocket Casts said no, rather than to try again later (408 and 429). */
+  private val Response.refused
+    get() = code in 400U..499U && code != 408U && code != 429U
 
   private suspend fun send(method: String, path: String, bearer: String?, body: String?) =
     http.execute(

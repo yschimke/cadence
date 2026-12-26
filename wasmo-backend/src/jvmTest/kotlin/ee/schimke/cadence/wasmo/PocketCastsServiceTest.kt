@@ -197,9 +197,11 @@ val PocketCastsServiceTest by testSuite {
     testScope.fixture { f ->
       f.request("pocketcasts/session", "PUT", signIn)
       f.platform.systemClock.now += 1.hours
-      f.refreshStatus = 503U
-      assertEquals(502U, f.call("/user/in_progress").code)
-      assertTrue(f.request("pocketcasts/session").body.utf8().contains("\"signedIn\":true"))
+      for (status in listOf(503U, 429U)) {
+        f.refreshStatus = status
+        assertEquals(502U, f.call("/user/in_progress").code)
+        assertTrue(f.request("pocketcasts/session").body.utf8().contains("\"signedIn\":true"))
+      }
       f.refreshStatus = 401U
       assertEquals(401U, f.call("/user/in_progress").code)
       assertTrue(f.request("pocketcasts/session").body.utf8().contains("\"signedIn\":false"))
@@ -231,6 +233,21 @@ val PocketCastsServiceTest by testSuite {
       assertEquals(200U, f.request("pocketcasts/session", "DELETE", "{}").code)
       assertTrue(f.request("pocketcasts/session").body.utf8().contains("\"signedIn\":false"))
       assertEquals(401U, f.call("/user/in_progress").code)
+    }
+  }
+
+  test("signing in or out recovers from a session the vault can't open") {
+    testScope.fixture { f ->
+      for (method in listOf("PUT", "DELETE")) {
+        f.request("pocketcasts/session", "PUT", signIn)
+        f.platform.sqlDatabaseFactory.get().newConnection().use {
+          it.execute("UPDATE wasmo_services_pocketcasts SET sealed = '00'")
+        }
+        assertEquals(503U, f.request("pocketcasts/session").code)
+        assertEquals(503U, f.call("/user/in_progress").code)
+        assertEquals(200U, f.request("pocketcasts/session", method, signIn).code)
+        assertEquals(200U, f.request("pocketcasts/session").code)
+      }
     }
   }
 
