@@ -163,29 +163,47 @@ fun statusButtons(
   cloud: CloudSyncStatus,
   ejectable: Boolean,
   syncFolders: Boolean,
+  /**
+   * False in the browser, which can't tell that headphones are plugged in until their drive is
+   * opened: the drive and folders are then always offered.
+   */
+  seesDrives: Boolean = true,
 ): List<StatusCardButton> = buildList {
+  fun openDrive(pluggedIn: Boolean, primary: Boolean = false) {
+    if (!seesDrives && !pluggedIn) add(StatusCardButton("storage", "Open drive", primary))
+  }
   when (step) {
     HeadphoneSyncStep.NoSource -> add(StatusCardButton("add", "Add a source", primary = true))
     // Preparing needs no headphones, so it's offered before the drive is chosen too.
-    HeadphoneSyncStep.PlugInToSetUp -> prepareButton(cloud, primary = true)?.let(::add)
+    HeadphoneSyncStep.PlugInToSetUp -> {
+      if (!seesDrives) add(StatusCardButton("storage", "Choose drive", primary = true))
+      prepareButton(cloud, primary = seesDrives)?.let(::add)
+    }
     HeadphoneSyncStep.ChooseStorage -> {
       add(StatusCardButton("storage", "Choose drive", primary = true))
       prepareButton(cloud, primary = false)?.let(::add)
     }
-    is HeadphoneSyncStep.Prepare ->
+    is HeadphoneSyncStep.Prepare -> {
       add(
         if (cloud.canDownload) StatusCardButton("download", "Download", primary = true)
         else StatusCardButton("process", "Process now", primary = true),
       )
-    is HeadphoneSyncStep.ReadyToCopy ->
+      openDrive(step.pluggedIn)
+    }
+    is HeadphoneSyncStep.ReadyToCopy -> {
       if (step.pluggedIn) add(StatusCardButton("sync", "Sync now", primary = true))
-    is HeadphoneSyncStep.UpToDate ->
+      openDrive(step.pluggedIn, primary = true)
+    }
+    is HeadphoneSyncStep.UpToDate -> {
       if (step.pluggedIn) {
         if (ejectable) add(StatusCardButton("eject", "Eject USB", primary = true))
         add(StatusCardButton("sync-again", "Sync again"))
       }
+      openDrive(step.pluggedIn)
+    }
     is HeadphoneSyncStep.Folders ->
-      if (step.pluggedIn) add(StatusCardButton("folders", "Sync folders", primary = true))
+      if (step.pluggedIn || !seesDrives)
+        add(StatusCardButton("folders", "Sync folders", primary = true))
   }
   if (syncFolders && step !is HeadphoneSyncStep.Folders)
     add(StatusCardButton("folders", "Sync folders"))

@@ -38,3 +38,8 @@ class PlayUpdateSettings(
  * Provided by the Android app; null on desktop, web and in previews, which hide the version row.
  */
 val LocalPlayUpdateSettings = staticCompositionLocalOf<PlayUpdateSettings?> { null }
+
+/**
+ * The running version where the app doesn't come from Play (the browser build); null if unknown.
+ */
+val LocalAppVersion = staticCompositionLocalOf<String?> { null }

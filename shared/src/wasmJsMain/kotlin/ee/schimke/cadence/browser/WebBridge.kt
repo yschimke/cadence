@@ -29,6 +29,13 @@ suspend fun browserCall(op: String, args: String): String = suspendCancellableCo
 @JsFun("(ok,fail) => globalThis.cadencePlatform.pickDirectory(ok,fail)")
 external fun pickBrowserDirectory(ok: (String) -> Unit, fail: (String) -> Unit)
 
+@JsFun("(root) => globalThis.cadencePlatform.requestDirectoryAccess(root)")
+external fun requestDirectoryAccess(root: String): Boolean
+
+/** The version the build wrote into the page. */
+@JsFun("() => document.querySelector('meta[name=cadence-version]')?.content ?? null")
+external fun pageVersion(): String?
+
 @JsFun("() => globalThis.cadencePlatform.directoryMessage()")
 external fun directoryMessage(): String
 

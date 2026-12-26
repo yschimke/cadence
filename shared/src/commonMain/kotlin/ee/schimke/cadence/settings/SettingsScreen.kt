@@ -41,10 +41,12 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import ee.schimke.cadence.LocalBrowserHost
 import ee.schimke.cadence.bluetooth.rememberBluetoothConnectPermissionLauncher
 import ee.schimke.cadence.developer.LocalDeveloperMode
 import ee.schimke.cadence.platform.CardDesign
 import ee.schimke.cadence.platform.DEFAULT_CARD_DESIGN
+import ee.schimke.cadence.platform.LocalAppVersion
 import ee.schimke.cadence.platform.LocalCardDesigns
 import ee.schimke.cadence.platform.LocalOpenOnConnect
 import ee.schimke.cadence.platform.LocalPlayUpdateSettings
@@ -77,6 +79,7 @@ fun SettingsScreen(
   // Nothing to do with the answer: the controls re-read the permission when the app resumes, and
   // their screen offers it again if it was refused.
   val requestBluetoothPermission = rememberBluetoothConnectPermissionLauncher(onResult = {})
+  val browser = LocalBrowserHost.current
   Surface(modifier = modifier, color = MaterialTheme.colorScheme.background) {
     LazyColumn(
       modifier =
@@ -109,19 +112,22 @@ fun SettingsScreen(
         item { SettingsHeading("Headphones") }
         item { OpenOnConnectRow(it, headphoneTarget) }
       }
-      item { SettingsHeading("Advanced") }
-      item {
-        SwitchRow(
-          title = "Headphone controls",
-          summary =
-            "Play, pause and switch modes on Bluetooth headphones from Home, for headphones " +
-              "that support it.",
-          checked = settings.headphoneControls,
-          onCheckedChange = { enabled ->
-            settings.setHeadphoneControls(enabled)
-            if (enabled) requestBluetoothPermission()
-          },
-        )
+      // A browser has no Bluetooth audio controls to turn on.
+      if (!browser) {
+        item { SettingsHeading("Advanced") }
+        item {
+          SwitchRow(
+            title = "Headphone controls",
+            summary =
+              "Play, pause and switch modes on Bluetooth headphones from Home, for headphones " +
+                "that support it.",
+            checked = settings.headphoneControls,
+            onCheckedChange = { enabled ->
+              settings.setHeadphoneControls(enabled)
+              if (enabled) requestBluetoothPermission()
+            },
+          )
+        }
       }
       if (developer.enabled) {
         item { DeveloperHeader(onTurnOff = { developer.setEnabled(false) }) }
@@ -130,7 +136,7 @@ fun SettingsScreen(
       }
       item {
         AppVersionRow(
-          version = playUpdates?.version,
+          version = playUpdates?.version ?: LocalAppVersion.current,
           developer = developer.enabled,
           onUnlock = { developer.setEnabled(true) },
         )
@@ -269,7 +275,7 @@ private fun WidgetDesignsRow(designs: WidgetDesigns) {
 private const val DEVELOPER_TAPS = 7
 
 /**
- * The installed version, or the app name where it is not known (desktop, web). Tapping it
+ * The installed version, or the app name where it is not known (desktop). Tapping it
  * [DEVELOPER_TAPS] times turns on developer mode, which shows the options most people never need.
  */
 @Composable

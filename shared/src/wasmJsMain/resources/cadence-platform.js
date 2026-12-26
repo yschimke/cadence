@@ -1,11 +1,13 @@
 /* Browser adapters for the observed mass-storage device; never claim a protected USB interface. */
 (() => {
   const handles = new Map();
+  // The last permission seen per chosen folder, so a tap can ask again without an async lookup.
+  const permissions = new Map();
   const known = { vendorId: 0x05e3, productId: 0x0761 };
   let selectedDevice = null;
   let usbUpdate = null;
   let generation = 0;
-  let connectionMessage = 'Connect USB to discover the storage device. Select its mounted folder with Manage New Device.';
+  let connectionMessage = 'Connect USB to check that the headphones are plugged in, then open their drive with Add a folder.';
   const blocked = new Set([0x01, 0x03, 0x08, 0x0b, 0x0e, 0x10, 0xe0]);
   const secure = () => globalThis.isSecureContext;
   const usbAvailable = () => secure() && !!navigator.usb;
@@ -135,7 +137,7 @@
         selectedDevice = device;
         const interfaces = device.configurations.flatMap(c => c.interfaces.flatMap(i => i.alternates));
         if (interfaces.some(a => blocked.has(a.interfaceClass)) || (device.vendorId === known.vendorId && device.productId === known.productId)) {
-          connectionMessage = 'USB storage detected. WebUSB blocks mass-storage interfaces (class 0x08). Select its mounted folder with Manage New Device to browse and sync audio.';
+          connectionMessage = 'USB storage detected. WebUSB blocks mass-storage interfaces (class 0x08). Open its folder with Add a folder to browse and sync audio.';
         } else {
           await device.open();
           connectionMessage = 'USB device opened. No vendor transfer protocol is defined for this device.';
@@ -153,10 +155,19 @@
         for (const [savedKey, saved] of await knownHandles()) {
           if (typeof handle.isSameEntry === 'function' && await handle.isSameEntry(saved)) { key = savedKey; break; }
         }
-        key ||= 'browser:' + crypto.randomUUID();
+        key ||= 'browser:' + crypto.randomUUID(); permissions.set(key, 'granted');
         await storedHandle(key, handle); handles.set(key, handle);
         done(JSON.stringify({ name: handle.name, location: key }));
-      }).catch(e => fail(errorText(e)));
+        // Closing the picker isn't an error; the browser explains folders it refuses itself.
+      }).catch(e => { if (e.name !== 'AbortError') fail(errorText(e)); });
+    },
+    // Browsers drop folder access between visits. Asking for it again keeps the chosen folder, and
+    // lets Chrome offer to allow it on every visit. False when only choosing a folder can help.
+    requestDirectoryAccess(root) {
+      const handle = handles.get(root);
+      if (!handle || permissions.get(root) !== 'prompt') return false;
+      handle.requestPermission({ mode: 'readwrite' }).then(state => permissions.set(root, state)).catch(() => {});
+      return true;
     },
     async call(op, args) {
       switch (op) {
@@ -279,6 +290,19 @@
           const manifest = await folder.getFileHandle('cadence-manifest.json', { create: true });
           const writer = await manifest.createWritable(); await writer.write(args.manifest); await writer.close();
           return true;
+        }
+        case 'directoryConnected': {
+          try {
+            const handle = handles.get(args.root) || await storedHandle(args.root);
+            if (!handle) return false;
+            handles.set(args.root, handle);
+            const permission = await handle.queryPermission({ mode: 'readwrite' });
+            permissions.set(args.root, permission);
+            if (permission !== 'granted') return false;
+            // Listing fails once the drive is unplugged.
+            await handle.entries().next();
+            return true;
+          } catch (_) { return false; }
         }
         case 'files': return (await list(args.root, true)).filter(f => !f.directory);
         case 'entries': return list(args.root, false);

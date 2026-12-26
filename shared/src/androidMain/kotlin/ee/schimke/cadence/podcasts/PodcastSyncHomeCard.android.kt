@@ -19,6 +19,7 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.remote.creation.compose.layout.RemoteComposable
 import androidx.compose.remote.player.view.RemoteComposePlayer
 import androidx.compose.ui.unit.dp
+import ee.schimke.cadence.LocalBrowserHost
 import ee.schimke.cadence.settings.LocalAppSettings
 import ee.schimke.cadence.swim.androidx.SwimClockAt
 import ee.schimke.cadence.widgets.WidgetColors
@@ -77,6 +78,21 @@ actual fun PodcastSyncHomeCard(
   progress: Float?,
   onAction: (String) -> Unit,
 ) {
+  // Only in previews of the browser build, which draws this card.
+  if (LocalBrowserHost.current) {
+    PodcastSyncHomeFallback(
+      copied,
+      available,
+      battery,
+      headline,
+      source,
+      extras,
+      working,
+      progress,
+      onAction,
+    )
+    return
+  }
   val colors = WidgetColors.from(MaterialTheme.colorScheme)
   val height = statusCardHeight(source, extras, headline)
   val currentOnAction by rememberUpdatedState(onAction)

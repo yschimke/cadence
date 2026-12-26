@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AutoFixHigh
@@ -36,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import ee.schimke.cadence.LocalBrowserHost
 
 /**
  * The icons the status card's buttons draw in place of their labels, which stay what a screen
@@ -122,7 +124,9 @@ fun PodcastSyncHomeFallback(
   progress: Float? = null,
   onAction: (String) -> Unit = {},
 ) {
-  OutlinedCard(Modifier.fillMaxWidth()) {
+  val browser = LocalBrowserHost.current
+  // The shape Home clips the card to; a smaller radius would lose its corners.
+  OutlinedCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp)) {
     Column(Modifier.padding(16.dp)) {
       headline?.let {
         Text(
@@ -144,12 +148,14 @@ fun PodcastSyncHomeFallback(
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
       )
-      Text(
-        battery ?: "Battery unavailable",
-        style = MaterialTheme.typography.bodyMedium,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-      )
+      battery?.let {
+        Text(
+          it,
+          style = MaterialTheme.typography.bodyMedium,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis,
+        )
+      }
       source?.let {
         Text(
           it,
@@ -201,7 +207,8 @@ fun PodcastSyncHomeFallback(
         itemVerticalAlignment = Alignment.CenterVertically,
       ) {
         extras.buttons.forEach { button ->
-          val icon = statusButtonIcon(button.id)
+          // A browser window has room for words, and its steps are less familiar.
+          val icon = statusButtonIcon(button.id).takeUnless { browser }
           val label: @Composable () -> Unit = {
             if (icon != null) Icon(icon, contentDescription = button.label) else Text(button.label)
           }

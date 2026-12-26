@@ -74,6 +74,34 @@ val SyncHeadlineTest by testSuite {
       statusButtons(HeadphoneSyncStep.ReadyToCopy(true), cloud, true, true).first().primary,
     )
   }
+
+  test("a browser always offers to open the drive, since it can't see it plugged in") {
+    val cloud = cloudSyncStatus(imported, true, true)
+    fun buttons(step: HeadphoneSyncStep, folders: Boolean = false) =
+      statusButtons(step, cloud, ejectable = false, syncFolders = folders, seesDrives = false)
+    assertEquals(
+      listOf("storage", "download"),
+      buttons(HeadphoneSyncStep.PlugInToSetUp).map { it.id },
+    )
+    assertEquals(
+      listOf("download", "storage"),
+      buttons(HeadphoneSyncStep.Prepare(false)).map { it.id },
+    )
+    assertEquals(listOf("storage"), buttons(HeadphoneSyncStep.ReadyToCopy(false)).map { it.id })
+    assertEquals(listOf("sync"), buttons(HeadphoneSyncStep.ReadyToCopy(true)).map { it.id })
+    assertEquals(listOf("storage"), buttons(HeadphoneSyncStep.UpToDate(false)).map { it.id })
+    assertEquals(
+      listOf("folders"),
+      buttons(HeadphoneSyncStep.Folders(false), folders = true).map { it.id },
+    )
+    // One filled button at most.
+    listOf(
+        HeadphoneSyncStep.PlugInToSetUp,
+        HeadphoneSyncStep.Prepare(false),
+        HeadphoneSyncStep.ReadyToCopy(false),
+      )
+      .forEach { step -> assertEquals(1, buttons(step).count { it.primary }) }
+  }
 }
 
 private val episode =
