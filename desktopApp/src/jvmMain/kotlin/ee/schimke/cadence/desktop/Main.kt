@@ -13,12 +13,16 @@ import ee.schimke.cadence.DesktopNavigation
 import ee.schimke.cadence.DesktopSection
 import ee.schimke.cadence.DesktopServices
 import ee.schimke.cadence.PortableApp
+import ee.schimke.cadence.devices.DesktopOpenOnConnect
+import ee.schimke.cadence.platform.LocalOpenOnConnect
 import ee.schimke.cadence.sync.google.OAuthConfig
 import ee.schimke.cadence.theme.DesktopStyle
 import java.awt.Desktop
 import java.awt.Dimension
+import java.awt.EventQueue
 import java.awt.Toolkit
 import java.awt.desktop.AppReopenedListener
+import java.nio.file.Path
 
 /** The X11 WM_CLASS, matched by `StartupWMClass` in the AUR package's `cadence-desktop.desktop`. */
 private const val WM_CLASS = "cadence-desktop"
@@ -29,6 +33,9 @@ fun main() {
     System.setProperty("apple.laf.useScreenMenuBar", "true")
     System.setProperty("apple.awt.application.name", "Cadence")
   }
+  val instance =
+    SingleInstance(Path.of(System.getProperty("user.home"), ".cadence", "running.sock"))
+  if (!instance.claim()) return
   nameX11WindowClass()
   val icon =
     BitmapPainter(
@@ -38,6 +45,8 @@ fun main() {
   application {
     val services = remember { DesktopServices(bundledOAuth = bundledGoogleOAuth()) }
     DisposableEffect(services) { onDispose { services.close() } }
+    DisposableEffect(instance) { onDispose { instance.close() } }
+    val openOnConnect = remember { DesktopOpenOnConnect.create() }
     val navigation = remember { DesktopNavigation() }
     val state = rememberWindowState(width = 1200.dp, height = 850.dp)
     var visible by remember { mutableStateOf(true) }
@@ -74,12 +83,14 @@ fun main() {
     ) {
       DisposableEffect(window) {
         window.minimumSize = Dimension(800, 600)
-        val desktop = if (isMac && Desktop.isDesktopSupported()) Desktop.getDesktop() else null
-        val reopen = AppReopenedListener {
+        fun show() {
           visible = true
           state.isMinimized = false
           window.toFront()
         }
+        instance.onAnotherStarted = { EventQueue.invokeLater { show() } }
+        val desktop = if (isMac && Desktop.isDesktopSupported()) Desktop.getDesktop() else null
+        val reopen = AppReopenedListener { show() }
         desktop?.addAppEventListener(reopen)
         if (desktop?.isSupported(Desktop.Action.APP_QUIT_HANDLER) == true) {
           desktop.setQuitHandler { _, response ->
@@ -88,6 +99,7 @@ fun main() {
           }
         }
         onDispose {
+          instance.onAnotherStarted = {}
           desktop?.removeAppEventListener(reopen)
           if (desktop?.isSupported(Desktop.Action.APP_QUIT_HANDLER) == true)
             desktop.setQuitHandler(null)
@@ -120,11 +132,13 @@ fun main() {
             )
           }
         }
-      PortableApp(
-        services.metroViewModelFactory,
-        navigation,
-        DesktopStyle(interFont, darkTheme = rememberSystemInDarkTheme()),
-      )
+      CompositionLocalProvider(LocalOpenOnConnect provides openOnConnect) {
+        PortableApp(
+          services.metroViewModelFactory,
+          navigation,
+          DesktopStyle(interFont, darkTheme = rememberSystemInDarkTheme()),
+        )
+      }
     }
   }
 }

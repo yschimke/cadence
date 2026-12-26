@@ -140,7 +140,7 @@ internal fun isLinuxUsbDevice(
 private fun isWindowsRemovable(root: Path): Boolean =
   Files.getFileStore(root).getAttribute("volume:isRemovable") == true
 
-private fun runCommand(command: List<String>): CommandResult {
+internal fun runCommand(command: List<String>): CommandResult {
   // To a file rather than a pipe, so the time limit also holds for a tool that never answers.
   val output = File.createTempFile("cadence-eject", ".txt")
   try {

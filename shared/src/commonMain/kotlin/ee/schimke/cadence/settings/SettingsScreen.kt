@@ -27,6 +27,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -47,8 +48,10 @@ import ee.schimke.cadence.platform.CardDesign
 import ee.schimke.cadence.platform.DEFAULT_CARD_DESIGN
 import ee.schimke.cadence.platform.LocalAppVersion
 import ee.schimke.cadence.platform.LocalCardDesigns
+import ee.schimke.cadence.platform.LocalOpenOnConnect
 import ee.schimke.cadence.platform.LocalPlayUpdateSettings
 import ee.schimke.cadence.platform.LocalWidgetDesigns
+import ee.schimke.cadence.platform.OpenOnConnect
 import ee.schimke.cadence.platform.PlayUpdateSettings
 import ee.schimke.cadence.platform.WidgetDesigns
 import kotlinx.coroutines.launch
@@ -58,7 +61,11 @@ import kotlinx.coroutines.launch
  * the version, which unlocks them after [DEVELOPER_TAPS] taps. Sources have their own screen.
  */
 @Composable
-fun SettingsScreen(modifier: Modifier = Modifier) {
+fun SettingsScreen(
+  modifier: Modifier = Modifier,
+  /** The headphone storage chosen for syncing, or blank. */
+  headphoneTarget: String = "",
+) {
   val settings = LocalAppSettings.current
   val cardDesigns = LocalCardDesigns.current
   val designs by
@@ -68,6 +75,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
   val developer = LocalDeveloperMode.current
   val playUpdates = LocalPlayUpdateSettings.current
   val widgetDesigns = LocalWidgetDesigns.current
+  val openOnConnect = LocalOpenOnConnect.current
   // Nothing to do with the answer: the controls re-read the permission when the app resumes, and
   // their screen offers it again if it was refused.
   val requestBluetoothPermission = rememberBluetoothConnectPermissionLauncher(onResult = {})
@@ -99,6 +107,10 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
             onSelect = { settings.setCardDesign(design.id) },
           )
         }
+      }
+      openOnConnect?.let {
+        item { SettingsHeading("Headphones") }
+        item { OpenOnConnectRow(it, headphoneTarget) }
       }
       // A browser has no Bluetooth audio controls to turn on.
       if (!browser) {
@@ -161,6 +173,34 @@ private fun DesignRow(title: String, selected: Boolean, onSelect: () -> Unit) {
       modifier = Modifier.padding(start = 16.dp),
     )
   }
+}
+
+/** Opens Cadence when the headphones connect. Under the title, why it couldn't be changed. */
+@Composable
+private fun OpenOnConnectRow(openOnConnect: OpenOnConnect, target: String) {
+  val scope = rememberCoroutineScope()
+  var on by remember { mutableStateOf(false) }
+  var changing by remember { mutableStateOf(false) }
+  var problem by remember { mutableStateOf<String?>(null) }
+  LaunchedEffect(openOnConnect) { on = openOnConnect.isOn() }
+  SwitchRow(
+    title = "Open when headphones connect",
+    summary = problem ?: "Opens Cadence when you plug your headphones in by USB.",
+    checked = on,
+    onCheckedChange = { wanted ->
+      if (!changing) {
+        changing = true
+        scope.launch {
+          try {
+            problem = openOnConnect.set(wanted, target)
+            on = openOnConnect.isOn()
+          } finally {
+            changing = false
+          }
+        }
+      }
+    },
+  )
 }
 
 /** A setting that is on or off: the whole row toggles it, not just the switch. */
