@@ -137,7 +137,18 @@ jobs:
 
       - name: Run unit tests
         if: env.RUN_ANDROID == 'true'
-        run: ./gradlew :composeApp:testDebugUnitTest --stacktrace
+        run: >-
+          ./gradlew :composeApp:testDebugUnitTest :wearApp:testDebugUnitTest
+          :swimUi:testDebugUnitTest :rcsp:desktopTest :wearCompanionContract:desktopTest
+          --stacktrace
+
+      # Gradle stays green when it finds no tests, or only some of them: see the script's header.
+      # The multiplatform job tests the modules this one leaves out.
+      - name: Check that every test suite ran
+        if: env.RUN_ANDROID == 'true'
+        run: |
+          python3 scripts/test-assert-suites-ran.py
+          python3 scripts/assert-suites-ran.py --all-modules-except desktopApp,shared
 
       - name: Upload test reports
         if: always() && env.RUN_ANDROID == 'true'
@@ -145,8 +156,8 @@ jobs:
         with:
           name: test-reports
           path: |
-            composeApp/build/reports/tests/
-            composeApp/build/test-results/
+            */build/reports/tests/
+            */build/test-results/
           if-no-files-found: ignore
 
   lint:
@@ -212,6 +223,8 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Build desktop and browser; test desktop runtime and shared storage
         run: ./gradlew :desktopApp:jvmJar :desktopApp:jvmTest :shared:desktopTest :shared:wasmJsBrowserDistribution --stacktrace
+      - name: Check that every test suite ran
+        run: python3 scripts/assert-suites-ran.py
       - name: Test browser USB and filesystem adapter
         run: node --test tests/browser-platform.test.cjs tests/pocketcasts-browser-export.test.cjs
       - name: Test cloud metadata isolation and revision conflicts
