@@ -7,6 +7,7 @@ Verified against publisher documentation and Maven metadata on 2026-10-11.
 | Navigation, screens, appearance | Shared Compose UI; system dynamic colors retained | Shared UI, system light/dark or Cadence branding | Shared UI, system light/dark or Cadence branding |
 | USB discovery | USB host API, attach/detach broadcasts | usb4java/libusb descriptors, polling every 1.5 seconds | WebUSB granted devices and device chooser; attach/detach events |
 | Device files | Persisted SAF document-tree permission | User-selected OS-mounted directory | User-selected File System Access directory handle |
+| Eject | Presses Eject on the system's drive notification | Unmounts the drive with `udisksctl`, `diskutil` or Explorer's Eject | Use the operating system |
 | Refresh/staging | Android staging directory | `~/.cadence/sync-staging` | OPFS staging; browser quota applies |
 | Automatic refresh | WorkManager, including network constraints | While app is open; network constraints are not enforced | Manual only; background refresh is unavailable |
 | Sync on USB attach | Existing Android receiver | While app is open, enabled preference and VID/PID match | Manual only; no silent permission acquisition |

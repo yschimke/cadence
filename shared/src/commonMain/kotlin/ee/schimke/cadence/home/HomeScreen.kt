@@ -80,6 +80,7 @@ import androidx.compose.material3.TooltipBox
 import androidx.compose.material3.TooltipDefaults
 import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -102,10 +103,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.zacsweers.metrox.viewmodel.metroViewModel
+import ee.schimke.cadence.LibraryPane
 import ee.schimke.cadence.datastore.proto.SourceKind
 import ee.schimke.cadence.datastore.proto.SyncSource
 import ee.schimke.cadence.devices.rememberEjectUsb
 import ee.schimke.cadence.devices.rememberFileExplorerOpenLauncher
+import ee.schimke.cadence.devices.showLatest
 import ee.schimke.cadence.podcasts.Episode
 import ee.schimke.cadence.podcasts.EpisodeDetails
 import ee.schimke.cadence.podcasts.KeepPodcastScreenAwake
@@ -117,6 +120,7 @@ import ee.schimke.cadence.podcasts.PodcastSourceKind
 import ee.schimke.cadence.podcasts.PodcastSyncHomeCard
 import ee.schimke.cadence.podcasts.PodcastWorkUi
 import ee.schimke.cadence.podcasts.StatusCardExtras
+import ee.schimke.cadence.podcasts.StorageSpace
 import ee.schimke.cadence.podcasts.cloudSyncStatus
 import ee.schimke.cadence.podcasts.episodePosition
 import ee.schimke.cadence.podcasts.formatTime
@@ -182,8 +186,11 @@ fun HomeScreen(
   snackbar: SnackbarHostState,
   modifier: Modifier = Modifier,
   onSettings: () -> Unit = {},
+  /** Shared with the desktop sidebar, which lists the same sources. */
+  viewModel: HomeViewModel = metroViewModel(),
+  /** What the desktop window lists, picked in its sidebar; null for the single-column layout. */
+  desktopPane: LibraryPane? = null,
 ) {
-  val viewModel = metroViewModel<HomeViewModel>()
   val state by viewModel.collectState()
   val suggestions by viewModel.suggestions.collectAsStateWithLifecycle()
   val podcastState by podcasts.state.collectAsStateWithLifecycle()
@@ -241,43 +248,37 @@ fun HomeScreen(
   val chooseHeadphoneStorage = rememberFileExplorerOpenLauncher { _, path ->
     podcastAction { setTarget(path.toString()) }
   }
-  val ejectUsb = rememberEjectUsb()
-  HomeContent(
-    state = state,
-    podcasts = podcastState,
-    canRefreshPodcasts = podcasts.canRefresh,
-    canArchive = podcasts.canArchive,
-    canAddFresh = podcasts.canAddFresh,
-    podcastBusy = podcastBusy,
-    podcastWork = podcastWork,
-    podcastPlayer = podcastPlayer,
-    headphonesConnected = headphonesConnected,
-    loading = !state.loaded || !podcastsLoaded,
-    suggestions = suggestions,
-    snackbar = snackbar,
-    actions =
-      HomeActions(
-        onAddFolder = addFolder,
-        onAddPodcasts = onAddPodcasts,
-        onOpenPodcasts = onOpenPodcasts,
-        onArchiveEpisode = { key -> podcastResult { archiveEpisode(key) } },
-        onAddFresh = { key -> podcastResult { addFresh(key) } },
-        onDismissFresh = { key -> podcastResult { dismissFresh(key) } },
-        onLoadDetails = { loadEpisodeDetails(podcasts.platform, it) },
-        onRefreshFolder = viewModel::refreshNow,
-        onFindApp = viewModel::openSuggestion,
-        onCopyToHeadphones = onCopyToHeadphones,
-        onSyncPodcasts = {
-          scope.launch {
-            val ok = podcasts.run { copyToDevice() }
-            // Successes show up in the sync card itself.
-            if (!ok) snackbar.showSyncResult(podcasts, ok, chooseHeadphoneStorage)
-          }
-        },
-        onPreparePodcasts = podcastWork.process,
-        onChooseHeadphoneStorage = chooseHeadphoneStorage,
-        onEjectUsb =
-          ejectUsb?.let { eject ->
+  val folderSyncRunning by
+    viewModel.folderSyncRunning.collectAsStateWithLifecycle(initialValue = false)
+  val ejectUsb =
+    rememberEjectUsb(listOf(podcastState.target)) { message ->
+      scope.launch { snackbar.showLatest(message) }
+    }
+  val actions =
+    HomeActions(
+      onAddFolder = addFolder,
+      onAddPodcasts = onAddPodcasts,
+      onOpenPodcasts = onOpenPodcasts,
+      onArchiveEpisode = { key -> podcastResult { archiveEpisode(key) } },
+      onAddFresh = { key -> podcastResult { addFresh(key) } },
+      onDismissFresh = { key -> podcastResult { dismissFresh(key) } },
+      onLoadDetails = { loadEpisodeDetails(podcasts.platform, it) },
+      onRefreshFolder = viewModel::refreshNow,
+      onFindApp = viewModel::openSuggestion,
+      onCopyToHeadphones = onCopyToHeadphones,
+      onSyncPodcasts = {
+        scope.launch {
+          val ok = podcasts.run { copyToDevice() }
+          // Successes show up in the sync card itself.
+          if (!ok) snackbar.showSyncResult(podcasts, ok, chooseHeadphoneStorage)
+        }
+      },
+      onPreparePodcasts = podcastWork.process,
+      onChooseHeadphoneStorage = chooseHeadphoneStorage,
+      onEjectUsb =
+        ejectUsb
+          ?.takeUnless { folderSyncRunning }
+          ?.let { eject ->
             {
               if (!eject()) {
                 scope.launch {
@@ -286,16 +287,58 @@ fun HomeScreen(
               }
             }
           },
-        onBluetoothControls = onBluetoothControls,
-        onManageSources = onManageSources,
-        onSettings = onSettings,
-        onFileExplorer = onFileExplorer,
-        onPrevious = viewModel::previousTrack,
-        onPlayPause = viewModel::playPause,
-        onNext = viewModel::nextTrack,
-      ),
-    modifier = modifier,
-  )
+      onBluetoothControls = onBluetoothControls,
+      onManageSources = onManageSources,
+      onSettings = onSettings,
+      onFileExplorer = onFileExplorer,
+      onPrevious = viewModel::previousTrack,
+      onPlayPause = viewModel::playPause,
+      onNext = viewModel::nextTrack,
+    )
+  val loading = !state.loaded || !podcastsLoaded
+  if (desktopPane != null) {
+    var storage by remember { mutableStateOf<StorageSpace?>(null) }
+    // Read again after each copy, which is what changes it.
+    LaunchedEffect(podcastState.target, headphonesConnected, podcastState.lastCopied, podcastBusy) {
+      storage =
+        if (headphonesConnected && podcastState.target.isNotBlank())
+          podcasts.platform.storageSpace(podcastState.target)
+        else null
+    }
+    DesktopHomeContent(
+      pane = desktopPane,
+      state = state,
+      podcasts = podcastState,
+      actions = actions,
+      headphonesConnected = headphonesConnected,
+      storage = storage,
+      canRefreshPodcasts = podcasts.canRefresh,
+      canArchive = podcasts.canArchive,
+      canAddFresh = podcasts.canAddFresh,
+      podcastBusy = podcastBusy,
+      podcastWork = podcastWork,
+      loading = loading,
+      suggestions = suggestions,
+      snackbar = snackbar,
+      modifier = modifier,
+    )
+  } else
+    HomeContent(
+      state = state,
+      podcasts = podcastState,
+      canRefreshPodcasts = podcasts.canRefresh,
+      canArchive = podcasts.canArchive,
+      canAddFresh = podcasts.canAddFresh,
+      podcastBusy = podcastBusy,
+      podcastWork = podcastWork,
+      podcastPlayer = podcastPlayer,
+      headphonesConnected = headphonesConnected,
+      loading = loading,
+      suggestions = suggestions,
+      snackbar = snackbar,
+      actions = actions,
+      modifier = modifier,
+    )
 }
 
 /**
@@ -664,7 +707,7 @@ private fun WorkProgress(work: PodcastWorkUi) {
 
 /** Why the last download or processing stopped, with a way to try again. */
 @Composable
-private fun WorkError(message: String, work: PodcastWorkUi) {
+internal fun WorkError(message: String, work: PodcastWorkUi) {
   val colors = MaterialTheme.colorScheme
   Surface(
     color = colors.errorContainer,
@@ -723,7 +766,7 @@ private fun FindMoreContent(releases: Int, onExpand: () -> Unit) {
  * Replaced by the library as soon as a source exists.
  */
 @Composable
-private fun WelcomeCard(suggestions: List<SourceSuggestion>, actions: HomeActions) {
+internal fun WelcomeCard(suggestions: List<SourceSuggestion>, actions: HomeActions) {
   val colors = MaterialTheme.colorScheme
   Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
     Surface(
@@ -1211,7 +1254,7 @@ private val SyncSource.fromApp: Boolean
       (location.startsWith("content://") &&
         !location.startsWith("content://com.android.externalstorage.documents"))
 
-private fun count(n: Int, noun: String) = "$n $noun" + if (n == 1) "" else "s"
+internal fun count(n: Int, noun: String) = "$n $noun" + if (n == 1) "" else "s"
 
 internal fun formatSize(bytes: Long): String =
   when {

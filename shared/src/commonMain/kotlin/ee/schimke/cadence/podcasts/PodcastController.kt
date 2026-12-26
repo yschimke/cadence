@@ -106,6 +106,9 @@ interface PodcastPlatform {
    */
   fun storageConnected(target: String): Flow<Boolean>? = null
 
+  /** How full the headphone storage at [target] is, or null when the platform can't tell. */
+  suspend fun storageSpace(target: String): StorageSpace? = null
+
   /** How to safely disconnect the headphone storage once a copy finishes. */
   val ejectHint: String
     get() = "Eject the volume before unplugging."

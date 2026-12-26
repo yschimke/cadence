@@ -131,6 +131,17 @@ open class DesktopPodcastPlatform(root: File) : FilePodcastPlatform(root) {
     .distinctUntilChanged()
     .flowOn(Dispatchers.IO)
 
+  override suspend fun storageSpace(target: String): StorageSpace? =
+    withContext(Dispatchers.IO) {
+      try {
+        Files.getFileStore(File(target).toPath()).let {
+          StorageSpace(it.totalSpace, it.usableSpace)
+        }
+      } catch (_: java.io.IOException) {
+        null
+      }
+    }
+
   /**
    * Unexpected failures land in a generic "check network, permissions…" message, so print them
    * where someone running Cadence from a terminal, or reading its log, can see the real cause.

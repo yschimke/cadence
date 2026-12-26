@@ -2,9 +2,11 @@ package ee.schimke.cadence.desktop
 
 import androidx.compose.runtime.*
 import androidx.compose.ui.graphics.painter.BitmapPainter
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyShortcut
+import androidx.compose.ui.input.key.*
 import androidx.compose.ui.res.loadImageBitmap
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.platform.Font
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.*
 import ee.schimke.cadence.DesktopNavigation
@@ -12,6 +14,7 @@ import ee.schimke.cadence.DesktopSection
 import ee.schimke.cadence.DesktopServices
 import ee.schimke.cadence.PortableApp
 import ee.schimke.cadence.sync.google.OAuthConfig
+import ee.schimke.cadence.theme.DesktopStyle
 import java.awt.Desktop
 import java.awt.Dimension
 import java.awt.Toolkit
@@ -59,6 +62,15 @@ fun main() {
       icon = icon,
       state = state,
       visible = visible,
+      onPreviewKeyEvent = { event ->
+        val command = if (isMac) null else windowCommand(event)
+        when (command) {
+          null -> false
+          is WindowCommand.Open -> true.also { navigation.select(command.section) }
+          WindowCommand.FullScreen -> true.also { toggleFullscreen() }
+          WindowCommand.Quit -> true.also { exitApplication() }
+        }
+      },
     ) {
       DisposableEffect(window) {
         window.minimumSize = Dimension(800, 600)
@@ -81,42 +93,44 @@ fun main() {
             desktop.setQuitHandler(null)
         }
       }
-      MenuBar {
-        Menu("Go", mnemonic = 'G') {
-          DesktopSection.entries.forEach { section ->
+      // The macOS menu bar is the system's. Elsewhere it would be drawn by Swing inside the
+      // window, so the same commands are keyboard shortcuts only (see onPreviewKeyEvent).
+      if (isMac)
+        MenuBar {
+          Menu("Go") {
+            DesktopSection.entries.forEach { section ->
+              Item(
+                section.label,
+                shortcut = section.menuShortcut(isMac = true),
+                onClick = { navigation.select(section) },
+              )
+            }
+          }
+          Menu("Window") {
+            CheckboxItem(
+              "Full Screen",
+              checked = state.placement == WindowPlacement.Fullscreen,
+              shortcut = KeyShortcut(Key.F, ctrl = true, meta = true),
+              onCheckedChange = { toggleFullscreen() },
+            )
             Item(
-              section.label,
-              shortcut = section.menuShortcut(isMac),
-              onClick = { navigation.select(section) },
+              "Minimize",
+              shortcut = KeyShortcut(Key.M, meta = true),
+              onClick = { state.isMinimized = true },
             )
           }
         }
-        Menu("Window", mnemonic = 'W') {
-          CheckboxItem(
-            "Full Screen",
-            checked = state.placement == WindowPlacement.Fullscreen,
-            shortcut =
-              if (isMac) KeyShortcut(Key.F, ctrl = true, meta = true) else KeyShortcut(Key.F11),
-            onCheckedChange = { toggleFullscreen() },
-          )
-          Item(
-            "Minimize",
-            shortcut = if (isMac) KeyShortcut(Key.M, meta = true) else null,
-            onClick = { state.isMinimized = true },
-          )
-          if (!isMac) {
-            Separator()
-            Item("Quit", shortcut = KeyShortcut(Key.Q, ctrl = true), onClick = ::exitApplication)
-          }
-        }
-      }
-      PortableApp(services.metroViewModelFactory, navigation)
+      PortableApp(
+        services.metroViewModelFactory,
+        navigation,
+        DesktopStyle(interFont, darkTheme = rememberSystemInDarkTheme()),
+      )
     }
   }
 }
 
-internal fun DesktopSection.menuShortcut(isMac: Boolean): KeyShortcut {
-  val key =
+private val DesktopSection.key: Key
+  get() =
     when (this) {
       DesktopSection.Library -> Key.One
       DesktopSection.Episodes -> Key.Two
@@ -126,8 +140,43 @@ internal fun DesktopSection.menuShortcut(isMac: Boolean): KeyShortcut {
       DesktopSection.CloudBackup -> Key.Six
       DesktopSection.Settings -> Key.Seven
     }
-  return KeyShortcut(key, ctrl = !isMac, meta = isMac)
+
+internal fun DesktopSection.menuShortcut(isMac: Boolean): KeyShortcut =
+  KeyShortcut(key, ctrl = !isMac, meta = isMac)
+
+/** What a key press asks of the window on Linux and Windows, which have no menu bar. */
+internal sealed interface WindowCommand {
+  data class Open(val section: DesktopSection) : WindowCommand
+
+  data object FullScreen : WindowCommand
+
+  data object Quit : WindowCommand
 }
+
+internal fun windowCommand(event: KeyEvent): WindowCommand? =
+  if (event.type != KeyEventType.KeyDown) null
+  else
+    windowCommand(
+      event.key,
+      ctrl = event.isCtrlPressed,
+      otherModifier = event.isAltPressed || event.isShiftPressed || event.isMetaPressed,
+    )
+
+internal fun windowCommand(key: Key, ctrl: Boolean, otherModifier: Boolean): WindowCommand? =
+  when {
+    otherModifier -> null
+    !ctrl -> WindowCommand.FullScreen.takeIf { key == Key.F11 }
+    key == Key.Q -> WindowCommand.Quit
+    else -> DesktopSection.entries.firstOrNull { it.key == key }?.let(WindowCommand::Open)
+  }
+
+/** Inter, shipped with the app so it looks the same whatever fonts the system has. */
+private val interFont =
+  FontFamily(
+    Font("fonts/Inter-Regular.otf", FontWeight.Normal),
+    Font("fonts/Inter-Medium.otf", FontWeight.Medium),
+    Font("fonts/Inter-SemiBold.otf", FontWeight.SemiBold),
+  )
 
 /**
  * Returns the credentials baked in at build time, or null when the gradle properties were empty.

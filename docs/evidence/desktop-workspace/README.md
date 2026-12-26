@@ -1,17 +1,15 @@
 # Cadence desktop workspace evidence
 
-Captured from the running Linux X11 JVM app at 1364×1024, using an empty, isolated test profile.
-No real library, cloud account, or USB device appears in these images.
+Rendered from the desktop composables with made-up episodes and storage figures. No real library,
+cloud account or USB device appears in these images.
 
-- `01-library.png`: the persistent desktop sidebar alongside the existing Library content.
-- `02-navigation-menu.png`: the native Go menu and Ctrl+1–6 shortcuts; Sources uses desktop folder guidance.
-- `03-fullscreen.png`: the same workspace in full screen.
+- `01-library.png`: sidebar, episode table and headphones panel.
+- `02-library-dark.png`: the same in dark mode.
+- `03-narrow-window.png`: at the 800 px minimum width, where the headphones become a strip.
 
-Run `./gradlew :desktopApp:run`. Use the sidebar or Go menu to switch among Library, Episodes,
-Devices, Sources, Transfers, and Cloud backup. F11 enters/leaves full screen on Linux; the Window
-menu exposes the same action. Opening Add a folder uses the existing Swing directory picker,
-now owned by the app window. Its native-dialog replacement is a separate follow-up.
+Run `./gradlew :desktopApp:run`. Ctrl+1–7 (Command on macOS) opens each section and F11 toggles full
+screen on Linux and Windows.
 
-Validation: desktop, Android shared, and Wasm shared compilation; Kotlin formatting; manual
-navigation through all six destinations, folder-picker open/cancel, and full-screen behavior.
-macOS menu/Dock behavior and Wayland window management still need platform verification.
+Checked in the running Linux X11 app: every section by keyboard, dark mode from the desktop portal's
+setting, episode details, and an automatic copy to a mounted drive. Ejecting a real USB drive, the
+system folder picker, and macOS and Windows still need a check on those desktops.

@@ -20,9 +20,10 @@ Use JDK 21 and an Android SDK with API 37 (`platforms;android-37.0`) and build t
 
 Serve the production directory over HTTPS (localhost is allowed for development). Open it in a browser with WebAssembly GC support. USB and writable directory selection require browser support independently of Wasm support; Chrome or Edge on desktop is the supported file-management route. The UI explains missing capabilities.
 
-The desktop window has a persistent sidebar for Library, Episodes, Devices, Sources, Transfers,
-and Cloud backup. The **Go** menu uses Command+1–6 on macOS and Ctrl+1–6 on Linux/Windows.
-**Window** provides full screen (Control+Command+F on macOS, F11 elsewhere) and minimize.
+The desktop window lists the playlist, new releases and folders in its sidebar, shows the chosen one
+as a table, and keeps the headphones beside it with what the next sync changes. Ctrl+1–7 opens each
+section, F11 toggles full screen and Ctrl+Q quits on Linux/Windows; macOS has the same commands in
+its **Go** and **Window** menus (Command+1–7, Control+Command+F). Dark mode follows the system.
 On macOS, closing the window keeps the app running; click its Dock icon to reopen it, or use
 Quit to stop the app. Folder pickers belong to the active app window.
 
@@ -65,6 +66,7 @@ Open **Podcast sync** on the home screen to import public RSS or a selected-epis
 2. Open **Devices**. Desktop discovers USB descriptors using usb4java/libusb. In the browser, **Connect USB** opens the browser's device permission chooser for `05e3:0761`; cancellation and unplugging update connection status.
 3. Choose **Manage New Device** and select the mounted volume. Directory selection is a separate permission from USB discovery: the app cannot infer a mount path from a USB descriptor.
 4. In **Manage sync**, add a source directory, create a profile, and select the registered target device. Refresh the profile to stage its files, then start sync. Existing files with matching paths are replaced; unrelated files remain. Sources with duplicate relative names in one profile are rejected.
+5. Before unplugging, press **Eject USB** in **Devices**, or on the Library card once the headphones are in sync. On desktop it shows only while a saved folder is on a mounted USB drive. Linux needs `udisksctl` (udisks2).
 
 The observed device is USB mass storage (class `0x08`, SCSI transparent, Bulk-Only Transport), with no vendor USB control interface. WebUSB **cannot claim this protected interface**. The browser therefore uses WebUSB for discovery and status, and the File System Access directory picker for actual audio copies. It does not implement a fictitious RCSP-over-USB transport or raw block writes. See [platform capabilities and dependency audit](docs/multiplatform.md) and [device research](research/usb.md).
 

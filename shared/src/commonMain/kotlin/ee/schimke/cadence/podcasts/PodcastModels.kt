@@ -813,6 +813,12 @@ fun podcastExportFolders(sections: List<Section>, manifest: String): Map<String,
   return result
 }
 
+/** How full the headphone storage is. */
+data class StorageSpace(val totalBytes: Long, val freeBytes: Long) {
+  val usedBytes: Long
+    get() = totalBytes - freeBytes
+}
+
 data class PodcastWidgetSummary(val copied: String, val available: String)
 
 fun podcastWidgetSummary(state: LocalPodcastState): PodcastWidgetSummary {
