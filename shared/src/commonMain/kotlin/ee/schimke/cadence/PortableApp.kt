@@ -45,20 +45,26 @@ fun PortableApp(
   DisposableEffect(owner) { onDispose { owner.viewModelStore.clear() } }
   CompositionLocalProvider(
     LocalPortableHost provides true,
-    LocalBrowserHost provides (desktopStyle == null),
     LocalMetroViewModelFactory provides metroViewModelFactory,
     LocalViewModelStoreOwner provides owner,
   ) {
     if (desktopStyle != null) CadenceDesktopTheme(desktopStyle) { App(desktopNavigation) }
-    else
-      CadenceTheme {
-        // The page itself has no colour, and text outside a surface would be black in the dark.
-        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-          // A readable width in a wide window; phones already are.
-          Box(contentAlignment = Alignment.TopCenter) {
-            Box(Modifier.widthIn(max = 760.dp)) { App(desktopNavigation, onNavigation) }
-          }
+    else BrowserFrame { App(desktopNavigation, onNavigation) }
+  }
+}
+
+/** What the browser build puts around its screens; shared with their previews. */
+@Composable
+fun BrowserFrame(content: @Composable () -> Unit) {
+  CompositionLocalProvider(LocalBrowserHost provides true) {
+    CadenceTheme {
+      // The page itself has no colour, and text outside a surface would be black in the dark.
+      Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        // A readable width in a wide window; phones already are.
+        Box(contentAlignment = Alignment.TopCenter) {
+          Box(Modifier.widthIn(max = 760.dp)) { content() }
         }
       }
+    }
   }
 }
