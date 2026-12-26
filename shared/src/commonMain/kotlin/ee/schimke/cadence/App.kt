@@ -57,6 +57,7 @@ import ee.schimke.cadence.home.rememberHeadphoneConnection
 import ee.schimke.cadence.home.showSyncResult
 import ee.schimke.cadence.home.volumeName
 import ee.schimke.cadence.platform.Analytics
+import ee.schimke.cadence.platform.LocalOpenOnConnect
 import ee.schimke.cadence.podcasts.*
 import ee.schimke.cadence.settings.AppSettings
 import ee.schimke.cadence.settings.AppSettingsViewModel
@@ -128,6 +129,11 @@ private fun AppContent(desktopNavigation: DesktopNavigation?) {
   val podcastState by podcasts.state.collectAsStateWithLifecycle()
   val podcastBusy by podcasts.busy.collectAsStateWithLifecycle()
   if (podcastState.target.isNotBlank()) AutomaticallyMatchHeadphones(podcastState.target)
+  LocalOpenOnConnect.current?.let { openOnConnect ->
+    LaunchedEffect(openOnConnect, podcastState.target) {
+      if (podcastState.target.isNotBlank()) openOnConnect.refresh(podcastState.target)
+    }
+  }
   // Shown by Home and Episodes, the screens that sync.
   val syncSnackbar = remember { SnackbarHostState() }
   val chooseHeadphoneStorage = rememberFileExplorerOpenLauncher { _, path ->
@@ -279,6 +285,7 @@ private fun AppContent(desktopNavigation: DesktopNavigation?) {
           Page(desktopNavigation != null) {
             SettingsScreen(
               modifier = Modifier.background(MaterialTheme.colorScheme.background).fillMaxSize(),
+              headphoneTarget = podcastState.target,
             )
           }
         }
