@@ -1,11 +1,27 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-26T13:34:35.201Z",
+  "generatedAt": "2026-12-26T14:34:39.067Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "6f85ea6899f00a9740e72351abc0414cdecea034",
+        "subject": "chore(main): release 1.2.0 (#863)",
+        "at": "2026-12-26T14:12:48Z",
+        "author": "github-actions[bot]",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "53f8208fc7997acdb4d94a476111f26e3e72134a",
+        "subject": "ci: forward the Maven cache token to reusable workflows (#872)",
+        "at": "2026-12-26T12:33:16Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "0d95eaabff5be287b50eb0459fee562ce297d3db",
         "subject": "ci: use the authenticated Maven cache and newer preview workflows (#871)",
@@ -467,22 +483,6 @@
         "subject": "fix: reset over-budget backoff after quiet period even with pending hits (#811)",
         "at": "2026-12-08T09:11:42Z",
         "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "9143181ee96380638ba38d7cefce6b980a0aae8c",
-        "subject": "feat: log MemoryBudgetManager over-budget events with exponential backoff (#810)",
-        "at": "2026-12-08T08:39:53Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "788fdad1876f9bf93ebf06f4d842e0b55c5c5667",
-        "subject": "fix(deps): update dependency ee.schimke.composeai:compose-preview-daemon-bom to v3.30.3 (#809)",
-        "at": "2026-12-08T08:32:24Z",
-        "author": "renovate[bot]",
         "previewIds": [],
         "components": []
       }
