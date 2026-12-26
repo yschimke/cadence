@@ -1383,6 +1383,7 @@ fun PodcastScreen(
   controller: PodcastController,
   onChangeSource: () -> Unit,
   modifier: Modifier = Modifier,
+  snackbar: SnackbarHostState = remember { SnackbarHostState() },
 ) {
   val local by controller.state.collectAsStateWithLifecycle()
   val controllerBusy by controller.busy.collectAsStateWithLifecycle()
@@ -1391,7 +1392,6 @@ fun PodcastScreen(
   val busy = controllerBusy || work.active
   val status = work.status ?: controllerStatus
   KeepPodcastScreenAwake(controllerBusy && !work.active)
-  val snackbar = remember { SnackbarHostState() }
   val scope = rememberCoroutineScope()
   fun action(block: suspend PodcastController.() -> Unit) {
     scope.launch { controller.attempt(snackbar, block) }

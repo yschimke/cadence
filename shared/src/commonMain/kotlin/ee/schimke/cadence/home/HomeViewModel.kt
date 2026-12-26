@@ -255,7 +255,7 @@ internal fun homeUiState(
   )
 }
 
-private fun List<UsbDevice>.firstMatchOrNull(match: String): UsbDevice? {
+internal fun List<UsbDevice>.firstMatchOrNull(match: String): UsbDevice? {
   if (isEmpty()) return null
   if (match.isBlank()) return firstOrNull()
   val target = match.trim().uppercase()

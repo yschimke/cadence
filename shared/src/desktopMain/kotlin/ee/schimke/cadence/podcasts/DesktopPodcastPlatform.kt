@@ -7,6 +7,11 @@ import java.nio.file.LinkOption.NOFOLLOW_LINKS
 import java.nio.file.StandardCopyOption.*
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.withContext
 
 @Composable
@@ -113,6 +118,18 @@ open class DesktopPodcastPlatform(root: File) : FilePodcastPlatform(root) {
         throw headphoneStorageProblem(target, e) ?: e
       }
     }
+
+  /**
+   * USB discovery lists every device, hubs and keyboards included, so watch for the volume itself.
+   */
+  override fun storageConnected(target: String): Flow<Boolean> = flow {
+    while (true) {
+      emit(isHeadphoneStorageMounted(File(target)))
+      delay(2_000)
+    }
+  }
+    .distinctUntilChanged()
+    .flowOn(Dispatchers.IO)
 
   /**
    * Unexpected failures land in a generic "check network, permissions…" message, so print them
@@ -299,6 +316,26 @@ open class DesktopPodcastPlatform(root: File) : FilePodcastPlatform(root) {
       }
   }
 }
+
+/**
+ * Whether [target] is there to copy to: the root of a mounted volume, or a folder Cadence has
+ * copied into before. A mount point left behind after unplugging is an empty folder on the same
+ * filesystem as its parent, so existing isn't enough.
+ */
+internal fun isHeadphoneStorageMounted(
+  target: File,
+  fileStore: (java.nio.file.Path) -> Any = Files::getFileStore,
+): Boolean =
+  try {
+    target.isDirectory &&
+      (File(target, "Cadence/.cadence-owner").isFile ||
+        target.toPath().toRealPath().let { path ->
+          // A Windows drive has no parent: it is only there while mounted.
+          path.parent == null || fileStore(path) != fileStore(path.parent)
+        })
+  } catch (_: java.io.IOException) {
+    false
+  }
 
 /**
  * A readable [PodcastProblem] for a filesystem error while copying to [target], or null when it
