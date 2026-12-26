@@ -7,6 +7,14 @@ Auto-generated from `main`. Browse inline or compare against PR branches.
 | Preview | Image |
 |---------|-------|
 | `MainActivity` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/activity__MainActivity.png" width="150" /> |
+| `BrowserHomeChooseDrivePreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/BrowserHomeChooseDrivePreview_Browser_narrow_dark-c8b51677.png" width="150" /> |
+| `BrowserHomeChooseDrivePreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/BrowserHomeChooseDrivePreview_Browser_window-177d0e83.png" width="150" /> |
+| `BrowserHomeOpenDrivePreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/BrowserHomeOpenDrivePreview_Browser_narrow_dark-7c3cbb12.png" width="150" /> |
+| `BrowserHomeOpenDrivePreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/BrowserHomeOpenDrivePreview_Browser_window-0c125f06.png" width="150" /> |
+| `BrowserHomeWelcomePreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/BrowserHomeWelcomePreview_Browser_narrow_dark-d4e4c777.png" width="150" /> |
+| `BrowserHomeWelcomePreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/BrowserHomeWelcomePreview_Browser_window-f9cdbe40.png" width="150" /> |
+| `BrowserStoragePreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/BrowserStoragePreview_Browser_narrow_dark-45b20f26.png" width="150" /> |
+| `BrowserStoragePreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/BrowserStoragePreview_Browser_window-8e4c174f.png" width="150" /> |
 | `FoundationMaterial3DarkPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/FoundationMaterial3DarkPreview_Foundation_Material_3_dark-8fbb7bd3.png" width="150" /> |
 | `FoundationMaterial3LightPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/FoundationMaterial3LightPreview_Foundation_Material_3_light-8a361022.png" width="150" /> |
 | `HeadphoneAssociationPreview` | <img src="https://raw.githubusercontent.com/yschimke/cadence/compose-preview/main/renders/composeApp/HeadphoneAssociationPreview_Suggested_headphone_match-90144fb5.png" width="150" /> |

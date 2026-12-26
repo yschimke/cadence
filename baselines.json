@@ -7,6 +7,70 @@
     "sha256": "800365546ccf824e917c3010c684342a7394380fa4456311f6383063b9820f68",
     "sourceFile": null
   },
+  "composeApp/ee.schimke.cadence.preview.BrowserPreviewsKt.BrowserHomeChooseDrivePreview_Browser \u2014 narrow, dark": {
+    "captureLabel": "",
+    "functionName": "BrowserHomeChooseDrivePreview",
+    "module": "composeApp",
+    "renderBasename": "BrowserHomeChooseDrivePreview_Browser_narrow_dark-c8b51677.png",
+    "sha256": "f2a64875f1855f4be38119a5c0b459d223f05521802a318a9bf3578bedd7f60d",
+    "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/BrowserPreviews.kt"
+  },
+  "composeApp/ee.schimke.cadence.preview.BrowserPreviewsKt.BrowserHomeChooseDrivePreview_Browser \u2014 window": {
+    "captureLabel": "",
+    "functionName": "BrowserHomeChooseDrivePreview",
+    "module": "composeApp",
+    "renderBasename": "BrowserHomeChooseDrivePreview_Browser_window-177d0e83.png",
+    "sha256": "aaa5167a02692a4671bf58bc3686eb5c45db26b59cfedd878dd271533c27c18a",
+    "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/BrowserPreviews.kt"
+  },
+  "composeApp/ee.schimke.cadence.preview.BrowserPreviewsKt.BrowserHomeOpenDrivePreview_Browser \u2014 narrow, dark": {
+    "captureLabel": "",
+    "functionName": "BrowserHomeOpenDrivePreview",
+    "module": "composeApp",
+    "renderBasename": "BrowserHomeOpenDrivePreview_Browser_narrow_dark-7c3cbb12.png",
+    "sha256": "687f2245a6e547d5ae905fde41b22923553d059026e98f07a223f629ea43212c",
+    "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/BrowserPreviews.kt"
+  },
+  "composeApp/ee.schimke.cadence.preview.BrowserPreviewsKt.BrowserHomeOpenDrivePreview_Browser \u2014 window": {
+    "captureLabel": "",
+    "functionName": "BrowserHomeOpenDrivePreview",
+    "module": "composeApp",
+    "renderBasename": "BrowserHomeOpenDrivePreview_Browser_window-0c125f06.png",
+    "sha256": "f9410b2298966cbe1be0652b1687172256b992e9a65100daccd60255a917381d",
+    "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/BrowserPreviews.kt"
+  },
+  "composeApp/ee.schimke.cadence.preview.BrowserPreviewsKt.BrowserHomeWelcomePreview_Browser \u2014 narrow, dark": {
+    "captureLabel": "",
+    "functionName": "BrowserHomeWelcomePreview",
+    "module": "composeApp",
+    "renderBasename": "BrowserHomeWelcomePreview_Browser_narrow_dark-d4e4c777.png",
+    "sha256": "ec0e714efaad137f45d8f5f53ef3f9b9d21d5cb3a352d3fd97483c920a0f00b7",
+    "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/BrowserPreviews.kt"
+  },
+  "composeApp/ee.schimke.cadence.preview.BrowserPreviewsKt.BrowserHomeWelcomePreview_Browser \u2014 window": {
+    "captureLabel": "",
+    "functionName": "BrowserHomeWelcomePreview",
+    "module": "composeApp",
+    "renderBasename": "BrowserHomeWelcomePreview_Browser_window-f9cdbe40.png",
+    "sha256": "2fa6a1b300fda0cdf1c2075122e86c4b78a7bbd5266318b68a46098a8585a8ca",
+    "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/BrowserPreviews.kt"
+  },
+  "composeApp/ee.schimke.cadence.preview.BrowserPreviewsKt.BrowserStoragePreview_Browser \u2014 narrow, dark": {
+    "captureLabel": "",
+    "functionName": "BrowserStoragePreview",
+    "module": "composeApp",
+    "renderBasename": "BrowserStoragePreview_Browser_narrow_dark-45b20f26.png",
+    "sha256": "944ea2099f806d18482ce864522f28cccad4af27972786982d91c9f25e59edab",
+    "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/BrowserPreviews.kt"
+  },
+  "composeApp/ee.schimke.cadence.preview.BrowserPreviewsKt.BrowserStoragePreview_Browser \u2014 window": {
+    "captureLabel": "",
+    "functionName": "BrowserStoragePreview",
+    "module": "composeApp",
+    "renderBasename": "BrowserStoragePreview_Browser_window-8e4c174f.png",
+    "sha256": "f6a73ed568bda7f292435110e3dee317deb2a4fc199cd6b162f08d2cbd1d58b0",
+    "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/BrowserPreviews.kt"
+  },
   "composeApp/ee.schimke.cadence.preview.FoundationPreviewsKt.FoundationMaterial3DarkPreview_Foundation \u2014 Material 3 dark": {
     "captureLabel": "",
     "functionName": "FoundationMaterial3DarkPreview",
