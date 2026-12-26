@@ -117,7 +117,9 @@ choice.
 
 The **Wasmo server**, not your browser, fetches the URL, so it must be reachable from wherever
 Wasmo runs. Wasmo does not update an app installed from a URL when the file changes, so updating
-means installing again under the same name.
+means installing again under the same name. The app says when that's worth doing: once a day
+`cadence-backend.js` compares the page's `cadence-version` with the latest GitHub release and shows
+a notice with the install address.
 
 ## Wasmo gaps worked around here
 

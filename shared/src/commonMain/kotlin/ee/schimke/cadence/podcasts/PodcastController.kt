@@ -106,6 +106,12 @@ interface PodcastPlatform {
    */
   fun storageConnected(target: String): Flow<Boolean>? = null
 
+  /**
+   * Asks for access again to storage chosen earlier, where that can expire (the browser). Call it
+   * from a tap. False when there is nothing to ask for, so the storage has to be chosen again.
+   */
+  fun requestStorageAccess(target: String): Boolean = false
+
   /** How full the headphone storage at [target] is, or null when the platform can't tell. */
   suspend fun storageSpace(target: String): StorageSpace? = null
 

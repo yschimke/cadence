@@ -142,9 +142,17 @@ metro {
   reportsDestination.set(layout.buildDirectory.dir("metro/reports"))
 }
 
+val appVersion = "1.1.0" // x-release-please-version
+
+// The page carries its version, for Settings and the Wasmo build's update notice.
+tasks.named<ProcessResources>("wasmJsProcessResources") {
+  val version = appVersion
+  inputs.property("version", version)
+  filesMatching("index.html") { filter { line -> line.replace("@CADENCE_VERSION@", version) } }
+}
+
 // The Wasm web build as a Wasmo app (static resources only); see docs/wasmo-app.md. The directory
 // form installs in Wasmo's dev mode; the archive is the distributable .wasmo file.
-val appVersion = "1.1.0" // x-release-please-version
 val wasmoVersion =
   appVersion.split(".").map(String::toLong).let { (major, minor, patch) ->
     major * 1_000_000 + minor * 1_000 + patch

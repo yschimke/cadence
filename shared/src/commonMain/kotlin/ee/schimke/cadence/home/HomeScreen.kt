@@ -41,6 +41,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.Bluetooth
 import androidx.compose.material.icons.filled.Cloud
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Headphones
@@ -104,6 +105,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import ee.schimke.cadence.LibraryPane
+import ee.schimke.cadence.LocalBrowserHost
 import ee.schimke.cadence.datastore.proto.SourceKind
 import ee.schimke.cadence.datastore.proto.SyncSource
 import ee.schimke.cadence.devices.rememberEjectUsb
@@ -245,8 +247,11 @@ fun HomeScreen(
       if (!podcasts.run(block)) snackbar.showSnackbar(podcasts.status.value)
     }
   }
-  val chooseHeadphoneStorage = rememberFileExplorerOpenLauncher { _, path ->
+  val pickHeadphoneStorage = rememberFileExplorerOpenLauncher { _, path ->
     podcastAction { setTarget(path.toString()) }
+  }
+  val chooseHeadphoneStorage = {
+    if (!podcasts.platform.requestStorageAccess(podcastState.target)) pickHeadphoneStorage()
   }
   val folderSyncRunning by
     viewModel.folderSyncRunning.collectAsStateWithLifecycle(initialValue = false)
@@ -554,6 +559,7 @@ private fun StatusSection(
   actions: HomeActions,
   onConnectSource: () -> Unit,
 ) {
+  val browser = LocalBrowserHost.current
   val device = state.bluetooth.connectedDevice
   val step = headphoneSyncStep(podcasts, state.sources.isNotEmpty(), pluggedIn)
   // Downloads and processing report through [podcastWork]; otherwise, busy means a copy.
@@ -570,7 +576,8 @@ private fun StatusSection(
         cloud,
         ejectable = actions.onEjectUsb != null,
         // Folders copy on their own screen; alongside episodes they need their own button too.
-        syncFolders = pluggedIn && state.sources.isNotEmpty(),
+        syncFolders = (pluggedIn || browser) && state.sources.isNotEmpty(),
+        seesDrives = !browser,
       )
   fun act(id: String) {
     when (id) {
@@ -788,18 +795,25 @@ internal fun WelcomeCard(suggestions: List<SourceSuggestion>, actions: HomeActio
           )
         }
         Text(
-          "Your podcasts, ready every morning",
+          if (LocalBrowserHost.current) "Your podcasts, on your headphones"
+          else "Your podcasts, ready every morning",
           style = MaterialTheme.typography.headlineSmall,
           modifier = Modifier.semantics { heading() },
         )
         Text(
-          "Set up once. After that, the daily routine is just plugging in.",
+          if (LocalBrowserHost.current) "Set up once. After that, it's download, plug in and sync."
+          else "Set up once. After that, the daily routine is just plugging in.",
           style = MaterialTheme.typography.bodyLarge,
         )
         Spacer(Modifier.height(4.dp))
         WelcomeStep(Icons.Filled.Podcasts, "Choose what to listen to")
-        WelcomeStep(Icons.Filled.Bedtime, "Episodes are prepared overnight while charging")
-        WelcomeStep(Icons.Filled.Usb, "Plug in your headphones and they're copied")
+        if (LocalBrowserHost.current) {
+          WelcomeStep(Icons.Filled.Download, "Download the episodes here")
+          WelcomeStep(Icons.Filled.Usb, "Plug in your headphones and open their drive to sync")
+        } else {
+          WelcomeStep(Icons.Filled.Bedtime, "Episodes are prepared overnight while charging")
+          WelcomeStep(Icons.Filled.Usb, "Plug in your headphones and they're copied")
+        }
       }
     }
     Text(
@@ -864,7 +878,9 @@ private fun SourceOptions(
       SourceOption(
         Icons.Filled.Podcasts,
         "Podcasts or audiobooks",
-        "Pocket Casts, Libro.fm, a podcast feed, or apps that sync with gpodder",
+        // The browser can't reach Libro.fm, and Pocket Casts only through a Wasmo.
+        if (LocalBrowserHost.current) "A podcast feed, a podcast service or an audiobook server"
+        else "Pocket Casts, Libro.fm, a podcast feed, or apps that sync with gpodder",
         tile = tiles,
         highlighted = tiles,
       ) {

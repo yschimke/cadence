@@ -4,7 +4,12 @@ package ee.schimke.cadence.podcasts
 
 import androidx.compose.runtime.*
 import ee.schimke.cadence.browser.browserCall
+import ee.schimke.cadence.browser.requestDirectoryAccess
 import ee.schimke.cadence.sync.browserArgs
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flow
 import kotlinx.serialization.json.*
 
 @Composable
@@ -82,6 +87,20 @@ class BrowserPodcastPlatform : PodcastPlatform {
   override val authenticatedDownloads = false
   override val description =
     "Web: unsplit downloads to browser storage. Feed/audio servers must allow CORS. USB copies require HTTPS and Chrome/Edge desktop's writable directory picker. Safari, Firefox and mobile browsers do not support this USB workflow."
+
+  override fun storageConnected(target: String): Flow<Boolean> = flow {
+    while (true) {
+      emit(
+        Json.parseToJsonElement(browserCall("directoryConnected", browserArgs("root" to target)))
+          .jsonPrimitive
+          .boolean,
+      )
+      delay(2_000)
+    }
+  }
+    .distinctUntilChanged()
+
+  override fun requestStorageAccess(target: String) = requestDirectoryAccess(target)
 
   override suspend fun readState(): String? =
     Json.parseToJsonElement(browserCall("podcastRead", "{}")).jsonPrimitive.contentOrNull

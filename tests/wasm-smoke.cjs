@@ -33,22 +33,24 @@ const assert = require('node:assert/strict');
    }, { supported });
    await page.goto(process.env.CADENCE_WEB_URL || 'http://127.0.0.1:8765');
    await page.waitForSelector('canvas');
-   await page.getByRole('button', { name: 'Controls', exact: true }).waitFor();
-   await page.waitForTimeout(750);
-   // Canvas navigation coordinates at the fixed viewport; DOM semantics can lag transitions.
-   await page.mouse.click(1060, 52);
-   await page.waitForTimeout(500);
-   await page.mouse.click(130, 204);
-   await page.waitForTimeout(1200);
+   // The canvas takes the clicks; the accessibility tree says where things are.
+   const press = async name => {
+    const button = page.getByRole('button', { name, exact: true }).first();
+    await button.waitFor({ state: 'attached' });
+    await page.waitForTimeout(750);
+    const box = await button.boundingBox();
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+   };
+   await press('Storage');
    if (supported) {
-    await page.mouse.click(65, 112);
+    await press('Connect USB');
     await page.waitForFunction(() => window.usbHadActivation !== undefined);
     assert.equal(await page.evaluate(() => window.usbHadActivation), true);
     await page.waitForFunction(() => /USB storage detected.*WebUSB blocks/.test(window.usbSnapshot?.message));
    } else {
     await page.waitForFunction(() => /WebUSB is unavailable/.test(window.usbSnapshot?.message));
     assert.equal(await page.evaluate(() => window.usbSnapshot.available), false);
-    await page.mouse.click(550, 190);
+    await press('Add a folder');
     await page.waitForFunction(() => /This browser cannot select writable mounted directories/.test(window.directoryFeedback));
    }
    await page.waitForTimeout(300);

@@ -36,6 +36,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -68,7 +69,10 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 
 @Composable
-fun App(desktopNavigation: DesktopNavigation? = null) {
+fun App(
+  desktopNavigation: DesktopNavigation? = null,
+  onNavigation: suspend (NavController) -> Unit = {},
+) {
   val developerModel = metroViewModel<DeveloperModeViewModel>()
   val developerEnabled by developerModel.enabled.collectAsStateWithLifecycle()
   val developer =
@@ -89,13 +93,16 @@ fun App(desktopNavigation: DesktopNavigation? = null) {
     LocalDeveloperMode provides developer,
     LocalAppSettings provides settings,
   ) {
-    AppContent(desktopNavigation)
+    AppContent(desktopNavigation, onNavigation)
   }
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun AppContent(desktopNavigation: DesktopNavigation?) {
+private fun AppContent(
+  desktopNavigation: DesktopNavigation?,
+  onNavigation: suspend (NavController) -> Unit,
+) {
   val navController = rememberNavController()
   // One screen_view per destination: the route's type name, without its arguments.
   val destination by navController.currentBackStackEntryAsState()
@@ -296,6 +303,8 @@ private fun AppContent(desktopNavigation: DesktopNavigation?) {
       }
     }
   }
+  // After NavHost, which gives the controller its destinations.
+  LaunchedEffect(navController) { onNavigation(navController) }
 }
 
 /** The sidebar's Library group: the playlist, new releases to triage, then each folder. */
