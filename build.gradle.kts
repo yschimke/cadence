@@ -54,10 +54,9 @@ subprojects {
   }
 }
 
-// A module that applies the TestBalloon plugin writes its tests as suites, beside any `kotlin.test`
-// classes it has (the Robolectric ones). On Android it runs them through JUnit 4, so unit tests
-// need
-// the vintage engine: without it the suites are silently skipped.
+// A module that applies the TestBalloon plugin writes its tests as suites. On Android it runs them
+// through JUnit 4, so unit tests need the vintage engine: without it the suites are silently
+// skipped.
 subprojects {
   pluginManager.withPlugin("de.infix.testBalloon") {
     val libs = rootProject.libs

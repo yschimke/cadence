@@ -57,7 +57,6 @@ playPublisher = "4.1.2"
 rcPlayers = "4.16.0"
 # Livery: the headphone widget's templates, baked into the APK and played on the launcher.
 livery = "0.34.0"
-# The beta carries the JUnit Platform engine (robolectric-junit-platform); 4.18 is JUnit 4 only.
 robolectric = "4.19-beta-1"
 robolectric-sdk35 = "15-robolectric-14663667-2-i7"
 runner = "1.7.0"
@@ -70,7 +69,7 @@ wearComposeRemote = "1.0.0-alpha18"
 playAppUpdate = "2.1.0"
 playServicesWearable = "20.0.1"
 androidxCredentials = "1.6.0"
-testballoon = "1.2.1"
+testballoon = "1.2.2-Beta1"
 
 [libraries]
 # Credential Manager Restore Credentials: escrows the credential vault's key for zero-tap sign-in
@@ -93,7 +92,6 @@ livery-notifications = { module = "ee.schimke.composeai:livery-notifications" }
 livery-capture-cmp = { module = "ee.schimke.composeai:livery-capture-cmp" }
 livery-firebase = { module = "ee.schimke.composeai:livery-firebase" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
-robolectric-junit-platform = { module = "org.robolectric:junit-platform", version.ref = "robolectric" }
 robolectric-sdk35 = { module = "org.robolectric:android-all-instrumented", version.ref = "robolectric-sdk35" }
 composeai-daemon-bom = { module = "ee.schimke.composeai:compose-preview-daemon-bom", version.ref = "composePreviewDaemon" }
 composeai-preview-annotations = { module = "ee.schimke.composeai:preview-annotations" }
@@ -172,6 +170,7 @@ play-services-wearable = { module = "com.google.android.gms:play-services-wearab
 metrox-viewmodel = { module = "dev.zacsweers.metro:metrox-viewmodel", version.ref = "metro" }
 metrox-viewmodel-compose = { module = "dev.zacsweers.metro:metrox-viewmodel-compose", version.ref = "metro" }
 metrox-android = { module = "dev.zacsweers.metro:metrox-android", version.ref = "metro" }
+testballoon-integration-robolectric = { module = "de.infix.testBalloon:testBalloon-integration-robolectric", version.ref = "testballoon" }
 testballoon-framework-core = { module = "de.infix.testBalloon:testBalloon-framework-core", version.ref = "testballoon" }
 
 [plugins]

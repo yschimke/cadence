@@ -19,8 +19,12 @@
   applies `alias(libs.plugins.testballoon)`. Loop around `test`, not inside
   one, so each case is a test of its own. State a test changes goes in a
   fixture: `testFixture { object { … } }.closeWith { … }.asContextForEach { … }`.
-  Filters need a trailing wildcard: `--tests '*FooTest*'`. Robolectric tests
-  stay JUnit 6 classes with `@ExtendWith(RobolectricExtension::class)`.
+  Filters need a trailing wildcard: `--tests '*FooTest*'`. A
+  Robolectric test is a `robolectricTestSuite<FooTestContent>("API 35",
+  testConfig = TestConfig.robolectric { sdk = 35 })` inside the suite, with
+  its tests in `class FooTestContent : RobolectricTestSuiteContent({ … })`.
+  Read the application inside a test (it is new for each), and don't read
+  file-level values while registering tests: keep those in an `object`.
 - Keep PR titles in conventional-commits form
   (`feat:`, `fix:`, `chore:`, `build:`, `ci:`, `docs:`, …); enforced
   by `.github/workflows/pr-title.yml` and consumed by release-please.
