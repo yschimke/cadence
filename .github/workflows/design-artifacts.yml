@@ -84,7 +84,7 @@ jobs:
       # The reusable workflow keeps every job that runs this repo's Gradle on
       # `contents: read`; only its separate publish job uses the write grant.
       contents: write
-    uses: yschimke/compose-ai-tools/.github/workflows/design-artifacts-reusable.yml@36219e4d4395fcc4fd866f2e148b0cc41d03c7e2
+    uses: yschimke/compose-ai-tools/.github/workflows/design-artifacts-reusable.yml@v2.115.4
     with:
       system: cadence
       ref: ${{ github.sha }}
