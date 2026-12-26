@@ -36,6 +36,15 @@ only for non-themed decorative accents that sit outside that path.
 - **Advanced settings are collapsed.** Audio splitting and cross-device backup
   sit in collapsed sections below the episodes.
 
+## Desktop window
+
+- **Three columns.** Sidebar, table, headphones (`DesktopHomeContent`). Under 720 dp beside the
+  sidebar, the headphones become a strip above the table.
+- **Pointer sizes.** `CadenceDesktopTheme` uses Inter, smaller type and 32 dp controls, and blue
+  instead of amber behind selected and tonal parts. Other screens keep a 760 dp reading width.
+- **Labels on buttons, actions in rows.** Swipes have a visible button in the table instead.
+- **System parts are the system's.** Folder picker, macOS menu bar and dark mode; no Swing menus.
+
 ## Component conventions
 
 - **Source section** — `OutlinedCard` with a header row (icon, name, one-line

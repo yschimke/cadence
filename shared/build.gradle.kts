@@ -56,6 +56,7 @@ kotlin {
       dependencies {
         implementation(compose.desktop.currentOs)
         implementation(libs.usb4java)
+        implementation(libs.filekit.dialogs)
       }
     }
     commonTest.dependencies {

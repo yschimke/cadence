@@ -1,6 +1,10 @@
 package ee.schimke.cadence.devices
 
 import androidx.compose.runtime.*
+import io.github.vinceglb.filekit.FileKit
+import io.github.vinceglb.filekit.dialogs.FileKitDialogParent
+import io.github.vinceglb.filekit.dialogs.FileKitDialogSettings
+import io.github.vinceglb.filekit.dialogs.openDirectoryPicker
 import java.awt.KeyboardFocusManager
 import javax.swing.JFileChooser
 import javax.swing.SwingUtilities
@@ -18,22 +22,37 @@ actual fun rememberFileExplorerOpenLauncher(
   return { scope.launch { chooseDirectory()?.let { callback(it.name, it.toOkioPath()) } } }
 }
 
-suspend fun chooseDirectory(): java.io.File? = suspendCancellableCoroutine { continuation ->
-  SwingUtilities.invokeLater {
-    if (continuation.isActive) {
-      val picker = JFileChooser().apply { fileSelectionMode = JFileChooser.DIRECTORIES_ONLY }
-      val result =
-        if (
-          picker.showOpenDialog(
-            KeyboardFocusManager.getCurrentKeyboardFocusManager().activeWindow,
-          ) == JFileChooser.APPROVE_OPTION
-        )
-          picker.selectedFile
-        else null
-      if (continuation.isActive) continuation.resume(result)
-    }
+/** Asks for a folder in the system's own picker: Finder's, Explorer's or the desktop portal's. */
+suspend fun chooseDirectory(): java.io.File? {
+  val window = KeyboardFocusManager.getCurrentKeyboardFocusManager().activeWindow
+  return try {
+    FileKit.openDirectoryPicker(
+        dialogSettings =
+          FileKitDialogSettings(
+            title = "Choose a folder",
+            parent = window?.let { FileKitDialogParent.awt(it) },
+          ),
+      )
+      ?.file
+  } catch (e: CancellationException) {
+    throw e
+  } catch (e: Exception) {
+    // A Linux desktop without the file chooser portal still gets a picker, if a plainer one.
+    System.err.println("Cadence: no system folder picker (${e.message}); using Java's")
+    chooseDirectoryInJava(window)
   }
 }
+
+private suspend fun chooseDirectoryInJava(window: java.awt.Window?): java.io.File? =
+  suspendCancellableCoroutine { continuation ->
+    SwingUtilities.invokeLater {
+      if (continuation.isActive) {
+        val picker = JFileChooser().apply { fileSelectionMode = JFileChooser.DIRECTORIES_ONLY }
+        val approved = picker.showOpenDialog(window) == JFileChooser.APPROVE_OPTION
+        if (continuation.isActive) continuation.resume(picker.selectedFile.takeIf { approved })
+      }
+    }
+  }
 
 /** Opens the folder in the system file manager (Finder, Explorer, the desktop's own). */
 @Composable

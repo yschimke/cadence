@@ -6,7 +6,9 @@ import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import dev.zacsweers.metrox.viewmodel.LocalMetroViewModelFactory
 import dev.zacsweers.metrox.viewmodel.MetroViewModelFactory
+import ee.schimke.cadence.theme.CadenceDesktopTheme
 import ee.schimke.cadence.theme.CadenceTheme
+import ee.schimke.cadence.theme.DesktopStyle
 
 /** Desktop/browser storage comes from mounted or selected folders, rather than Android apps. */
 internal val LocalPortableHost = staticCompositionLocalOf { false }
@@ -16,6 +18,7 @@ internal val LocalPortableHost = staticCompositionLocalOf { false }
 fun PortableApp(
   metroViewModelFactory: MetroViewModelFactory,
   desktopNavigation: DesktopNavigation? = null,
+  desktopStyle: DesktopStyle? = null,
 ) {
   val owner = remember {
     object : ViewModelStoreOwner {
@@ -28,6 +31,7 @@ fun PortableApp(
     LocalMetroViewModelFactory provides metroViewModelFactory,
     LocalViewModelStoreOwner provides owner,
   ) {
-    CadenceTheme { App(desktopNavigation) }
+    if (desktopStyle != null) CadenceDesktopTheme(desktopStyle) { App(desktopNavigation) }
+    else CadenceTheme { App(desktopNavigation) }
   }
 }
