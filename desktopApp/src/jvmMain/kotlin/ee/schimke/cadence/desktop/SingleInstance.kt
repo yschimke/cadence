@@ -3,10 +3,13 @@ package ee.schimke.cadence.desktop
 import java.io.IOException
 import java.net.StandardProtocolFamily
 import java.net.UnixDomainSocketAddress
+import java.nio.channels.FileChannel
 import java.nio.channels.ServerSocketChannel
 import java.nio.channels.SocketChannel
 import java.nio.file.Files
 import java.nio.file.Path
+import java.nio.file.StandardOpenOption.CREATE
+import java.nio.file.StandardOpenOption.WRITE
 import kotlin.concurrent.thread
 
 /**
@@ -20,7 +23,9 @@ internal class SingleInstance(private val socket: Path) : AutoCloseable {
   @Volatile var onAnotherStarted: () -> Unit = {}
 
   /** False when another Cadence is running: it has been asked to show itself, so this one exits. */
-  fun claim(): Boolean {
+  fun claim(): Boolean = oneAtATime(::claimSocket)
+
+  private fun claimSocket(): Boolean {
     val address = UnixDomainSocketAddress.of(socket)
     try {
       SocketChannel.open(address).close()
@@ -29,7 +34,6 @@ internal class SingleInstance(private val socket: Path) : AutoCloseable {
       // Nobody is listening: any socket file is left from a crash.
     }
     try {
-      Files.createDirectories(socket.parent)
       Files.deleteIfExists(socket)
       val channel = ServerSocketChannel.open(StandardProtocolFamily.UNIX).bind(address)
       server = channel
@@ -51,8 +55,29 @@ internal class SingleInstance(private val socket: Path) : AutoCloseable {
   }
 
   override fun close() {
-    server?.close() ?: return
+    val channel = server ?: return
     server = null
-    Files.deleteIfExists(socket)
+    oneAtATime {
+      channel.close()
+      Files.deleteIfExists(socket)
+    }
+  }
+
+  /**
+   * Holds a lock file against other Cadences starting or closing at the same moment, which could
+   * otherwise delete a socket that has just come into use.
+   */
+  private fun <T> oneAtATime(block: () -> T): T {
+    val lock =
+      try {
+        Files.createDirectories(socket.parent)
+        FileChannel.open(socket.resolveSibling("${socket.fileName}.lock"), CREATE, WRITE).also {
+          it.lock()
+        }
+      } catch (e: IOException) {
+        System.err.println("Cadence: can't lock its folder: ${e.message}")
+        null
+      }
+    return lock.use { block() }
   }
 }
