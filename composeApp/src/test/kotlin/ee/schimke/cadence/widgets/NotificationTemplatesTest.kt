@@ -81,31 +81,28 @@ internal class NotificationTemplatesTestContent :
     }
 
     /** Each of the contract's examples, bound and instantiated as SystemUI is handed it. */
-    test("every example instantiates inside the notification budget") {
-      runBlocking {
-        val json = Json { ignoreUnknownKeys = true }
-        val contract =
-          json.decodeFromString(
-            Contract.serializer(),
-            File(catalog, "contracts/notification.json").readText(),
-          )
-        val instantiator = TemplateInstantiator { _, _, _ -> null }
-        val templates = design.listFiles().orEmpty().filter { it.extension == "rc" }
-        assertTrue(templates.isNotEmpty(), "no captured templates")
-        for (rc in templates) {
-          for ((name, example) in contract.examples) {
-            val bindings = (ContractBinder.bind(contract, example) as BindResult.Ok).bindings
-            val out =
-              instantiator.instantiate(
-                rc.readBytes().toByteString(),
-                bindings,
-                600,
-                400,
-                maxBytes = LiveryNotifications.DEFAULT_MAX_BYTES,
-                numericActions = true,
-              )
-            assertTrue(out is InstantiateResult.Ok, "${rc.name} with '$name': $out")
+    test("there are templates and examples") {
+      assertTrue(Notifications.templates.isNotEmpty(), "no captured templates")
+      assertTrue(Notifications.contract.examples.isNotEmpty(), "no examples")
+    }
+
+    for (rc in Notifications.templates) for ((name, example) in Notifications.contract.examples) {
+      test("${rc.name} with '$name' fits the notification budget") {
+        runBlocking {
+          val bindings =
+            (ContractBinder.bind(Notifications.contract, example) as BindResult.Ok).bindings
+          val out = TemplateInstantiator { _, _, _ ->
+            null
           }
+            .instantiate(
+              rc.readBytes().toByteString(),
+              bindings,
+              600,
+              400,
+              maxBytes = LiveryNotifications.DEFAULT_MAX_BYTES,
+              numericActions = true,
+            )
+          assertTrue(out is InstantiateResult.Ok, "$out")
         }
       }
     }
@@ -115,9 +112,25 @@ private const val STALE =
   "the committed notification template is stale: run ./gradlew :composeApp:testDebugUnitTest " +
     "--tests '*NotificationTemplatesTest*' -Pcadence.livery.regenerate=true"
 
-private val catalog =
-  File(requireNotNull(System.getProperty("cadence.livery.dir")) { "no cadence.livery.dir" })
+/** What is committed. In an object, as the suite reads it while its tests are registered. */
+private object Notifications {
+  val catalog =
+    File(requireNotNull(System.getProperty("cadence.livery.dir")) { "no cadence.livery.dir" })
+
+  val design = File(catalog, "designs/notification-default")
+
+  val contract = Json {
+    ignoreUnknownKeys = true
+  }
+    .decodeFromString(
+      Contract.serializer(),
+      File(catalog, "contracts/notification.json").readText(),
+    )
+
+  val templates = design.listFiles().orEmpty().filter { it.extension == "rc" }.sorted()
+}
 
 private val regenerate = System.getProperty("cadence.livery.regenerate") == "true"
 
-private val design = File(catalog, "designs/notification-default")
+private val design
+  get() = Notifications.design

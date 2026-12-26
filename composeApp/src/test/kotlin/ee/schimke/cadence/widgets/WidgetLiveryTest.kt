@@ -87,53 +87,53 @@ internal class WidgetLiveryTestContent :
           }
         }
 
-        test("draws each seasons design only in its season") {
-          runBlocking {
-            val app = RuntimeEnvironment.getApplication()
-            // At -> (design, the season on the plan, or null for none).
-            val calendar =
-              listOf(
-                "2026-11-20T00:00:00Z" to ("headphone-default" to null),
-                "2026-12-01T00:00:00Z" to ("headphone-winter" to "winter_2026"),
-                "2026-12-19T12:00:00Z" to ("headphone-winter" to "winter_2026"),
-                "2026-12-20T00:00:00Z" to ("headphone-christmas" to "christmas_2026"),
-                "2026-12-25T00:00:00Z" to ("headphone-christmas" to "christmas_2026"),
-                "2026-12-28T00:00:00Z" to ("headphone-new-year" to "new_year_2027"),
-                "2026-12-31T23:00:00Z" to ("headphone-new-year" to "new_year_2027"),
-                "2027-01-04T00:00:00Z" to ("headphone-winter" to "winter_2027"),
-                "2027-01-20T00:00:00Z" to ("headphone-winter" to "winter_2027"),
-                "2027-02-01T00:00:00Z" to ("headphone-default" to null),
-                "2027-10-31T00:00:00Z" to ("headphone-halloween" to "halloween_2027"),
-                "2027-11-02T00:00:00Z" to ("headphone-default" to null),
-              )
-            for ((at, expected) in calendar) {
-              val (design, season) = expected
+        // At -> (design, the season on the plan, or null for none).
+        val calendar =
+          listOf(
+            "2026-11-20T00:00:00Z" to ("headphone-default" to null),
+            "2026-12-01T00:00:00Z" to ("headphone-winter" to "winter_2026"),
+            "2026-12-19T12:00:00Z" to ("headphone-winter" to "winter_2026"),
+            "2026-12-20T00:00:00Z" to ("headphone-christmas" to "christmas_2026"),
+            "2026-12-25T00:00:00Z" to ("headphone-christmas" to "christmas_2026"),
+            "2026-12-28T00:00:00Z" to ("headphone-new-year" to "new_year_2027"),
+            "2026-12-31T23:00:00Z" to ("headphone-new-year" to "new_year_2027"),
+            "2027-01-04T00:00:00Z" to ("headphone-winter" to "winter_2027"),
+            "2027-01-20T00:00:00Z" to ("headphone-winter" to "winter_2027"),
+            "2027-02-01T00:00:00Z" to ("headphone-default" to null),
+            "2027-10-31T00:00:00Z" to ("headphone-halloween" to "halloween_2027"),
+            "2027-11-02T00:00:00Z" to ("headphone-default" to null),
+          )
+        for ((at, expected) in calendar) {
+          val (design, season) = expected
+          test("draws $design at $at") {
+            runBlocking {
+              val app = RuntimeEnvironment.getApplication()
               val now = Instant.parse(at).toEpochMilli()
               for ((name, plan) in plans(WidgetLivery(app, Clock { now }))) {
-                assertEquals(design, plan.template.design?.id, "example '$name' at $at")
+                assertEquals(design, plan.template.design?.id, "example '$name'")
                 assertEquals(
                   setOfNotNull(season),
                   plan.experiments.keys,
-                  "the season on the plan at $at",
+                  "the season on the plan",
                 )
               }
             }
           }
         }
 
-        test("the sync card follows the same season") {
-          runBlocking {
-            val app = RuntimeEnvironment.getApplication()
-            for ((at, look) in
-              listOf(
-                "2026-11-20T00:00:00Z" to HeadphoneLook.Default,
-                "2026-12-10T00:00:00Z" to HeadphoneLook.Winter,
-                "2026-12-24T00:00:00Z" to HeadphoneLook.Christmas,
-                "2027-01-01T00:00:00Z" to HeadphoneLook.NewYear,
-                "2027-10-31T00:00:00Z" to HeadphoneLook.Halloween,
-              )) {
+        for ((at, look) in
+          listOf(
+            "2026-11-20T00:00:00Z" to HeadphoneLook.Default,
+            "2026-12-10T00:00:00Z" to HeadphoneLook.Winter,
+            "2026-12-24T00:00:00Z" to HeadphoneLook.Christmas,
+            "2027-01-01T00:00:00Z" to HeadphoneLook.NewYear,
+            "2027-10-31T00:00:00Z" to HeadphoneLook.Halloween,
+          )) {
+          test("the sync card is $look at $at") {
+            runBlocking {
+              val app = RuntimeEnvironment.getApplication()
               val now = Instant.parse(at).toEpochMilli()
-              assertEquals(look, WidgetLivery(app, Clock { now }).seasonLook(), at)
+              assertEquals(look, WidgetLivery(app, Clock { now }).seasonLook())
             }
           }
         }
