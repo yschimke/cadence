@@ -1,6 +1,6 @@
 {
     "formatVersion": "compose-preview-history/v1",
-    "generatedFrom": "c6383a57d2d0592d968ca8ae4ed3f40c3808bd65",
+    "generatedFrom": "8472609bf4dd3f9cf9c44c9f5c61fa3d1f759045",
     "previews": {
         "composeApp/activity__MainActivity": {
             "path": "renders/composeApp/activity__MainActivity.png",
@@ -135,6 +135,126 @@
             "observations": 18,
             "unstable": false,
             "flapCount": 1
+        },
+        "composeApp/ee.schimke.cadence.preview.BrowserPreviewsKt.BrowserHomeChooseDrivePreview_Browser — narrow, dark": {
+            "path": "renders/composeApp/BrowserHomeChooseDrivePreview_Browser_narrow_dark-c8b51677.png",
+            "versions": [
+                {
+                    "blob": "06bcd32265ae60436817158e438a6e7b36376bc9",
+                    "commit": "8472609bf4dd3f9cf9c44c9f5c61fa3d1f759045",
+                    "date": "2026-12-26T12:56:55Z",
+                    "sourceSha": "1177c056",
+                    "commits": 1
+                }
+            ],
+            "observations": 1,
+            "unstable": false,
+            "flapCount": 0
+        },
+        "composeApp/ee.schimke.cadence.preview.BrowserPreviewsKt.BrowserHomeChooseDrivePreview_Browser — window": {
+            "path": "renders/composeApp/BrowserHomeChooseDrivePreview_Browser_window-177d0e83.png",
+            "versions": [
+                {
+                    "blob": "bbbe2db33de4ef2a81b53ed48cb1a43293658aa3",
+                    "commit": "8472609bf4dd3f9cf9c44c9f5c61fa3d1f759045",
+                    "date": "2026-12-26T12:56:55Z",
+                    "sourceSha": "1177c056",
+                    "commits": 1
+                }
+            ],
+            "observations": 1,
+            "unstable": false,
+            "flapCount": 0
+        },
+        "composeApp/ee.schimke.cadence.preview.BrowserPreviewsKt.BrowserHomeOpenDrivePreview_Browser — narrow, dark": {
+            "path": "renders/composeApp/BrowserHomeOpenDrivePreview_Browser_narrow_dark-7c3cbb12.png",
+            "versions": [
+                {
+                    "blob": "1214f5fba8d48c46b89c9203153b2f3dfc8a99bd",
+                    "commit": "8472609bf4dd3f9cf9c44c9f5c61fa3d1f759045",
+                    "date": "2026-12-26T12:56:55Z",
+                    "sourceSha": "1177c056",
+                    "commits": 1
+                }
+            ],
+            "observations": 1,
+            "unstable": false,
+            "flapCount": 0
+        },
+        "composeApp/ee.schimke.cadence.preview.BrowserPreviewsKt.BrowserHomeOpenDrivePreview_Browser — window": {
+            "path": "renders/composeApp/BrowserHomeOpenDrivePreview_Browser_window-0c125f06.png",
+            "versions": [
+                {
+                    "blob": "1536fdcac0afec7694674f086043067d8b340556",
+                    "commit": "8472609bf4dd3f9cf9c44c9f5c61fa3d1f759045",
+                    "date": "2026-12-26T12:56:55Z",
+                    "sourceSha": "1177c056",
+                    "commits": 1
+                }
+            ],
+            "observations": 1,
+            "unstable": false,
+            "flapCount": 0
+        },
+        "composeApp/ee.schimke.cadence.preview.BrowserPreviewsKt.BrowserHomeWelcomePreview_Browser — narrow, dark": {
+            "path": "renders/composeApp/BrowserHomeWelcomePreview_Browser_narrow_dark-d4e4c777.png",
+            "versions": [
+                {
+                    "blob": "143d80e0a3c9168edb4f4d0a3c6553d9659e402c",
+                    "commit": "8472609bf4dd3f9cf9c44c9f5c61fa3d1f759045",
+                    "date": "2026-12-26T12:56:55Z",
+                    "sourceSha": "1177c056",
+                    "commits": 1
+                }
+            ],
+            "observations": 1,
+            "unstable": false,
+            "flapCount": 0
+        },
+        "composeApp/ee.schimke.cadence.preview.BrowserPreviewsKt.BrowserHomeWelcomePreview_Browser — window": {
+            "path": "renders/composeApp/BrowserHomeWelcomePreview_Browser_window-f9cdbe40.png",
+            "versions": [
+                {
+                    "blob": "4f78cad4e08bcc655130308a5a731ddc3b1ed758",
+                    "commit": "8472609bf4dd3f9cf9c44c9f5c61fa3d1f759045",
+                    "date": "2026-12-26T12:56:55Z",
+                    "sourceSha": "1177c056",
+                    "commits": 1
+                }
+            ],
+            "observations": 1,
+            "unstable": false,
+            "flapCount": 0
+        },
+        "composeApp/ee.schimke.cadence.preview.BrowserPreviewsKt.BrowserStoragePreview_Browser — narrow, dark": {
+            "path": "renders/composeApp/BrowserStoragePreview_Browser_narrow_dark-45b20f26.png",
+            "versions": [
+                {
+                    "blob": "4981563a82327339e0cda54710f0fd94e09df258",
+                    "commit": "8472609bf4dd3f9cf9c44c9f5c61fa3d1f759045",
+                    "date": "2026-12-26T12:56:55Z",
+                    "sourceSha": "1177c056",
+                    "commits": 1
+                }
+            ],
+            "observations": 1,
+            "unstable": false,
+            "flapCount": 0
+        },
+        "composeApp/ee.schimke.cadence.preview.BrowserPreviewsKt.BrowserStoragePreview_Browser — window": {
+            "path": "renders/composeApp/BrowserStoragePreview_Browser_window-8e4c174f.png",
+            "versions": [
+                {
+                    "blob": "c9c3a9cbe5f6a44982dc0a47169bb281ddb8fbd1",
+                    "commit": "8472609bf4dd3f9cf9c44c9f5c61fa3d1f759045",
+                    "date": "2026-12-26T12:56:55Z",
+                    "sourceSha": "1177c056",
+                    "commits": 1
+                }
+            ],
+            "observations": 1,
+            "unstable": false,
+            "flapCount": 0
         },
         "composeApp/ee.schimke.cadence.preview.FoundationPreviewsKt.FoundationMaterial3DarkPreview_Foundation — Material 3 dark": {
             "path": "renders/composeApp/FoundationMaterial3DarkPreview_Foundation_Material_3_dark-8fbb7bd3.png",
