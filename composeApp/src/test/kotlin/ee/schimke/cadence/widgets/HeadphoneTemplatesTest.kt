@@ -52,9 +52,9 @@ val HeadphoneTemplatesTest by testSuite {
 
 internal class HeadphoneTemplatesTestContent :
   RobolectricTestSuiteContent({
-    test("templates are current") {
-      runBlocking {
-        for (look in HeadphoneLook.entries) {
+    for (look in HeadphoneLook.entries) {
+      test("the ${look.designId} templates are current") {
+        runBlocking {
           val design = File(catalog, "designs/${look.designId}")
           val templates =
             HeadphoneControlsTemplate.tiers().associate { tier ->
@@ -85,7 +85,7 @@ internal class HeadphoneTemplatesTestContent :
             folder.write(templates)
             println("Livery: wrote ${templates.size} ${look.designId} templates to $design")
           } else {
-            assertEquals(emptyList(), folder.check(templates), "${look.designId}: $STALE")
+            assertEquals(emptyList(), folder.check(templates), STALE)
           }
         }
       }
@@ -96,39 +96,28 @@ internal class HeadphoneTemplatesTestContent :
      * bound and instantiated as LiveryLauncherWidgetProvider does. With every state's branch still
      * in it, it must fit the widget's document budget.
      */
-    test("every example instantiates inside the launcher budget") {
-      runBlocking {
-        val json = Json { ignoreUnknownKeys = true }
-        val contract =
-          json.decodeFromString(
-            Contract.serializer(),
-            File(catalog, "contracts/headphone-controls.json").readText(),
-          )
-        val instantiator = TemplateInstantiator { _, _, _ -> null }
-        val templates =
-          HeadphoneLook.entries.flatMap { look ->
-            File(catalog, "designs/${look.designId}").listFiles().orEmpty().filter {
-              it.extension == "rc"
-            }
+    test("there are templates and examples") {
+      assertTrue(Headphones.templates.isNotEmpty(), "no captured templates")
+      assertTrue(Headphones.contract.examples.isNotEmpty(), "no examples")
+    }
+
+    for (rc in Headphones.templates) for ((name, example) in Headphones.contract.examples) {
+      test("${rc.parentFile.name}/${rc.name} with '$name' fits the launcher budget") {
+        runBlocking {
+          val bindings =
+            (ContractBinder.bind(Headphones.contract, example) as BindResult.Ok).bindings
+          val out = TemplateInstantiator { _, _, _ ->
+            null
           }
-        assertTrue(templates.isNotEmpty(), "no captured templates")
-        for (rc in templates) {
-          for ((name, example) in contract.examples) {
-            val bindings = (ContractBinder.bind(contract, example) as BindResult.Ok).bindings
-            val out =
-              instantiator.instantiate(
-                rc.readBytes().toByteString(),
-                bindings,
-                600,
-                400,
-                maxBytes = HeadphoneControlsWidget.DOCUMENT_MAX_BYTES,
-                numericActions = true,
-              )
-            assertTrue(
-              out is InstantiateResult.Ok,
-              "${rc.parentFile.name}/${rc.name} with '$name': $out",
+            .instantiate(
+              rc.readBytes().toByteString(),
+              bindings,
+              600,
+              400,
+              maxBytes = HeadphoneControlsWidget.DOCUMENT_MAX_BYTES,
+              numericActions = true,
             )
-          }
+          assertTrue(out is InstantiateResult.Ok, "$out")
         }
       }
     }
@@ -138,8 +127,31 @@ private const val STALE =
   "the committed headphone templates are stale: run ./gradlew :composeApp:testDebugUnitTest " +
     "--tests '*HeadphoneTemplatesTest*' -Pcadence.livery.regenerate=true"
 
-private val catalog =
-  File(requireNotNull(System.getProperty("cadence.livery.dir")) { "no cadence.livery.dir" })
+private val catalog
+  get() = Headphones.catalog
+
+/** What is committed. In an object, as the suite reads it while its tests are registered. */
+private object Headphones {
+  val catalog =
+    File(requireNotNull(System.getProperty("cadence.livery.dir")) { "no cadence.livery.dir" })
+
+  val contract = Json {
+    ignoreUnknownKeys = true
+  }
+    .decodeFromString(
+      Contract.serializer(),
+      File(catalog, "contracts/headphone-controls.json").readText(),
+    )
+
+  val templates =
+    HeadphoneLook.entries.flatMap { look ->
+      File(catalog, "designs/${look.designId}")
+        .listFiles()
+        .orEmpty()
+        .filter { it.extension == "rc" }
+        .sorted()
+    }
+}
 
 private val regenerate = System.getProperty("cadence.livery.regenerate") == "true"
 
