@@ -61,7 +61,7 @@ import okio.Path.Companion.toPath
 fun DevicesScreen(
   modifier: Modifier = Modifier,
   podcastTarget: String = "",
-  /** While files are being copied to the headphones, ejecting would cut them off. */
+  /** While episodes are being copied to the headphones, ejecting would cut them off. */
   copying: Boolean = false,
   onDeviceClick: ((Device) -> Unit)?,
 ) {
@@ -69,6 +69,8 @@ fun DevicesScreen(
   val uiState by viewModel.uiState.collectAsStateWithLifecycle()
   val connection by
     viewModel.usbManager.connection.collectAsStateWithLifecycle(initialValue = UsbConnection())
+  val folderSyncRunning by
+    viewModel.folderSyncRunning.collectAsStateWithLifecycle(initialValue = false)
   val permissionCheck =
     rememberFileExplorerOpenLauncher(onGranted = { name, path -> viewModel.addDevice(path, name) })
   val openInFiles = rememberOpenInFilesApp()
@@ -88,7 +90,7 @@ fun DevicesScreen(
     podcastTarget = podcastTarget,
     onForget = { viewModel.forgetDevice(it.id) },
     onOpenInFiles = openInFiles?.let { open -> { device: Device -> open(device.path.toPath()) } },
-    onEjectUsb = ejectUsb.takeUnless { copying },
+    onEjectUsb = ejectUsb.takeUnless { copying || folderSyncRunning },
     snackbar = snackbar,
     usbConnection =
       if (viewModel.usbManager.explicitConnection)

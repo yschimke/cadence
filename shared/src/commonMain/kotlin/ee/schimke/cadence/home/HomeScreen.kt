@@ -260,6 +260,8 @@ fun HomeScreen(
     attachedDeviceId = state.attachedDevice?.id,
     onResult = ::showSyncResult,
   )
+  val folderSyncRunning by
+    viewModel.folderSyncRunning.collectAsStateWithLifecycle(initialValue = false)
   val ejectUsb =
     rememberEjectUsb(listOf(podcastState.target)) { message ->
       scope.launch { snackbar.showLatest(message) }
@@ -298,15 +300,17 @@ fun HomeScreen(
         onPreparePodcasts = podcastWork.process,
         onChooseHeadphoneStorage = chooseHeadphoneStorage,
         onEjectUsb =
-          ejectUsb?.let { eject ->
-            {
-              if (!eject()) {
-                scope.launch {
-                  snackbar.showSnackbar("Open Storage in Settings to eject USB storage.")
+          ejectUsb
+            ?.takeUnless { folderSyncRunning }
+            ?.let { eject ->
+              {
+                if (!eject()) {
+                  scope.launch {
+                    snackbar.showSnackbar("Open Storage in Settings to eject USB storage.")
+                  }
                 }
               }
-            }
-          },
+            },
         onBluetoothControls = onBluetoothControls,
         onManageSources = onManageSources,
         onSettings = onSettings,

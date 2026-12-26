@@ -26,6 +26,7 @@ import ee.schimke.cadence.sync.RefreshScheduler
 import ee.schimke.cadence.sync.SourceBrowser
 import ee.schimke.cadence.sync.SourceSuggestion
 import ee.schimke.cadence.sync.SourceSuggestionsProvider
+import ee.schimke.cadence.sync.SyncOrchestrator
 import ee.schimke.cadence.sync.SyncRepo
 import ee.schimke.cadence.usb.UsbDevice
 import ee.schimke.cadence.usb.UsbManager
@@ -54,7 +55,12 @@ class HomeViewModel(
   private val suggestionsProvider: SourceSuggestionsProvider,
   private val bluetoothController: BluetoothController,
   usbManager: UsbManager,
+  syncOrchestrator: SyncOrchestrator,
 ) : ViewModel() {
+
+  /** While folders copy to the headphones, ejecting would cut them off. */
+  val folderSyncRunning: Flow<Boolean> =
+    syncOrchestrator.progress.map { it.running }.distinctUntilChanged()
 
   private val contents = MutableStateFlow<Map<String, SourceContents>>(emptyMap())
   private val _suggestions = MutableStateFlow<List<SourceSuggestion>>(emptyList())
