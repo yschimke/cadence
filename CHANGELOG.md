@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.2.0](https://github.com/yschimke/cadence/compare/v1.1.0...v1.2.0) (2026-12-26)
+
+
+### Features
+
+* **desktop:** open Cadence when the headphones connect ([#869](https://github.com/yschimke/cadence/issues/869)) ([6aff71a](https://github.com/yschimke/cadence/commit/6aff71a10fc81643e4efef87ee116a81d25f8f28))
+* **desktop:** three-column library with a headphones panel ([#868](https://github.com/yschimke/cadence/issues/868)) ([3a6112a](https://github.com/yschimke/cadence/commit/3a6112ac4e7d3a888b2a6c9db51de9d33dbcefad))
+* **web:** keep Cadence's Wasmo server code in this repository ([#862](https://github.com/yschimke/cadence/issues/862)) ([30a3152](https://github.com/yschimke/cadence/commit/30a3152ba0eb9f4c1442be6a10c4928e24182530))
+
+
+### Bug Fixes
+
+* sync downloads to headphones that are already connected ([#867](https://github.com/yschimke/cadence/issues/867)) ([819f9a3](https://github.com/yschimke/cadence/commit/819f9a35cbc77039f6c00a3faa37f7306ba32614))
+* **web:** make syncing, navigation and notices work in the browser app ([#870](https://github.com/yschimke/cadence/issues/870)) ([1177c05](https://github.com/yschimke/cadence/commit/1177c0561cadee60a135286bb053e6d5abfc01c2))
+
 ## [1.1.0](https://github.com/yschimke/cadence/compare/v1.0.0...v1.1.0) (2026-12-22)
 
 
