@@ -3,16 +3,16 @@
 <g transform="translate(0, 0)">
   <g id="Root">
     <g id="RcComposePlayerKt">
-      <image href="composeapp-headphonewidgetmp35x1preview.figma-raster/255.png" x="0" y="0" width="1029" height="189"/>
+      <image href="composeapp-headphonewidgetmp35x1preview.figma-raster/210.png" x="0" y="0" width="1029" height="189"/>
       <g id="Empty">
         <text x="32" y="109.08" font-size="39.38" font-family="Roboto, sans-serif" font-weight="500" fill="#E6E0E9">Playing from headphones</text>
       </g>
       <g id="Box">
       </g>
       <g id="Box">
-        <image href="composeapp-headphonewidgetmp35x1preview.figma-raster/259.png" x="578" y="32" width="126" height="126"/>
+        <image href="composeapp-headphonewidgetmp35x1preview.figma-raster/214.png" x="578" y="32" width="126" height="126"/>
         <g id="Spacer">
-          <image href="composeapp-headphonewidgetmp35x1preview.figma-raster/261.png" x="610" y="64" width="63" height="63"/>
+          <image href="composeapp-headphonewidgetmp35x1preview.figma-raster/216.png" x="610" y="64" width="63" height="63"/>
         </g>
       </g>
       <g id="Box">
@@ -21,19 +21,19 @@
       <g id="Box">
         <g clip-path="url(#clip-0)">
           <g id="Spacer">
-            <image href="composeapp-headphonewidgetmp35x1preview.figma-raster/265.png" x="725" y="32" width="126" height="126"/>
+            <image href="composeapp-headphonewidgetmp35x1preview.figma-raster/220.png" x="725" y="32" width="126" height="126"/>
           </g>
           <g id="Spacer">
-            <image href="composeapp-headphonewidgetmp35x1preview.figma-raster/267.png" x="757" y="64" width="63" height="63"/>
+            <image href="composeapp-headphonewidgetmp35x1preview.figma-raster/222.png" x="757" y="64" width="63" height="63"/>
           </g>
         </g>
       </g>
       <g id="Box">
       </g>
       <g id="Box">
-        <image href="composeapp-headphonewidgetmp35x1preview.figma-raster/269.png" x="872" y="32" width="126" height="126"/>
+        <image href="composeapp-headphonewidgetmp35x1preview.figma-raster/224.png" x="872" y="32" width="126" height="126"/>
         <g id="Spacer">
-          <image href="composeapp-headphonewidgetmp35x1preview.figma-raster/271.png" x="904" y="64" width="63" height="63"/>
+          <image href="composeapp-headphonewidgetmp35x1preview.figma-raster/226.png" x="904" y="64" width="63" height="63"/>
         </g>
       </g>
     </g>

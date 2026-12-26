@@ -2,24 +2,24 @@
 <g transform="translate(0, 0)">
   <g id="Root">
     <g id="RcComposePlayerKt">
-      <image href="composeapp-headphonewidgetmp32x1preview.figma-raster/134.png" x="0" y="0" width="399" height="189"/>
+      <image href="composeapp-headphonewidgetmp32x1preview.figma-raster/89.png" x="0" y="0" width="399" height="189"/>
       <clipPath id="clip-0"><rect x="32" y="32" width="126" height="126" rx="63" ry="63"/></clipPath>
       <g id="Box">
         <g clip-path="url(#clip-0)">
           <g id="Spacer">
-            <image href="composeapp-headphonewidgetmp32x1preview.figma-raster/137.png" x="32" y="32" width="126" height="126"/>
+            <image href="composeapp-headphonewidgetmp32x1preview.figma-raster/92.png" x="32" y="32" width="126" height="126"/>
           </g>
           <g id="Spacer">
-            <image href="composeapp-headphonewidgetmp32x1preview.figma-raster/139.png" x="64" y="64" width="63" height="63"/>
+            <image href="composeapp-headphonewidgetmp32x1preview.figma-raster/94.png" x="64" y="64" width="63" height="63"/>
           </g>
         </g>
       </g>
       <g id="Box">
       </g>
       <g id="Box">
-        <image href="composeapp-headphonewidgetmp32x1preview.figma-raster/141.png" x="179" y="32" width="126" height="126"/>
+        <image href="composeapp-headphonewidgetmp32x1preview.figma-raster/96.png" x="179" y="32" width="126" height="126"/>
         <g id="Spacer">
-          <image href="composeapp-headphonewidgetmp32x1preview.figma-raster/143.png" x="211" y="64" width="63" height="63"/>
+          <image href="composeapp-headphonewidgetmp32x1preview.figma-raster/98.png" x="211" y="64" width="63" height="63"/>
         </g>
       </g>
     </g>
