@@ -7,6 +7,9 @@ on:
         description: Release tag; empty for a CI build
         type: string
         default: ''
+    secrets:
+      COO_MAVEN_TOKEN:
+        required: false
 
 permissions:
   contents: read

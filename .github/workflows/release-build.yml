@@ -54,6 +54,8 @@ jobs:
   baseline-profiles:
     name: Generate baseline profiles
     uses: ./.github/workflows/baseline-profiles.yml
+    secrets:
+      COO_MAVEN_TOKEN: ${{ secrets.COO_MAVEN_TOKEN }}
     # baseline-profiles.yml declares an open-pr job needing write scopes; GitHub Actions validates
     # reusable workflow permissions statically even though open-pr is skipped on workflow_call.
     permissions:
@@ -328,6 +330,8 @@ jobs:
   desktop:
     name: Build desktop installers
     uses: ./.github/workflows/desktop-package.yml
+    secrets:
+      COO_MAVEN_TOKEN: ${{ secrets.COO_MAVEN_TOKEN }}
     with:
       tag: ${{ github.ref_type == 'tag' && github.ref_name || inputs.tag }}
 

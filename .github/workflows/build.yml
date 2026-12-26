@@ -258,3 +258,5 @@ jobs:
     needs: changes
     if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.desktop != 'false') }}
     uses: ./.github/workflows/desktop-package.yml
+    secrets:
+      COO_MAVEN_TOKEN: ${{ secrets.COO_MAVEN_TOKEN }}
