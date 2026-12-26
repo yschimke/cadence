@@ -5124,6 +5124,1077 @@
       ]
     },
     {
+      "componentId": "composeApp/BrowserHomeWelcomePreview",
+      "images": [
+        {
+          "variant": "ideal",
+          "path": "images/composeapp-browserhomewelcomepreview/ideal__default__expanded.png",
+          "state": "default",
+          "width": 1280,
+          "height": 800,
+          "size": "expanded",
+          "livePreview": "https://preview.coo.ee/cadence/p/composeapp-browserhomewelcomepreview__ideal__default__expanded",
+          "previewId": "ee.schimke.cadence.preview.BrowserPreviewsKt.BrowserHomeWelcomePreview_Browser___window",
+          "previewParams": {
+            "device": "spec:width=1280dp,height=800dp,dpi=160",
+            "widthDp": 1280,
+            "heightDp": 800
+          },
+          "density": 1,
+          "figmaSvg": "https://preview.coo.ee/cadence/render/composeapp-browserhomewelcomepreview__ideal__default__expanded.svg"
+        },
+        {
+          "variant": "ideal",
+          "path": "images/composeapp-browserhomewelcomepreview/ideal__default__dark__compact.png",
+          "state": "default",
+          "width": 800,
+          "height": 1600,
+          "theme": "dark",
+          "size": "compact",
+          "livePreview": "https://preview.coo.ee/cadence/p/composeapp-browserhomewelcomepreview__ideal__default__dark__compact",
+          "previewId": "ee.schimke.cadence.preview.BrowserPreviewsKt.BrowserHomeWelcomePreview_Browser___narrow__dark",
+          "previewParams": {
+            "uiMode": 32,
+            "device": "spec:width=400dp,height=800dp,dpi=320",
+            "widthDp": 400,
+            "heightDp": 800
+          },
+          "density": 2,
+          "figmaSvg": "https://preview.coo.ee/cadence/render/composeapp-browserhomewelcomepreview__ideal__default__dark__compact.svg"
+        }
+      ],
+      "greenlines": [
+        {
+          "kind": "a11y",
+          "severity": "info",
+          "message": "button",
+          "detail": {
+            "role": "button",
+            "bounds": {
+              "x": 876,
+              "y": 12,
+              "width": 40,
+              "height": 40
+            }
+          },
+          "bounds": {
+            "x": 876,
+            "y": 12,
+            "width": 40,
+            "height": 40
+          }
+        },
+        {
+          "kind": "a11y",
+          "severity": "info",
+          "message": "button",
+          "detail": {
+            "role": "button",
+            "bounds": {
+              "x": 924,
+              "y": 12,
+              "width": 40,
+              "height": 40
+            }
+          },
+          "bounds": {
+            "x": 924,
+            "y": 12,
+            "width": 40,
+            "height": 40
+          }
+        },
+        {
+          "kind": "a11y",
+          "severity": "info",
+          "message": "button",
+          "detail": {
+            "role": "button",
+            "bounds": {
+              "x": 972,
+              "y": 12,
+              "width": 40,
+              "height": 40
+            }
+          },
+          "bounds": {
+            "x": 972,
+            "y": 12,
+            "width": 40,
+            "height": 40
+          }
+        }
+      ],
+      "redlines": [
+        {
+          "bounds": {
+            "x": 276,
+            "y": 72,
+            "width": 728,
+            "height": 296
+          },
+          "cornerRadius": 28
+        },
+        {
+          "bounds": {
+            "x": 300,
+            "y": 96,
+            "width": 56,
+            "height": 56
+          },
+          "cornerRadius": 28
+        },
+        {
+          "bounds": {
+            "x": 280,
+            "y": 388,
+            "width": 73,
+            "height": 24
+          },
+          "label": "Start with",
+          "padding": {
+            "start": 4,
+            "top": 0,
+            "end": 4,
+            "bottom": 0
+          }
+        },
+        {
+          "bounds": {
+            "x": 276,
+            "y": 432,
+            "width": 728,
+            "height": 72
+          },
+          "cornerRadius": 20
+        },
+        {
+          "bounds": {
+            "x": 292,
+            "y": 448,
+            "width": 40,
+            "height": 40
+          },
+          "cornerRadius": 20
+        },
+        {
+          "bounds": {
+            "x": 276,
+            "y": 512,
+            "width": 728,
+            "height": 72
+          },
+          "cornerRadius": 20
+        },
+        {
+          "bounds": {
+            "x": 292,
+            "y": 528,
+            "width": 40,
+            "height": 40
+          },
+          "cornerRadius": 20
+        },
+        {
+          "bounds": {
+            "x": 876,
+            "y": 12,
+            "width": 40,
+            "height": 40
+          },
+          "role": "Button",
+          "cornerRadius": 20
+        },
+        {
+          "bounds": {
+            "x": 924,
+            "y": 12,
+            "width": 40,
+            "height": 40
+          },
+          "role": "Button",
+          "cornerRadius": 20
+        },
+        {
+          "bounds": {
+            "x": 972,
+            "y": 12,
+            "width": 40,
+            "height": 40
+          },
+          "role": "Button",
+          "cornerRadius": 20
+        }
+      ],
+      "section": ":composeApp",
+      "group": "Previews",
+      "caption": "Browser — window",
+      "wireframe": "wireframes/composeapp-browserhomewelcomepreview.svg",
+      "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/BrowserPreviews.kt",
+      "sourceModule": ":composeApp",
+      "bodyLine": 27,
+      "sourceDirectory": "composeApp",
+      "sourceFunction": "BrowserHomeWelcomePreview"
+    },
+    {
+      "componentId": "composeApp/BrowserHomeChooseDrivePreview",
+      "images": [
+        {
+          "variant": "ideal",
+          "path": "images/composeapp-browserhomechoosedrivepreview/ideal__default__expanded.png",
+          "state": "default",
+          "width": 1280,
+          "height": 800,
+          "size": "expanded",
+          "livePreview": "https://preview.coo.ee/cadence/p/composeapp-browserhomechoosedrivepreview__ideal__default__expanded",
+          "previewId": "ee.schimke.cadence.preview.BrowserPreviewsKt.BrowserHomeChooseDrivePreview_Browser___window",
+          "previewParams": {
+            "device": "spec:width=1280dp,height=800dp,dpi=160",
+            "widthDp": 1280,
+            "heightDp": 800
+          },
+          "density": 1,
+          "figmaSvg": "https://preview.coo.ee/cadence/render/composeapp-browserhomechoosedrivepreview__ideal__default__expanded.svg"
+        },
+        {
+          "variant": "ideal",
+          "path": "images/composeapp-browserhomechoosedrivepreview/ideal__default__dark__compact.png",
+          "state": "default",
+          "width": 800,
+          "height": 1600,
+          "theme": "dark",
+          "size": "compact",
+          "livePreview": "https://preview.coo.ee/cadence/p/composeapp-browserhomechoosedrivepreview__ideal__default__dark__compact",
+          "previewId": "ee.schimke.cadence.preview.BrowserPreviewsKt.BrowserHomeChooseDrivePreview_Browser___narrow__dark",
+          "previewParams": {
+            "uiMode": 32,
+            "device": "spec:width=400dp,height=800dp,dpi=320",
+            "widthDp": 400,
+            "heightDp": 800
+          },
+          "density": 2,
+          "figmaSvg": "https://preview.coo.ee/cadence/render/composeapp-browserhomechoosedrivepreview__ideal__default__dark__compact.svg"
+        }
+      ],
+      "greenlines": [
+        {
+          "kind": "a11y",
+          "severity": "info",
+          "message": "button",
+          "detail": {
+            "role": "button",
+            "bounds": {
+              "x": 292,
+              "y": 244,
+              "width": 134,
+              "height": 40
+            }
+          },
+          "bounds": {
+            "x": 292,
+            "y": 244,
+            "width": 134,
+            "height": 40
+          }
+        },
+        {
+          "kind": "a11y",
+          "severity": "info",
+          "message": "button",
+          "detail": {
+            "role": "button",
+            "bounds": {
+              "x": 434,
+              "y": 244,
+              "width": 106,
+              "height": 40
+            }
+          },
+          "bounds": {
+            "x": 434,
+            "y": 244,
+            "width": 106,
+            "height": 40
+          }
+        },
+        {
+          "kind": "a11y",
+          "severity": "info",
+          "message": "button",
+          "detail": {
+            "role": "button",
+            "bounds": {
+              "x": 548,
+              "y": 244,
+              "width": 76,
+              "height": 40
+            }
+          },
+          "bounds": {
+            "x": 548,
+            "y": 244,
+            "width": 76,
+            "height": 40
+          }
+        },
+        {
+          "kind": "a11y",
+          "severity": "info",
+          "message": "button",
+          "detail": {
+            "role": "button",
+            "bounds": {
+              "x": 876,
+              "y": 12,
+              "width": 40,
+              "height": 40
+            }
+          },
+          "bounds": {
+            "x": 876,
+            "y": 12,
+            "width": 40,
+            "height": 40
+          }
+        },
+        {
+          "kind": "a11y",
+          "severity": "info",
+          "message": "button",
+          "detail": {
+            "role": "button",
+            "bounds": {
+              "x": 924,
+              "y": 12,
+              "width": 40,
+              "height": 40
+            }
+          },
+          "bounds": {
+            "x": 924,
+            "y": 12,
+            "width": 40,
+            "height": 40
+          }
+        },
+        {
+          "kind": "a11y",
+          "severity": "info",
+          "message": "button",
+          "detail": {
+            "role": "button",
+            "bounds": {
+              "x": 972,
+              "y": 12,
+              "width": 40,
+              "height": 40
+            }
+          },
+          "bounds": {
+            "x": 972,
+            "y": 12,
+            "width": 40,
+            "height": 40
+          }
+        }
+      ],
+      "redlines": [
+        {
+          "bounds": {
+            "x": 276,
+            "y": 72,
+            "width": 728,
+            "height": 232
+          },
+          "cornerRadius": 20
+        },
+        {
+          "bounds": {
+            "x": 276,
+            "y": 72,
+            "width": 728,
+            "height": 232
+          },
+          "cornerRadius": 20
+        },
+        {
+          "bounds": {
+            "x": 292,
+            "y": 244,
+            "width": 134,
+            "height": 40
+          },
+          "role": "Button",
+          "cornerRadius": 20
+        },
+        {
+          "bounds": {
+            "x": 434,
+            "y": 244,
+            "width": 106,
+            "height": 40
+          },
+          "role": "Button",
+          "cornerRadius": 20
+        },
+        {
+          "bounds": {
+            "x": 548,
+            "y": 244,
+            "width": 76,
+            "height": 40
+          },
+          "role": "Button",
+          "cornerRadius": 20
+        },
+        {
+          "bounds": {
+            "x": 276,
+            "y": 320,
+            "width": 728,
+            "height": 275
+          },
+          "cornerRadius": 12
+        },
+        {
+          "bounds": {
+            "x": 276,
+            "y": 320,
+            "width": 728,
+            "height": 56
+          },
+          "padding": {
+            "start": 16,
+            "top": 12,
+            "end": 4,
+            "bottom": 4
+          }
+        },
+        {
+          "bounds": {
+            "x": 300,
+            "y": 377,
+            "width": 680,
+            "height": 72
+          },
+          "padding": {
+            "start": 24,
+            "top": 0,
+            "end": 24,
+            "bottom": 0
+          }
+        },
+        {
+          "bounds": {
+            "x": 292,
+            "y": 393,
+            "width": 40,
+            "height": 40
+          },
+          "cornerRadius": 8
+        },
+        {
+          "bounds": {
+            "x": 348,
+            "y": 426,
+            "width": 640,
+            "height": 23
+          },
+          "padding": {
+            "start": 0,
+            "top": 10,
+            "end": 0,
+            "bottom": 10
+          }
+        },
+        {
+          "bounds": {
+            "x": 300,
+            "y": 450,
+            "width": 680,
+            "height": 72
+          },
+          "padding": {
+            "start": 24,
+            "top": 0,
+            "end": 24,
+            "bottom": 0
+          }
+        },
+        {
+          "bounds": {
+            "x": 292,
+            "y": 466,
+            "width": 40,
+            "height": 40
+          },
+          "cornerRadius": 8
+        },
+        {
+          "bounds": {
+            "x": 348,
+            "y": 499,
+            "width": 640,
+            "height": 23
+          },
+          "padding": {
+            "start": 0,
+            "top": 10,
+            "end": 0,
+            "bottom": 10
+          }
+        },
+        {
+          "bounds": {
+            "x": 300,
+            "y": 523,
+            "width": 680,
+            "height": 72
+          },
+          "padding": {
+            "start": 24,
+            "top": 0,
+            "end": 24,
+            "bottom": 0
+          }
+        },
+        {
+          "bounds": {
+            "x": 292,
+            "y": 539,
+            "width": 40,
+            "height": 40
+          },
+          "cornerRadius": 8
+        },
+        {
+          "bounds": {
+            "x": 876,
+            "y": 12,
+            "width": 40,
+            "height": 40
+          },
+          "role": "Button",
+          "cornerRadius": 20
+        },
+        {
+          "bounds": {
+            "x": 924,
+            "y": 12,
+            "width": 40,
+            "height": 40
+          },
+          "role": "Button",
+          "cornerRadius": 20
+        },
+        {
+          "bounds": {
+            "x": 972,
+            "y": 12,
+            "width": 40,
+            "height": 40
+          },
+          "role": "Button",
+          "cornerRadius": 20
+        }
+      ],
+      "section": ":composeApp",
+      "group": "Previews",
+      "caption": "Browser — window",
+      "wireframe": "wireframes/composeapp-browserhomechoosedrivepreview.svg",
+      "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/BrowserPreviews.kt",
+      "sourceModule": ":composeApp",
+      "bodyLine": 42,
+      "sourceDirectory": "composeApp",
+      "sourceFunction": "BrowserHomeChooseDrivePreview"
+    },
+    {
+      "componentId": "composeApp/BrowserHomeOpenDrivePreview",
+      "images": [
+        {
+          "variant": "ideal",
+          "path": "images/composeapp-browserhomeopendrivepreview/ideal__default__expanded.png",
+          "state": "default",
+          "width": 1280,
+          "height": 800,
+          "size": "expanded",
+          "livePreview": "https://preview.coo.ee/cadence/p/composeapp-browserhomeopendrivepreview__ideal__default__expanded",
+          "previewId": "ee.schimke.cadence.preview.BrowserPreviewsKt.BrowserHomeOpenDrivePreview_Browser___window",
+          "previewParams": {
+            "device": "spec:width=1280dp,height=800dp,dpi=160",
+            "widthDp": 1280,
+            "heightDp": 800
+          },
+          "density": 1,
+          "figmaSvg": "https://preview.coo.ee/cadence/render/composeapp-browserhomeopendrivepreview__ideal__default__expanded.svg"
+        },
+        {
+          "variant": "ideal",
+          "path": "images/composeapp-browserhomeopendrivepreview/ideal__default__dark__compact.png",
+          "state": "default",
+          "width": 800,
+          "height": 1600,
+          "theme": "dark",
+          "size": "compact",
+          "livePreview": "https://preview.coo.ee/cadence/p/composeapp-browserhomeopendrivepreview__ideal__default__dark__compact",
+          "previewId": "ee.schimke.cadence.preview.BrowserPreviewsKt.BrowserHomeOpenDrivePreview_Browser___narrow__dark",
+          "previewParams": {
+            "uiMode": 32,
+            "device": "spec:width=400dp,height=800dp,dpi=320",
+            "widthDp": 400,
+            "heightDp": 800
+          },
+          "density": 2,
+          "figmaSvg": "https://preview.coo.ee/cadence/render/composeapp-browserhomeopendrivepreview__ideal__default__dark__compact.svg"
+        }
+      ],
+      "greenlines": [
+        {
+          "kind": "a11y",
+          "severity": "info",
+          "message": "button",
+          "detail": {
+            "role": "button",
+            "bounds": {
+              "x": 292,
+              "y": 196,
+              "width": 183,
+              "height": 40
+            }
+          },
+          "bounds": {
+            "x": 292,
+            "y": 196,
+            "width": 183,
+            "height": 40
+          }
+        },
+        {
+          "kind": "a11y",
+          "severity": "info",
+          "message": "button",
+          "detail": {
+            "role": "button",
+            "bounds": {
+              "x": 292,
+              "y": 244,
+              "width": 119,
+              "height": 40
+            }
+          },
+          "bounds": {
+            "x": 292,
+            "y": 244,
+            "width": 119,
+            "height": 40
+          }
+        },
+        {
+          "kind": "a11y",
+          "severity": "info",
+          "message": "button",
+          "detail": {
+            "role": "button",
+            "bounds": {
+              "x": 419,
+              "y": 244,
+              "width": 76,
+              "height": 40
+            }
+          },
+          "bounds": {
+            "x": 419,
+            "y": 244,
+            "width": 76,
+            "height": 40
+          }
+        },
+        {
+          "kind": "a11y",
+          "severity": "info",
+          "message": "button",
+          "detail": {
+            "role": "button",
+            "bounds": {
+              "x": 876,
+              "y": 12,
+              "width": 40,
+              "height": 40
+            }
+          },
+          "bounds": {
+            "x": 876,
+            "y": 12,
+            "width": 40,
+            "height": 40
+          }
+        },
+        {
+          "kind": "a11y",
+          "severity": "info",
+          "message": "button",
+          "detail": {
+            "role": "button",
+            "bounds": {
+              "x": 924,
+              "y": 12,
+              "width": 40,
+              "height": 40
+            }
+          },
+          "bounds": {
+            "x": 924,
+            "y": 12,
+            "width": 40,
+            "height": 40
+          }
+        },
+        {
+          "kind": "a11y",
+          "severity": "info",
+          "message": "button",
+          "detail": {
+            "role": "button",
+            "bounds": {
+              "x": 972,
+              "y": 12,
+              "width": 40,
+              "height": 40
+            }
+          },
+          "bounds": {
+            "x": 972,
+            "y": 12,
+            "width": 40,
+            "height": 40
+          }
+        }
+      ],
+      "redlines": [
+        {
+          "bounds": {
+            "x": 276,
+            "y": 72,
+            "width": 728,
+            "height": 232
+          },
+          "cornerRadius": 20
+        },
+        {
+          "bounds": {
+            "x": 276,
+            "y": 72,
+            "width": 728,
+            "height": 232
+          },
+          "cornerRadius": 20
+        },
+        {
+          "bounds": {
+            "x": 292,
+            "y": 196,
+            "width": 183,
+            "height": 40
+          },
+          "role": "Button",
+          "cornerRadius": 20
+        },
+        {
+          "bounds": {
+            "x": 292,
+            "y": 244,
+            "width": 119,
+            "height": 40
+          },
+          "role": "Button",
+          "cornerRadius": 20
+        },
+        {
+          "bounds": {
+            "x": 419,
+            "y": 244,
+            "width": 76,
+            "height": 40
+          },
+          "role": "Button",
+          "cornerRadius": 20
+        },
+        {
+          "bounds": {
+            "x": 276,
+            "y": 320,
+            "width": 728,
+            "height": 275
+          },
+          "cornerRadius": 12
+        },
+        {
+          "bounds": {
+            "x": 276,
+            "y": 320,
+            "width": 728,
+            "height": 56
+          },
+          "padding": {
+            "start": 16,
+            "top": 12,
+            "end": 4,
+            "bottom": 4
+          }
+        },
+        {
+          "bounds": {
+            "x": 300,
+            "y": 377,
+            "width": 680,
+            "height": 72
+          },
+          "padding": {
+            "start": 24,
+            "top": 0,
+            "end": 24,
+            "bottom": 0
+          }
+        },
+        {
+          "bounds": {
+            "x": 292,
+            "y": 393,
+            "width": 40,
+            "height": 40
+          },
+          "cornerRadius": 8
+        },
+        {
+          "bounds": {
+            "x": 348,
+            "y": 426,
+            "width": 640,
+            "height": 23
+          },
+          "padding": {
+            "start": 0,
+            "top": 10,
+            "end": 0,
+            "bottom": 10
+          }
+        },
+        {
+          "bounds": {
+            "x": 300,
+            "y": 450,
+            "width": 680,
+            "height": 72
+          },
+          "padding": {
+            "start": 24,
+            "top": 0,
+            "end": 24,
+            "bottom": 0
+          }
+        },
+        {
+          "bounds": {
+            "x": 292,
+            "y": 466,
+            "width": 40,
+            "height": 40
+          },
+          "cornerRadius": 8
+        },
+        {
+          "bounds": {
+            "x": 348,
+            "y": 499,
+            "width": 640,
+            "height": 23
+          },
+          "padding": {
+            "start": 0,
+            "top": 10,
+            "end": 0,
+            "bottom": 10
+          }
+        },
+        {
+          "bounds": {
+            "x": 300,
+            "y": 523,
+            "width": 680,
+            "height": 72
+          },
+          "padding": {
+            "start": 24,
+            "top": 0,
+            "end": 24,
+            "bottom": 0
+          }
+        },
+        {
+          "bounds": {
+            "x": 292,
+            "y": 539,
+            "width": 40,
+            "height": 40
+          },
+          "cornerRadius": 8
+        },
+        {
+          "bounds": {
+            "x": 876,
+            "y": 12,
+            "width": 40,
+            "height": 40
+          },
+          "role": "Button",
+          "cornerRadius": 20
+        },
+        {
+          "bounds": {
+            "x": 924,
+            "y": 12,
+            "width": 40,
+            "height": 40
+          },
+          "role": "Button",
+          "cornerRadius": 20
+        },
+        {
+          "bounds": {
+            "x": 972,
+            "y": 12,
+            "width": 40,
+            "height": 40
+          },
+          "role": "Button",
+          "cornerRadius": 20
+        }
+      ],
+      "section": ":composeApp",
+      "group": "Previews",
+      "caption": "Browser — window",
+      "wireframe": "wireframes/composeapp-browserhomeopendrivepreview.svg",
+      "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/BrowserPreviews.kt",
+      "sourceModule": ":composeApp",
+      "bodyLine": 58,
+      "sourceDirectory": "composeApp",
+      "sourceFunction": "BrowserHomeOpenDrivePreview"
+    },
+    {
+      "componentId": "composeApp/BrowserStoragePreview",
+      "images": [
+        {
+          "variant": "ideal",
+          "path": "images/composeapp-browserstoragepreview/ideal__default__expanded.png",
+          "state": "default",
+          "width": 1280,
+          "height": 800,
+          "size": "expanded",
+          "livePreview": "https://preview.coo.ee/cadence/p/composeapp-browserstoragepreview__ideal__default__expanded",
+          "previewId": "ee.schimke.cadence.preview.BrowserPreviewsKt.BrowserStoragePreview_Browser___window",
+          "previewParams": {
+            "device": "spec:width=1280dp,height=800dp,dpi=160",
+            "widthDp": 1280,
+            "heightDp": 800
+          },
+          "density": 1,
+          "figmaSvg": "https://preview.coo.ee/cadence/render/composeapp-browserstoragepreview__ideal__default__expanded.svg"
+        },
+        {
+          "variant": "ideal",
+          "path": "images/composeapp-browserstoragepreview/ideal__default__dark__compact.png",
+          "state": "default",
+          "width": 800,
+          "height": 1600,
+          "theme": "dark",
+          "size": "compact",
+          "livePreview": "https://preview.coo.ee/cadence/p/composeapp-browserstoragepreview__ideal__default__dark__compact",
+          "previewId": "ee.schimke.cadence.preview.BrowserPreviewsKt.BrowserStoragePreview_Browser___narrow__dark",
+          "previewParams": {
+            "uiMode": 32,
+            "device": "spec:width=400dp,height=800dp,dpi=320",
+            "widthDp": 400,
+            "heightDp": 800
+          },
+          "density": 2,
+          "figmaSvg": "https://preview.coo.ee/cadence/render/composeapp-browserstoragepreview__ideal__default__dark__compact.svg"
+        }
+      ],
+      "greenlines": [
+        {
+          "kind": "a11y",
+          "severity": "info",
+          "message": "button",
+          "detail": {
+            "role": "button",
+            "bounds": {
+              "x": 276,
+              "y": 132,
+              "width": 154,
+              "height": 40
+            }
+          },
+          "bounds": {
+            "x": 276,
+            "y": 132,
+            "width": 154,
+            "height": 40
+          }
+        },
+        {
+          "kind": "a11y",
+          "severity": "info",
+          "message": "button",
+          "detail": {
+            "role": "button",
+            "bounds": {
+              "x": 276,
+              "y": 280,
+              "width": 132,
+              "height": 40
+            }
+          },
+          "bounds": {
+            "x": 276,
+            "y": 280,
+            "width": 132,
+            "height": 40
+          }
+        }
+      ],
+      "redlines": [
+        {
+          "bounds": {
+            "x": 276,
+            "y": 132,
+            "width": 154,
+            "height": 40
+          },
+          "role": "Button",
+          "cornerRadius": 20
+        },
+        {
+          "bounds": {
+            "x": 276,
+            "y": 280,
+            "width": 132,
+            "height": 40
+          },
+          "role": "Button",
+          "cornerRadius": 20
+        }
+      ],
+      "section": ":composeApp",
+      "group": "Previews",
+      "caption": "Browser — window",
+      "wireframe": "wireframes/composeapp-browserstoragepreview.svg",
+      "sourceFile": "src/main/kotlin/ee/schimke/cadence/preview/BrowserPreviews.kt",
+      "sourceModule": ":composeApp",
+      "bodyLine": 74,
+      "sourceDirectory": "composeApp",
+      "sourceFunction": "BrowserStoragePreview"
+    },
+    {
       "componentId": "composeApp/HeadphoneAssociationPreview",
       "images": [
         {
@@ -18176,7 +19247,7 @@
     "ee.schimke.cadence (CadenceTheme)"
   ],
   "renderer": "compose-preview 2.113.1",
-  "generatedAt": "2026-12-26T12:04:15.923Z",
+  "generatedAt": "2026-12-26T12:55:07.082Z",
   "failures": [
     {
       "id": "render-failed--googleoauthactivity--activity-googleoauthactivity",
@@ -18248,7 +19319,7 @@
   "componentsFile": "components.json",
   "source": {
     "repo": "yschimke/cadence",
-    "ref": "6aff71a10fc81643e4efef87ee116a81d25f8f28",
+    "ref": "1177c0561cadee60a135286bb053e6d5abfc01c2",
     "module": ""
   }
 }

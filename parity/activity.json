@@ -1,11 +1,19 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-26T12:04:20.064Z",
+  "generatedAt": "2026-12-26T12:55:11.227Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "1177c0561cadee60a135286bb053e6d5abfc01c2",
+        "subject": "fix(web): make syncing, navigation and notices work in the browser app (#870)",
+        "at": "2026-12-26T12:17:25Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "6aff71a10fc81643e4efef87ee116a81d25f8f28",
         "subject": "feat(desktop): open Cadence when the headphones connect (#869)",
@@ -474,14 +482,6 @@
         "sha": "5dc0dc2928149f71dbe6dbec9a4f5162066f75eb",
         "subject": "perf: declare release-only perceptible and background memory budgets (#807)",
         "at": "2026-12-08T08:02:45Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "8f3bde9a354588b591e68a9f7580ea934753b1a8",
-        "subject": "perf: trim UI caches under Android 18 soft limits, tighten playback service, and adopt SDK 37.2 memory APIs (#805)",
-        "at": "2026-12-07T22:07:21Z",
         "author": "Yuri Schimke",
         "previewIds": [],
         "components": []
