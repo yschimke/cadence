@@ -1,11 +1,27 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-25T14:54:08.413Z",
+  "generatedAt": "2026-12-26T08:49:23.642Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "30a3152ba0eb9f4c1442be6a10c4928e24182530",
+        "subject": "feat(web): keep Cadence's Wasmo server code in this repository (#862)",
+        "at": "2026-12-26T07:52:29Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "049cc84cf1ebd0fb5a799892a866b0021ee200be",
+        "subject": "test: move the Robolectric tests to TestBalloon 1.2.2-Beta1 (#861)",
+        "at": "2026-12-26T07:46:50Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "08260c0a259534d7a741be858215428150c35e4a",
         "subject": "test: move the plain tests to TestBalloon (#860)",
@@ -467,22 +483,6 @@
         "subject": "chore(deps): update yschimke/android-simulator action to v0.36.0 (#801)",
         "at": "2026-12-07T09:08:48Z",
         "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "6c46233de58017e3f19d7c72dbb9cb0f5349a2db",
-        "subject": "feat: carry Download straight through to processing (#798)",
-        "at": "2026-12-07T07:36:31Z",
-        "author": "Yuri Schimke",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "6855854b5c220349889ce813ec1be40ff9d4cd24",
-        "subject": "chore(main): release 0.1.43 (#766)",
-        "at": "2026-12-07T06:37:36Z",
-        "author": "github-actions[bot]",
         "previewIds": [],
         "components": []
       }
