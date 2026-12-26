@@ -65,6 +65,7 @@ Open **Podcast sync** on the home screen to import public RSS or a selected-epis
 2. Open **Devices**. Desktop discovers USB descriptors using usb4java/libusb. In the browser, **Connect USB** opens the browser's device permission chooser for `05e3:0761`; cancellation and unplugging update connection status.
 3. Choose **Manage New Device** and select the mounted volume. Directory selection is a separate permission from USB discovery: the app cannot infer a mount path from a USB descriptor.
 4. In **Manage sync**, add a source directory, create a profile, and select the registered target device. Refresh the profile to stage its files, then start sync. Existing files with matching paths are replaced; unrelated files remain. Sources with duplicate relative names in one profile are rejected.
+5. Before unplugging, press **Eject USB** in **Devices**, or on the Library card once the headphones are in sync. On desktop it shows only while a saved folder is on a mounted USB drive. Linux needs `udisksctl` (udisks2).
 
 The observed device is USB mass storage (class `0x08`, SCSI transparent, Bulk-Only Transport), with no vendor USB control interface. WebUSB **cannot claim this protected interface**. The browser therefore uses WebUSB for discovery and status, and the File System Access directory picker for actual audio copies. It does not implement a fictitious RCSP-over-USB transport or raw block writes. See [platform capabilities and dependency audit](docs/multiplatform.md) and [device research](research/usb.md).
 

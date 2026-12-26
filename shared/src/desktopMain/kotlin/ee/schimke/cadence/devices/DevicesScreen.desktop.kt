@@ -42,4 +42,42 @@ actual fun rememberOpenInFilesApp(): ((Path) -> Boolean)? =
     { path -> runCatching { java.awt.Desktop.getDesktop().open(path.toFile()) }.isSuccess }
   else null
 
-@Composable actual fun rememberEjectUsb(): (() -> Boolean)? = null
+private val usbEjector = UsbEjector()
+
+/**
+ * Ejects the drive itself. Offered only while one of [paths] is on a mounted USB drive, so it goes
+ * away once the drive is ejected, even though the headphones may stay plugged in to charge.
+ */
+@Composable
+actual fun rememberEjectUsb(
+  paths: List<String>,
+  onMessage: (String) -> Unit,
+): (() -> Boolean)? {
+  val scope = rememberCoroutineScope()
+  val message by rememberUpdatedState(onMessage)
+  var volume by remember { mutableStateOf<UsbVolume?>(null) }
+  var ejecting by remember { mutableStateOf(false) }
+  LaunchedEffect(paths) {
+    while (true) {
+      volume = withContext(Dispatchers.IO) { runCatching { usbEjector.find(paths) }.getOrNull() }
+      delay(2_000)
+    }
+  }
+  val current = volume ?: return null
+  return {
+    if (!ejecting) {
+      ejecting = true
+      scope.launch {
+        try {
+          message("Ejecting ${current.name}… Don't unplug it yet.")
+          val result = withContext(Dispatchers.IO) { usbEjector.eject(current) }
+          volume = withContext(Dispatchers.IO) { usbEjector.find(paths) }
+          message(result)
+        } finally {
+          ejecting = false
+        }
+      }
+    }
+    true
+  }
+}

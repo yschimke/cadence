@@ -108,6 +108,7 @@ import ee.schimke.cadence.datastore.proto.SourceKind
 import ee.schimke.cadence.datastore.proto.SyncSource
 import ee.schimke.cadence.devices.rememberEjectUsb
 import ee.schimke.cadence.devices.rememberFileExplorerOpenLauncher
+import ee.schimke.cadence.devices.showLatest
 import ee.schimke.cadence.podcasts.Episode
 import ee.schimke.cadence.podcasts.EpisodeDetails
 import ee.schimke.cadence.podcasts.KeepPodcastScreenAwake
@@ -259,7 +260,10 @@ fun HomeScreen(
     attachedDeviceId = state.attachedDevice?.id,
     onResult = ::showSyncResult,
   )
-  val ejectUsb = rememberEjectUsb()
+  val ejectUsb =
+    rememberEjectUsb(listOf(podcastState.target)) { message ->
+      scope.launch { snackbar.showLatest(message) }
+    }
   HomeContent(
     state = state,
     podcasts = podcastState,
