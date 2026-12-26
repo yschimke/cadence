@@ -228,6 +228,9 @@ this choice existed split by time when a part length was set.
 4. Connect the headphones, let the OS mount the storage volume, and choose
    **Copy to headphones**. The first time, pick the volume root, not an
    existing music folder.
+   After that, connected headphones sync by themselves: when you plug them in,
+   and each time **Download** or **Process now** finishes while they stay plugged
+   in. Desktop treats them as connected while the chosen storage is mounted.
 
 A 60-minute episode at 30 minutes produces `[0,30)` and `[30,60)` sections. With
 five-minute chunks, each side is subdivided. Irregular boundaries and short tails
@@ -265,8 +268,8 @@ On Android, overnight preparation is enabled by default. WorkManager attempts it
 around 2am while the phone is charging and on an unmetered network; Android can
 defer it, and attempts outside midnight–7am are skipped. The podcast screen can
 disable this or start preparation immediately. A notification is shown during
-background work. USB copying still requires a mounted destination and a manual
-action. Desktop and browser preparation remains foreground/manual. Browser requests omit ambient cookies and reject
+background work. USB copying still requires a mounted destination and Cadence
+open. Desktop and browser preparation remains foreground/manual. Browser requests omit ambient cookies and reject
 redirects; feeds or enclosures that depend on redirects need a direct HTTPS URL
 or preparation on desktop/Android. Native media downloads follow at most five
 HTTPS redirects without account headers. Downloads reject empty/non-audio content

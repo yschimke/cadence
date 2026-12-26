@@ -22,12 +22,14 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
@@ -40,8 +42,12 @@ import ee.schimke.cadence.developer.DeveloperMode
 import ee.schimke.cadence.developer.DeveloperModeViewModel
 import ee.schimke.cadence.developer.LocalDeveloperMode
 import ee.schimke.cadence.devices.DevicesScreen
+import ee.schimke.cadence.devices.rememberFileExplorerOpenLauncher
 import ee.schimke.cadence.files.DeviceFilesScreen
 import ee.schimke.cadence.home.HomeScreen
+import ee.schimke.cadence.home.SyncConnectedHeadphones
+import ee.schimke.cadence.home.rememberHeadphoneConnection
+import ee.schimke.cadence.home.showSyncResult
 import ee.schimke.cadence.platform.Analytics
 import ee.schimke.cadence.podcasts.*
 import ee.schimke.cadence.settings.AppSettings
@@ -50,6 +56,7 @@ import ee.schimke.cadence.settings.LocalAppSettings
 import ee.schimke.cadence.settings.SettingsScreen
 import ee.schimke.cadence.sync.FileSyncScreen
 import ee.schimke.cadence.sync.ManageSyncScreen
+import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 
 @Composable
@@ -109,8 +116,21 @@ private fun AppContent(desktopNavigation: DesktopNavigation?) {
     navController.navigateDesktopSection(section)
   }
   val podcasts = rememberPodcastController()
+  val scope = rememberCoroutineScope()
   val podcastState by podcasts.state.collectAsStateWithLifecycle()
   if (podcastState.target.isNotBlank()) AutomaticallyMatchHeadphones(podcastState.target)
+  // Shown by Home and Episodes, the screens that sync.
+  val syncSnackbar = remember { SnackbarHostState() }
+  val chooseHeadphoneStorage = rememberFileExplorerOpenLauncher { _, path ->
+    scope.launch {
+      if (!podcasts.run { setTarget(path.toString()) })
+        syncSnackbar.showSnackbar(podcasts.status.value)
+    }
+  }
+  val headphoneConnection = rememberHeadphoneConnection(podcasts)
+  SyncConnectedHeadphones(podcasts, headphoneConnection) { ok ->
+    syncSnackbar.showSyncResult(podcasts, ok, chooseHeadphoneStorage)
+  }
 
   val entry by navController.currentBackStackEntryAsState()
   val motionScheme = MaterialTheme.motionScheme
@@ -165,6 +185,8 @@ private fun AppContent(desktopNavigation: DesktopNavigation?) {
         composable<Home> {
           HomeScreen(
             podcasts = podcasts,
+            headphonesConnected = headphoneConnection != null,
+            snackbar = syncSnackbar,
             modifier = Modifier.background(MaterialTheme.colorScheme.background).fillMaxSize(),
             onAddPodcasts = { navController.navigate(AddPodcasts) },
             onOpenPodcasts = { navController.navigate(Podcasts) },
@@ -176,7 +198,11 @@ private fun AppContent(desktopNavigation: DesktopNavigation?) {
           )
         }
         composable<Podcasts> {
-          PodcastScreen(podcasts, onChangeSource = { navController.navigate(AddPodcasts) })
+          PodcastScreen(
+            podcasts,
+            onChangeSource = { navController.navigate(AddPodcasts) },
+            snackbar = syncSnackbar,
+          )
         }
         composable<CloudSync> { CloudSyncScreen(podcasts) }
         composable<AddPodcasts> {

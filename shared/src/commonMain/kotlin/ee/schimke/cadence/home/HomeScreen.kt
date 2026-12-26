@@ -72,7 +72,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -81,7 +80,6 @@ import androidx.compose.material3.TooltipBox
 import androidx.compose.material3.TooltipDefaults
 import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -138,7 +136,6 @@ import ee.schimke.cadence.sync.SourceSuggestion
 import ee.schimke.cadence.sync.formatLastRefreshed
 import ee.schimke.cadence.sync.rememberDirectorySourceLauncher
 import kotlinx.coroutines.async
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /** Everything the home screen can ask for; defaults keep previews short. */
@@ -179,6 +176,10 @@ fun HomeScreen(
   onBluetoothControls: () -> Unit,
   onManageSources: () -> Unit,
   onFileExplorer: () -> Unit,
+  /** Whether the headphones are plugged in, from [rememberHeadphoneConnection]. */
+  headphonesConnected: Boolean,
+  /** Shared with the app, which reports automatic copies on it. */
+  snackbar: SnackbarHostState,
   modifier: Modifier = Modifier,
   onSettings: () -> Unit = {},
 ) {
@@ -198,7 +199,6 @@ fun HomeScreen(
   val rawPodcastPlayer = rememberPodcastPlayer(podcasts, state.bluetooth.mediaAccessGranted)
   KeepPodcastScreenAwake(podcastBusy && !podcastWork.active)
   val podcastsLoaded by podcasts.loaded.collectAsStateWithLifecycle()
-  val snackbar = remember { SnackbarHostState() }
   val scope = rememberCoroutineScope()
   val podcastPlayer =
     rawPodcastPlayer.copy(
@@ -241,24 +241,6 @@ fun HomeScreen(
   val chooseHeadphoneStorage = rememberFileExplorerOpenLauncher { _, path ->
     podcastAction { setTarget(path.toString()) }
   }
-  /** A copy that failed because the saved storage is gone offers to choose it again. */
-  suspend fun showSyncResult(ok: Boolean) {
-    val message = podcasts.status.value
-    if (!ok && needsStorageChoice(message)) {
-      if (
-        snackbar.showSnackbar(message, actionLabel = "Choose storage", withDismissAction = true) ==
-          SnackbarResult.ActionPerformed
-      )
-        chooseHeadphoneStorage()
-    } else snackbar.showSnackbar(message)
-  }
-  CopyWhenHeadphonesConnect(
-    podcasts = podcasts,
-    step =
-      headphoneSyncStep(podcastState, state.sources.isNotEmpty(), state.attachedDevice != null),
-    attachedDeviceId = state.attachedDevice?.id,
-    onResult = ::showSyncResult,
-  )
   val ejectUsb = rememberEjectUsb()
   HomeContent(
     state = state,
@@ -269,6 +251,7 @@ fun HomeScreen(
     podcastBusy = podcastBusy,
     podcastWork = podcastWork,
     podcastPlayer = podcastPlayer,
+    headphonesConnected = headphonesConnected,
     loading = !state.loaded || !podcastsLoaded,
     suggestions = suggestions,
     snackbar = snackbar,
@@ -288,7 +271,7 @@ fun HomeScreen(
           scope.launch {
             val ok = podcasts.run { copyToDevice() }
             // Successes show up in the sync card itself.
-            if (!ok) showSyncResult(ok)
+            if (!ok) snackbar.showSyncResult(podcasts, ok, chooseHeadphoneStorage)
           }
         },
         onPreparePodcasts = podcastWork.process,
@@ -316,52 +299,6 @@ fun HomeScreen(
 }
 
 /**
- * The daily routine: plugging in prepared headphones copies to them without another tap. Runs once
- * per connection, and only when the copy is clearly the next step (set up, prepared, not yet
- * copied).
- */
-@Composable
-private fun CopyWhenHeadphonesConnect(
-  podcasts: PodcastController,
-  step: HeadphoneSyncStep,
-  attachedDeviceId: Int?,
-  onResult: suspend (ok: Boolean) -> Unit,
-) {
-  // Outlives the effect: the copy itself changes the step, which would otherwise cancel it.
-  val scope = rememberCoroutineScope()
-  // Saved only once an attempt finishes, so leaving Home mid-copy (which cancels it) retries on
-  // return instead of skipping this connection.
-  var handledFor by rememberSaveable { mutableStateOf<Int?>(null) }
-  var attempting by remember { mutableStateOf(false) }
-  val copyNow = shouldCopyOnConnect(step)
-  LaunchedEffect(attachedDeviceId, copyNow) {
-    if (attachedDeviceId == null) {
-      handledFor = null
-      return@LaunchedEffect
-    }
-    if (!copyNow || handledFor == attachedDeviceId || attempting) return@LaunchedEffect
-    attempting = true
-    scope.launch {
-      var ok = false
-      try {
-        // The volume mounts a moment after the USB device appears, so retry briefly.
-        for (wait in listOf(1_000L, 2_000L, 4_000L, 8_000L)) {
-          delay(wait)
-          ok = podcasts.run { copyToDevice() }
-          if (ok) break
-        }
-        handledFor = attachedDeviceId
-      } finally {
-        attempting = false
-      }
-      // After clearing the guard: a result with an action waits for the user, and a reconnect
-      // meanwhile must still copy.
-      onResult(ok)
-    }
-  }
-}
-
-/**
  * The library: what each source currently holds, newest source last. With no sources it shows a
  * short welcome that only offers ways to add one, and gets out of the way once anything is added.
  */
@@ -377,6 +314,7 @@ fun HomeContent(
   podcastBusy: Boolean = false,
   podcastWork: PodcastWorkUi = PodcastWorkUi(),
   podcastPlayer: PodcastPlayerUi = PodcastPlayerUi(),
+  headphonesConnected: Boolean = state.attachedDevice != null,
   loading: Boolean = false,
   suggestions: List<SourceSuggestion> = emptyList(),
   snackbar: SnackbarHostState = remember { SnackbarHostState() },
@@ -412,7 +350,15 @@ fun HomeContent(
       // One card says where things stand (headphones, this phone, the source) and what to do
       // next, so the episodes themselves start high on the screen; playback follows it.
       item(key = "status") {
-        StatusSection(state, podcasts, canRefreshPodcasts, podcastBusy, podcastWork, actions) {
+        StatusSection(
+          state,
+          headphonesConnected,
+          podcasts,
+          canRefreshPodcasts,
+          podcastBusy,
+          podcastWork,
+          actions,
+        ) {
           adding = true
         }
       }
@@ -557,6 +503,7 @@ private fun SectionTitle(title: String, action: (@Composable () -> Unit)? = null
 @Composable
 private fun StatusSection(
   state: HomeViewModel.UiState,
+  pluggedIn: Boolean,
   podcasts: LocalPodcastState,
   canRefresh: Boolean,
   podcastBusy: Boolean,
@@ -565,7 +512,6 @@ private fun StatusSection(
   onConnectSource: () -> Unit,
 ) {
   val device = state.bluetooth.connectedDevice
-  val pluggedIn = state.attachedDevice != null
   val step = headphoneSyncStep(podcasts, state.sources.isNotEmpty(), pluggedIn)
   // Downloads and processing report through [podcastWork]; otherwise, busy means a copy.
   val copying = podcastBusy && !podcastWork.active

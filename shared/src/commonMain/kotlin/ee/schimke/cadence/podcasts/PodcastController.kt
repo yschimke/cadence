@@ -10,6 +10,7 @@ import kotlin.time.TimeSource
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -98,6 +99,12 @@ interface PodcastPlatform {
   fun reportFailure(error: Throwable) {}
 
   suspend fun readDeviceManifest(target: String): DeviceManifest? = null
+
+  /**
+   * Whether the chosen headphone storage at [target] is mounted, as it changes. Null where the
+   * platform can't tell, so the attached USB devices have to.
+   */
+  fun storageConnected(target: String): Flow<Boolean>? = null
 
   /** How to safely disconnect the headphone storage once a copy finishes. */
   val ejectHint: String
