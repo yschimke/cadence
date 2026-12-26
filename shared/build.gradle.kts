@@ -142,7 +142,7 @@ metro {
   reportsDestination.set(layout.buildDirectory.dir("metro/reports"))
 }
 
-val appVersion = "1.1.0" // x-release-please-version
+val appVersion = "1.2.0" // x-release-please-version
 
 // The page carries its version, for Settings and the Wasmo build's update notice.
 tasks.named<ProcessResources>("wasmJsProcessResources") {
