@@ -47,9 +47,10 @@ credentials, which the owner-only `www/` would answer with 404. There is no serv
 
 ## Sharing settings across browsers
 
-There is no `app.wasm`. On a Wasmo that enables its per-install services for this install name
-(the fork's `WASMO_SERVICE_APPS` allow-list, as for Terrazzo), the owner's settings follow them
-to every browser they open Cadence in. The `.wasmo` build's `app.html` loads
+There is no `app.wasm`, because no Wasmo runs one yet. Cadence's server side is
+[`wasmo-backend/`](../wasmo-backend/README.md), which the yschimke/wasmo fork compiles into its server for
+the install named `cadence` when its `WASMO_SERVICE_APPS` lists it. There, the owner's settings follow
+them to every browser they open Cadence in. The `.wasmo` build's `app.html` loads
 `shared/wasmo/cadence-backend.js` in place of `cadence.js`:
 
 1. It probes `/api/wasmo/v1/capabilities` (one longer retry if the Wasmo doesn't answer).
@@ -80,8 +81,7 @@ podcast library larger than that stays in the browser, with a notice.
 Pocket Casts' private API answers cross-origin requests only from `https://pocketcasts.com`, so
 the browser can't call it (see [podcast-sync.md](podcast-sync.md#pocket-casts-private-web-player-api)).
 A Wasmo that advertises `pocketCasts: true` signs in for the owner and makes Cadence's read calls
-itself: the fork's private
-[Pocket Casts service](https://github.com/yschimke/wasmo/blob/deploy/apps/services/POCKET-CASTS.md)
+itself: the [Pocket Casts part](wasmo-pocket-casts.md) of that server side
 keeps the refresh token sealed with the same keys as Home Assistant sessions, never stores the
 password, and forwards only Up Next, In progress, playlists and single episodes, to
 `api.pocketcasts.com` only. The script exposes it as `globalThis.cadencePocketCasts`, and the
@@ -111,8 +111,8 @@ choice.
    `https://github.com/yschimke/cadence/releases/latest/download/cadence.wasmo`.
    To host it yourself instead, serve `shared/build/wasmo/cadence.wasmo` from any HTTPS URL Wasmo
    can reach.
-2. In Wasmo, choose **Install App**, paste the URL, and name it `cadence` (or whichever name the
-   operator lists in `WASMO_SERVICE_APPS`; other names work but keep settings in the browser).
+2. In Wasmo, choose **Install App**, paste the URL, and name it `cadence` (other names
+   work, but without the Pocket Casts sign-in, and usually keep settings in the browser).
 3. Open it from the launcher, or `https://cadence-<computer>.wasmo.com/`.
 
 The **Wasmo server**, not your browser, fetches the URL, so it must be reachable from wherever
