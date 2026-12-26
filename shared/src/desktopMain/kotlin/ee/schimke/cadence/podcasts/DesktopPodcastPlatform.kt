@@ -318,18 +318,21 @@ open class DesktopPodcastPlatform(root: File) : FilePodcastPlatform(root) {
 }
 
 /**
- * Whether [target] is there to copy to: a mounted volume, or a folder Cadence has copied into
- * before. A mount point left behind after unplugging is an empty folder on the computer's own disk,
- * so existing isn't enough.
+ * Whether [target] is there to copy to: the root of a mounted volume, or a folder Cadence has
+ * copied into before. A mount point left behind after unplugging is an empty folder on the same
+ * filesystem as its parent, so existing isn't enough.
  */
 internal fun isHeadphoneStorageMounted(
   target: File,
-  home: File = File(System.getProperty("user.home")),
+  fileStore: (java.nio.file.Path) -> Any = Files::getFileStore,
 ): Boolean =
   try {
     target.isDirectory &&
       (File(target, "Cadence/.cadence-owner").isFile ||
-        Files.getFileStore(target.toPath()) != Files.getFileStore(home.toPath()))
+        target.toPath().toRealPath().let { path ->
+          // A Windows drive has no parent: it is only there while mounted.
+          path.parent == null || fileStore(path) != fileStore(path.parent)
+        })
   } catch (_: java.io.IOException) {
     false
   }
