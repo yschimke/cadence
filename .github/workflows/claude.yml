@@ -50,6 +50,7 @@ jobs:
       actions: read
     steps:
       # Maven Central answers runners with HTTP 429 under load; Google's mirror doesn't.
+      # gradle-central-mirror: allow-unauthenticated
       - uses: yschimke/renovate-config/.github/actions/gradle-central-mirror@main # zizmor: ignore[unpinned-uses]
       - uses: actions/checkout@v7.0.1
         with:
