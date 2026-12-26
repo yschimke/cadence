@@ -143,12 +143,13 @@ jobs:
           --stacktrace
 
       # Gradle stays green when it finds no tests, or only some of them: see the script's header.
-      # The multiplatform job tests the modules this one leaves out.
+      # The multiplatform job tests desktopApp and shared; wasmo-backend is a build of its own, tested by
+      # wasmo-backend.yml.
       - name: Check that every test suite ran
         if: env.RUN_ANDROID == 'true'
         run: |
           python3 scripts/test-assert-suites-ran.py
-          python3 scripts/assert-suites-ran.py --all-modules-except desktopApp,shared
+          python3 scripts/assert-suites-ran.py --all-modules-except desktopApp,shared,wasmo-backend
 
       - name: Upload test reports
         if: always() && env.RUN_ANDROID == 'true'
@@ -224,7 +225,7 @@ jobs:
       - name: Build desktop and browser; test desktop runtime and shared storage
         run: ./gradlew :desktopApp:jvmJar :desktopApp:jvmTest :shared:desktopTest :shared:wasmJsBrowserDistribution --stacktrace
       - name: Check that every test suite ran
-        run: python3 scripts/assert-suites-ran.py
+        run: python3 scripts/assert-suites-ran.py --modules desktopApp,shared
       - name: Test browser USB and filesystem adapter
         run: node --test tests/browser-platform.test.cjs tests/pocketcasts-browser-export.test.cjs
       - name: Test cloud metadata isolation and revision conflicts
