@@ -1,11 +1,19 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-26T14:34:39.067Z",
+  "generatedAt": "2026-12-27T08:38:14.154Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "806b59be9e2c4e0660f1dced63f6bbdc93175463",
+        "subject": "perf: refresh phone and Wear baseline profiles (#873)",
+        "at": "2026-12-27T08:23:28Z",
+        "author": "github-actions[bot]",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "6f85ea6899f00a9740e72351abc0414cdecea034",
         "subject": "chore(main): release 1.2.0 (#863)",
@@ -475,14 +483,6 @@
         "subject": "chore(deps): update yschimke/compose-ai-tools action to v2.109.2 (#814)",
         "at": "2026-12-08T21:00:32Z",
         "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "8087b122f4c74d928bf9cde4c6fb28c533121926",
-        "subject": "fix: reset over-budget backoff after quiet period even with pending hits (#811)",
-        "at": "2026-12-08T09:11:42Z",
-        "author": "Yuri Schimke",
         "previewIds": [],
         "components": []
       }
