@@ -25,6 +25,15 @@
   its tests in `class FooTestContent : RobolectricTestSuiteContent({ … })`.
   Read the application inside a test (it is new for each), and don't read
   file-level values while registering tests: keep those in an `object`.
+- **Fix the kind of fault, not the one case.** A bug fix looks for the same fault elsewhere
+  before the PR opens: other screens and widgets, the watch and desktop
+  apps, the other Compose targets.
+  The PR's "Siblings" section (`.github/pull_request_template.md`) gives the command that lists
+  them and says what became of each: fixed here, an issue number, or why it is not the same
+  fault. It also names the check that fails for the next one. Fix the ones that share the cause
+  and file the rest. An agent opening a PR through the API gets no template, so it copies the
+  headings itself. A reviewer writes their own search for the same question rather than running
+  the PR's command, which is text its author wrote.
 - Keep PR titles in conventional-commits form
   (`feat:`, `fix:`, `chore:`, `build:`, `ci:`, `docs:`, …); enforced
   by `.github/workflows/pr-title.yml` and consumed by release-please.
