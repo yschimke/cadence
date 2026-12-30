@@ -23,7 +23,7 @@
     "renderBasename": "resources/drawable/ic_launcher_monochrome_xhdpi.png",
     "resourceId": "drawable/ic_launcher_monochrome",
     "resourceType": "VECTOR",
-    "sha256": "dfd8f963b0cc3d1092f6f0bd1a474a952773144b39e7210700ba8b31361df27b",
+    "sha256": "28d110530c87dfa667e628d7e727a1682161c85d7e57b2cd677ba6a5515e4ab0",
     "shape": null
   },
   "composeApp::mipmap/ic_launcher::renders/resources/mipmap/ic_launcher_xhdpi_LEGACY.png": {
@@ -50,7 +50,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_xhdpi_SHAPE_circle_themed-dark.png",
     "resourceId": "mipmap/ic_launcher",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "1f26e6ddd23223a33edb297078e10360057b18aebecd59c22abd5ec177c1eda3",
+    "sha256": "61a74b21868163268aa08030217862b25e3a208830b369e15f7678177f98a8be",
     "shape": "CIRCLE"
   },
   "composeApp::mipmap/ic_launcher::renders/resources/mipmap/ic_launcher_xhdpi_SHAPE_circle_themed-light.png": {
@@ -59,7 +59,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_xhdpi_SHAPE_circle_themed-light.png",
     "resourceId": "mipmap/ic_launcher",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "402d9102f618f51394803086a97cffa6a1b4c10749c7e26ff3eb2090802771ff",
+    "sha256": "dd55cd4cab002777dc81c605da2e9028270e71a95c581392394570476b8ca85c",
     "shape": "CIRCLE"
   },
   "composeApp::mipmap/ic_launcher::renders/resources/mipmap/ic_launcher_xhdpi_SHAPE_rounded_square.png": {
@@ -77,7 +77,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_xhdpi_SHAPE_rounded_square_themed-dark.png",
     "resourceId": "mipmap/ic_launcher",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "9b6072c9c57fa38e0cab16e269022c258bb423694ce9a213f5ba6789cbb39f8d",
+    "sha256": "ba47daa02b09c448614b19d9279f8293030eaeb682f082c4ea01ccad95caeb66",
     "shape": "ROUNDED_SQUARE"
   },
   "composeApp::mipmap/ic_launcher::renders/resources/mipmap/ic_launcher_xhdpi_SHAPE_rounded_square_themed-light.png": {
@@ -86,7 +86,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_xhdpi_SHAPE_rounded_square_themed-light.png",
     "resourceId": "mipmap/ic_launcher",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "e21b28dceb84a8ba4ace60ae9f33fa0bdd8fdfb323d6807d9359db477e9e5fbe",
+    "sha256": "de3bc39eb093a336c3fb0a0d43aa564815ba88988c3f7844d0472d943846c08c",
     "shape": "ROUNDED_SQUARE"
   },
   "composeApp::mipmap/ic_launcher::renders/resources/mipmap/ic_launcher_xhdpi_SHAPE_square.png": {
@@ -104,7 +104,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_xhdpi_SHAPE_square_themed-dark.png",
     "resourceId": "mipmap/ic_launcher",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "15b67da95d3cb4f928293189a42488822c9c136097c5f3d1cd0754b70afb5d2b",
+    "sha256": "61747bb66a2d7b82201ae81480309c9fb9f7e1f8224bd6e0c63db5dee89cba64",
     "shape": "SQUARE"
   },
   "composeApp::mipmap/ic_launcher::renders/resources/mipmap/ic_launcher_xhdpi_SHAPE_square_themed-light.png": {
@@ -113,7 +113,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_xhdpi_SHAPE_square_themed-light.png",
     "resourceId": "mipmap/ic_launcher",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "bfbb2faee4b586303bf2637eb65d99915d04b9645dcef280865183191ab4f456",
+    "sha256": "0bdd2b6304a2a8447b159ce6869875f79c87d103e1fc0e729e3d640d47386503",
     "shape": "SQUARE"
   },
   "composeApp::mipmap/ic_launcher::renders/resources/mipmap/ic_launcher_xhdpi_SHAPE_squircle.png": {
@@ -131,7 +131,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_xhdpi_SHAPE_squircle_themed-dark.png",
     "resourceId": "mipmap/ic_launcher",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "85076dfa1850875e6e5d7c2037027aba64e77921f69fcc94a06efb14f7873068",
+    "sha256": "52163cd0e8f3e689dddaa0b58fb0e28021ee9ab85f81b50a6a40474d55f69b59",
     "shape": "SQUIRCLE"
   },
   "composeApp::mipmap/ic_launcher::renders/resources/mipmap/ic_launcher_xhdpi_SHAPE_squircle_themed-light.png": {
@@ -140,7 +140,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_xhdpi_SHAPE_squircle_themed-light.png",
     "resourceId": "mipmap/ic_launcher",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "b544412bf19962dfd2e12fca6806f55d5d16238795883bdfbd50e26ab2cae158",
+    "sha256": "f8fff1940386e6031b5165873f15ebebb3556c311818e68a8fe5456cfe810469",
     "shape": "SQUIRCLE"
   },
   "composeApp::mipmap/ic_launcher_round::renders/resources/mipmap/ic_launcher_round_xhdpi_LEGACY.png": {
@@ -149,7 +149,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_round_xhdpi_LEGACY.png",
     "resourceId": "mipmap/ic_launcher_round",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "3c048af90cb622e2e6890a4fd88990e7451c617be52805105e62fa1f83d4e781",
+    "sha256": "ddb87d790dcec3e3a7e789ffcae2353004d7942ec8820cd9e50ea0831182fc88",
     "shape": null
   },
   "composeApp::mipmap/ic_launcher_round::renders/resources/mipmap/ic_launcher_round_xhdpi_SHAPE_circle.png": {
@@ -158,7 +158,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_round_xhdpi_SHAPE_circle.png",
     "resourceId": "mipmap/ic_launcher_round",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "95bf2730f72baedd60264174e60b0080b410502b96aac45060f3750d88af61ed",
+    "sha256": "acf2c7ddc2a5bc7c2baa805f3defdd4f1487e1e8f0041f0e22ec65d60bb3f34b",
     "shape": "CIRCLE"
   },
   "composeApp::mipmap/ic_launcher_round::renders/resources/mipmap/ic_launcher_round_xhdpi_SHAPE_circle_themed-dark.png": {
@@ -167,7 +167,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_round_xhdpi_SHAPE_circle_themed-dark.png",
     "resourceId": "mipmap/ic_launcher_round",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "1f26e6ddd23223a33edb297078e10360057b18aebecd59c22abd5ec177c1eda3",
+    "sha256": "7fc11225257c27f3c58507562e645f5e195ed2519b358bb7e043019e5425a0f8",
     "shape": "CIRCLE"
   },
   "composeApp::mipmap/ic_launcher_round::renders/resources/mipmap/ic_launcher_round_xhdpi_SHAPE_circle_themed-light.png": {
@@ -176,7 +176,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_round_xhdpi_SHAPE_circle_themed-light.png",
     "resourceId": "mipmap/ic_launcher_round",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "402d9102f618f51394803086a97cffa6a1b4c10749c7e26ff3eb2090802771ff",
+    "sha256": "b6d96e164cb9a772c8e7982b46c7b01c548c007927698ee5757b073904948781",
     "shape": "CIRCLE"
   },
   "composeApp::mipmap/ic_launcher_round::renders/resources/mipmap/ic_launcher_round_xhdpi_SHAPE_rounded_square.png": {
@@ -185,7 +185,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_round_xhdpi_SHAPE_rounded_square.png",
     "resourceId": "mipmap/ic_launcher_round",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "7ad37eaedf345a00e24615d4423794b4723c47bf3501516b98023d96563caea1",
+    "sha256": "4a28c868e28809485351cd7ca9eb6a89d9da738d25782eece157f44fc94e9bcb",
     "shape": "ROUNDED_SQUARE"
   },
   "composeApp::mipmap/ic_launcher_round::renders/resources/mipmap/ic_launcher_round_xhdpi_SHAPE_rounded_square_themed-dark.png": {
@@ -194,7 +194,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_round_xhdpi_SHAPE_rounded_square_themed-dark.png",
     "resourceId": "mipmap/ic_launcher_round",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "9b6072c9c57fa38e0cab16e269022c258bb423694ce9a213f5ba6789cbb39f8d",
+    "sha256": "9b44ead05cc80b7fea31484892c2800bca15c6c3d9ff6597af5ea273f8eaf08b",
     "shape": "ROUNDED_SQUARE"
   },
   "composeApp::mipmap/ic_launcher_round::renders/resources/mipmap/ic_launcher_round_xhdpi_SHAPE_rounded_square_themed-light.png": {
@@ -203,7 +203,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_round_xhdpi_SHAPE_rounded_square_themed-light.png",
     "resourceId": "mipmap/ic_launcher_round",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "e21b28dceb84a8ba4ace60ae9f33fa0bdd8fdfb323d6807d9359db477e9e5fbe",
+    "sha256": "582d798e9580d1eb1ca335b26bac37b701b7bd1e28f783798184608599cc8916",
     "shape": "ROUNDED_SQUARE"
   },
   "composeApp::mipmap/ic_launcher_round::renders/resources/mipmap/ic_launcher_round_xhdpi_SHAPE_square.png": {
@@ -212,7 +212,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_round_xhdpi_SHAPE_square.png",
     "resourceId": "mipmap/ic_launcher_round",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "325175d545c401a376a298bd72dafc40ed5d442e767c54598ada1a518e57fe9f",
+    "sha256": "2d8a4a888608fa31ab2eb8dec0f66f6dd47536a2b85d1434134f7f661ff4fda3",
     "shape": "SQUARE"
   },
   "composeApp::mipmap/ic_launcher_round::renders/resources/mipmap/ic_launcher_round_xhdpi_SHAPE_square_themed-dark.png": {
@@ -221,7 +221,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_round_xhdpi_SHAPE_square_themed-dark.png",
     "resourceId": "mipmap/ic_launcher_round",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "15b67da95d3cb4f928293189a42488822c9c136097c5f3d1cd0754b70afb5d2b",
+    "sha256": "874463923172fc5d70a72b10e4af032836a1189e0a725fab6a71777d269b1b1a",
     "shape": "SQUARE"
   },
   "composeApp::mipmap/ic_launcher_round::renders/resources/mipmap/ic_launcher_round_xhdpi_SHAPE_square_themed-light.png": {
@@ -230,7 +230,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_round_xhdpi_SHAPE_square_themed-light.png",
     "resourceId": "mipmap/ic_launcher_round",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "bfbb2faee4b586303bf2637eb65d99915d04b9645dcef280865183191ab4f456",
+    "sha256": "59f229c95e2b366fc72288550b71a240f6b0da21ab1fffd8eb773009d8a4a140",
     "shape": "SQUARE"
   },
   "composeApp::mipmap/ic_launcher_round::renders/resources/mipmap/ic_launcher_round_xhdpi_SHAPE_squircle.png": {
@@ -239,7 +239,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_round_xhdpi_SHAPE_squircle.png",
     "resourceId": "mipmap/ic_launcher_round",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "e6a68b90bf3111c9c7eb2aa3b06b40278c71c4c0ca08ee6c023d0f6f1b18be4b",
+    "sha256": "7c8b0f21eb0a63e0f9063867cbe5f59392e0e0cc6d76c7469959337cb1b8c415",
     "shape": "SQUIRCLE"
   },
   "composeApp::mipmap/ic_launcher_round::renders/resources/mipmap/ic_launcher_round_xhdpi_SHAPE_squircle_themed-dark.png": {
@@ -248,7 +248,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_round_xhdpi_SHAPE_squircle_themed-dark.png",
     "resourceId": "mipmap/ic_launcher_round",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "85076dfa1850875e6e5d7c2037027aba64e77921f69fcc94a06efb14f7873068",
+    "sha256": "59d4071e994bd8d36188152bad6dd6f2ba8f6325291cc177defce610701f864e",
     "shape": "SQUIRCLE"
   },
   "composeApp::mipmap/ic_launcher_round::renders/resources/mipmap/ic_launcher_round_xhdpi_SHAPE_squircle_themed-light.png": {
@@ -257,7 +257,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_round_xhdpi_SHAPE_squircle_themed-light.png",
     "resourceId": "mipmap/ic_launcher_round",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "b544412bf19962dfd2e12fca6806f55d5d16238795883bdfbd50e26ab2cae158",
+    "sha256": "c4d4794a9b44a0da8615c9d2e9916da1bc3963c63b640b6a1e031e8e7ddc3d46",
     "shape": "SQUIRCLE"
   },
   "wearApp::drawable/ic_launcher_background::renders/resources/drawable/ic_launcher_background_xhdpi.png": {
@@ -284,7 +284,7 @@
     "renderBasename": "resources/drawable/ic_launcher_monochrome_xhdpi.png",
     "resourceId": "drawable/ic_launcher_monochrome",
     "resourceType": "VECTOR",
-    "sha256": "dfd8f963b0cc3d1092f6f0bd1a474a952773144b39e7210700ba8b31361df27b",
+    "sha256": "28d110530c87dfa667e628d7e727a1682161c85d7e57b2cd677ba6a5515e4ab0",
     "shape": null
   },
   "wearApp::mipmap/ic_launcher::renders/resources/mipmap/ic_launcher_xhdpi_LEGACY.png": {
@@ -311,7 +311,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_xhdpi_SHAPE_circle_themed-dark.png",
     "resourceId": "mipmap/ic_launcher",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "1f26e6ddd23223a33edb297078e10360057b18aebecd59c22abd5ec177c1eda3",
+    "sha256": "61a74b21868163268aa08030217862b25e3a208830b369e15f7678177f98a8be",
     "shape": "CIRCLE"
   },
   "wearApp::mipmap/ic_launcher::renders/resources/mipmap/ic_launcher_xhdpi_SHAPE_circle_themed-light.png": {
@@ -320,7 +320,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_xhdpi_SHAPE_circle_themed-light.png",
     "resourceId": "mipmap/ic_launcher",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "402d9102f618f51394803086a97cffa6a1b4c10749c7e26ff3eb2090802771ff",
+    "sha256": "dd55cd4cab002777dc81c605da2e9028270e71a95c581392394570476b8ca85c",
     "shape": "CIRCLE"
   },
   "wearApp::mipmap/ic_launcher::renders/resources/mipmap/ic_launcher_xhdpi_SHAPE_rounded_square.png": {
@@ -338,7 +338,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_xhdpi_SHAPE_rounded_square_themed-dark.png",
     "resourceId": "mipmap/ic_launcher",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "9b6072c9c57fa38e0cab16e269022c258bb423694ce9a213f5ba6789cbb39f8d",
+    "sha256": "ba47daa02b09c448614b19d9279f8293030eaeb682f082c4ea01ccad95caeb66",
     "shape": "ROUNDED_SQUARE"
   },
   "wearApp::mipmap/ic_launcher::renders/resources/mipmap/ic_launcher_xhdpi_SHAPE_rounded_square_themed-light.png": {
@@ -347,7 +347,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_xhdpi_SHAPE_rounded_square_themed-light.png",
     "resourceId": "mipmap/ic_launcher",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "e21b28dceb84a8ba4ace60ae9f33fa0bdd8fdfb323d6807d9359db477e9e5fbe",
+    "sha256": "de3bc39eb093a336c3fb0a0d43aa564815ba88988c3f7844d0472d943846c08c",
     "shape": "ROUNDED_SQUARE"
   },
   "wearApp::mipmap/ic_launcher::renders/resources/mipmap/ic_launcher_xhdpi_SHAPE_square.png": {
@@ -365,7 +365,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_xhdpi_SHAPE_square_themed-dark.png",
     "resourceId": "mipmap/ic_launcher",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "15b67da95d3cb4f928293189a42488822c9c136097c5f3d1cd0754b70afb5d2b",
+    "sha256": "61747bb66a2d7b82201ae81480309c9fb9f7e1f8224bd6e0c63db5dee89cba64",
     "shape": "SQUARE"
   },
   "wearApp::mipmap/ic_launcher::renders/resources/mipmap/ic_launcher_xhdpi_SHAPE_square_themed-light.png": {
@@ -374,7 +374,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_xhdpi_SHAPE_square_themed-light.png",
     "resourceId": "mipmap/ic_launcher",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "bfbb2faee4b586303bf2637eb65d99915d04b9645dcef280865183191ab4f456",
+    "sha256": "0bdd2b6304a2a8447b159ce6869875f79c87d103e1fc0e729e3d640d47386503",
     "shape": "SQUARE"
   },
   "wearApp::mipmap/ic_launcher::renders/resources/mipmap/ic_launcher_xhdpi_SHAPE_squircle.png": {
@@ -392,7 +392,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_xhdpi_SHAPE_squircle_themed-dark.png",
     "resourceId": "mipmap/ic_launcher",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "85076dfa1850875e6e5d7c2037027aba64e77921f69fcc94a06efb14f7873068",
+    "sha256": "52163cd0e8f3e689dddaa0b58fb0e28021ee9ab85f81b50a6a40474d55f69b59",
     "shape": "SQUIRCLE"
   },
   "wearApp::mipmap/ic_launcher::renders/resources/mipmap/ic_launcher_xhdpi_SHAPE_squircle_themed-light.png": {
@@ -401,7 +401,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_xhdpi_SHAPE_squircle_themed-light.png",
     "resourceId": "mipmap/ic_launcher",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "b544412bf19962dfd2e12fca6806f55d5d16238795883bdfbd50e26ab2cae158",
+    "sha256": "f8fff1940386e6031b5165873f15ebebb3556c311818e68a8fe5456cfe810469",
     "shape": "SQUIRCLE"
   },
   "wearApp::mipmap/ic_launcher_round::renders/resources/mipmap/ic_launcher_round_xhdpi_LEGACY.png": {
@@ -428,7 +428,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_round_xhdpi_SHAPE_circle_themed-dark.png",
     "resourceId": "mipmap/ic_launcher_round",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "1f26e6ddd23223a33edb297078e10360057b18aebecd59c22abd5ec177c1eda3",
+    "sha256": "61a74b21868163268aa08030217862b25e3a208830b369e15f7678177f98a8be",
     "shape": "CIRCLE"
   },
   "wearApp::mipmap/ic_launcher_round::renders/resources/mipmap/ic_launcher_round_xhdpi_SHAPE_circle_themed-light.png": {
@@ -437,7 +437,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_round_xhdpi_SHAPE_circle_themed-light.png",
     "resourceId": "mipmap/ic_launcher_round",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "402d9102f618f51394803086a97cffa6a1b4c10749c7e26ff3eb2090802771ff",
+    "sha256": "dd55cd4cab002777dc81c605da2e9028270e71a95c581392394570476b8ca85c",
     "shape": "CIRCLE"
   },
   "wearApp::mipmap/ic_launcher_round::renders/resources/mipmap/ic_launcher_round_xhdpi_SHAPE_rounded_square.png": {
@@ -455,7 +455,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_round_xhdpi_SHAPE_rounded_square_themed-dark.png",
     "resourceId": "mipmap/ic_launcher_round",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "9b6072c9c57fa38e0cab16e269022c258bb423694ce9a213f5ba6789cbb39f8d",
+    "sha256": "ba47daa02b09c448614b19d9279f8293030eaeb682f082c4ea01ccad95caeb66",
     "shape": "ROUNDED_SQUARE"
   },
   "wearApp::mipmap/ic_launcher_round::renders/resources/mipmap/ic_launcher_round_xhdpi_SHAPE_rounded_square_themed-light.png": {
@@ -464,7 +464,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_round_xhdpi_SHAPE_rounded_square_themed-light.png",
     "resourceId": "mipmap/ic_launcher_round",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "e21b28dceb84a8ba4ace60ae9f33fa0bdd8fdfb323d6807d9359db477e9e5fbe",
+    "sha256": "de3bc39eb093a336c3fb0a0d43aa564815ba88988c3f7844d0472d943846c08c",
     "shape": "ROUNDED_SQUARE"
   },
   "wearApp::mipmap/ic_launcher_round::renders/resources/mipmap/ic_launcher_round_xhdpi_SHAPE_square.png": {
@@ -482,7 +482,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_round_xhdpi_SHAPE_square_themed-dark.png",
     "resourceId": "mipmap/ic_launcher_round",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "15b67da95d3cb4f928293189a42488822c9c136097c5f3d1cd0754b70afb5d2b",
+    "sha256": "61747bb66a2d7b82201ae81480309c9fb9f7e1f8224bd6e0c63db5dee89cba64",
     "shape": "SQUARE"
   },
   "wearApp::mipmap/ic_launcher_round::renders/resources/mipmap/ic_launcher_round_xhdpi_SHAPE_square_themed-light.png": {
@@ -491,7 +491,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_round_xhdpi_SHAPE_square_themed-light.png",
     "resourceId": "mipmap/ic_launcher_round",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "bfbb2faee4b586303bf2637eb65d99915d04b9645dcef280865183191ab4f456",
+    "sha256": "0bdd2b6304a2a8447b159ce6869875f79c87d103e1fc0e729e3d640d47386503",
     "shape": "SQUARE"
   },
   "wearApp::mipmap/ic_launcher_round::renders/resources/mipmap/ic_launcher_round_xhdpi_SHAPE_squircle.png": {
@@ -509,7 +509,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_round_xhdpi_SHAPE_squircle_themed-dark.png",
     "resourceId": "mipmap/ic_launcher_round",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "85076dfa1850875e6e5d7c2037027aba64e77921f69fcc94a06efb14f7873068",
+    "sha256": "52163cd0e8f3e689dddaa0b58fb0e28021ee9ab85f81b50a6a40474d55f69b59",
     "shape": "SQUIRCLE"
   },
   "wearApp::mipmap/ic_launcher_round::renders/resources/mipmap/ic_launcher_round_xhdpi_SHAPE_squircle_themed-light.png": {
@@ -518,7 +518,7 @@
     "renderBasename": "resources/mipmap/ic_launcher_round_xhdpi_SHAPE_squircle_themed-light.png",
     "resourceId": "mipmap/ic_launcher_round",
     "resourceType": "ADAPTIVE_ICON",
-    "sha256": "b544412bf19962dfd2e12fca6806f55d5d16238795883bdfbd50e26ab2cae158",
+    "sha256": "f8fff1940386e6031b5165873f15ebebb3556c311818e68a8fe5456cfe810469",
     "shape": "SQUIRCLE"
   }
 }
