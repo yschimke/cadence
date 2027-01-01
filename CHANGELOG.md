@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.3.0](https://github.com/yschimke/cadence/compare/v1.2.0...v1.3.0) (2026-12-30)
+
+
+### Bug Fixes
+
+* make the themed launcher icon readable ([#877](https://github.com/yschimke/cadence/issues/877)) ([c68fb14](https://github.com/yschimke/cadence/commit/c68fb14753a074aa9b9e7111e3d37126c4a158d2))
+
+
+### Performance Improvements
+
+* refresh phone and Wear baseline profiles ([#873](https://github.com/yschimke/cadence/issues/873)) ([806b59b](https://github.com/yschimke/cadence/commit/806b59be9e2c4e0660f1dced63f6bbdc93175463))
+
 ## [1.2.0](https://github.com/yschimke/cadence/compare/v1.1.0...v1.2.0) (2026-12-26)
 
 
