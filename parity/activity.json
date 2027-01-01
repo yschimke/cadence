@@ -1,11 +1,35 @@
 {
   "schema": "compose-preview-activity/v1",
-  "generatedAt": "2026-12-28T06:42:03.931Z",
+  "generatedAt": "2027-01-01T09:58:20.646Z",
   "windowDays": 30,
   "code": {
     "repo": "yschimke/cadence",
     "ref": "main",
     "events": [
+      {
+        "sha": "6921926bd0faa9fd2b9b3c8a9e6c15ca34c7f3af",
+        "subject": "chore(main): release 1.3.0 (#874)",
+        "at": "2027-01-01T09:47:04Z",
+        "author": "github-actions[bot]",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "c68fb14753a074aa9b9e7111e3d37126c4a158d2",
+        "subject": "fix: make the themed launcher icon readable (#877)",
+        "at": "2026-12-30T18:50:27Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
+      {
+        "sha": "8d1b329348442637e07e05aa65c4f964b5983600",
+        "subject": "docs: ask bug fixes to look for the same fault elsewhere (#875)",
+        "at": "2026-12-28T13:26:08Z",
+        "author": "Yuri Schimke",
+        "previewIds": [],
+        "components": []
+      },
       {
         "sha": "806b59be9e2c4e0660f1dced63f6bbdc93175463",
         "subject": "perf: refresh phone and Wear baseline profiles (#873)",
@@ -458,30 +482,6 @@
         "sha": "00c7f221a7c9374900e80a85bdf69c5df8ea4712",
         "subject": "chore(deps): update github-actions (#816)",
         "at": "2026-12-10T02:49:13Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "69bcce38b822b25fc14b06794dbcb2a9a8944df1",
-        "subject": "chore(deps): update dependency python to v3.15.3 (#815)",
-        "at": "2026-12-09T04:10:04Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "0705a7624395e390541cedc99acf69130c8e3e5a",
-        "subject": "chore(deps): update github-actions (#813)",
-        "at": "2026-12-08T21:08:59Z",
-        "author": "renovate[bot]",
-        "previewIds": [],
-        "components": []
-      },
-      {
-        "sha": "092917c897497ca1b978d6215d1451b7cb3bb5b3",
-        "subject": "chore(deps): update yschimke/compose-ai-tools action to v2.109.2 (#814)",
-        "at": "2026-12-08T21:00:32Z",
         "author": "renovate[bot]",
         "previewIds": [],
         "components": []
